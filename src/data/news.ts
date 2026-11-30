@@ -11,6 +11,13 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "mice-sweep-titans-round-one",
+    title: "Two Games, Two Points: Mice Sweep the Titans",
+    date: "November 28, 2026",
+    excerpt:
+      "The Murray Mice won 12-11 and 17-16 to take the first round. Adam Swartzfager scored all 12 of their points in the opener, and Jameson Bench went 4-for-5 from the line trying to save game two.",
+  },
+  {
     slug: "halloween-doubleheader-fredholers",
     title: "Halloween Doubleheader: 7-for-7 and a Third-Quarter Walk-Off",
     date: "October 31, 2026",

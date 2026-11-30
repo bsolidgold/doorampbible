@@ -1,28 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { Player, PlayerStats, teamOrder } from "@/data/players";
+import { Player, PlayerStats, blankStats, teamOrder } from "@/data/players";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlayerCard } from "./PlayerCard";
 import { PlayerProfileModal } from "./PlayerProfileModal";
 
-export type TabKey = "totals" | "averages" | "alltime";
+export type TabKey = "totals" | "averages" | "alltime" | "playoffs";
 
 const tabLabels: Record<TabKey, string> = {
   averages: "Game Averages",
   totals: "Season Totals",
   alltime: "All-Time Totals",
+  playoffs: "Playoffs",
 };
 
 function getStats(player: Player, tab: TabKey): PlayerStats {
   if (tab === "alltime") return player.allTimeTotals;
+  if (tab === "playoffs") return player.playoffTotals ?? blankStats;
   return player.seasonTotals;
 }
 
 export function getGamesPlayed(player: Player, tab: TabKey): number {
   if (tab === "alltime") return player.allTimeGamesPlayed;
+  if (tab === "playoffs") return player.playoffGamesPlayed ?? 0;
   return player.seasonGamesPlayed;
+}
+
+/** Postseason totals are kept separate from the regular season. */
+function hasPlayed(player: Player, tab: TabKey): boolean {
+  return tab !== "playoffs" || (player.playoffGamesPlayed ?? 0) > 0;
 }
 
 const UNASSIGNED = "Free Agents";
@@ -60,8 +68,8 @@ export function PlayerList({ players }: PlayerListProps) {
   const [search, setSearch] = useState("");
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
 
-  const filtered = players.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
+  const filtered = players.filter(
+    (p) => hasPlayed(p, activeTab) && p.name.toLowerCase().includes(search.toLowerCase())
   );
 
   const groups = groupByTeam(filtered);
@@ -92,7 +100,9 @@ export function PlayerList({ players }: PlayerListProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-ndl-muted text-sm py-6 text-center">No players found.</p>
+        <p className="text-ndl-muted text-sm py-6 text-center">
+          {activeTab === "playoffs" ? "No playoff games played yet." : "No players found."}
+        </p>
       ) : (
         <div className="space-y-8">
           {groups
