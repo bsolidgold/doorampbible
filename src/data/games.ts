@@ -32,6 +32,10 @@ export interface Game {
   isAllStar?: boolean;
   /** Awarded without play because a team did not show. No scores, no stat lines. */
   isForfeit?: boolean;
+  /** Postseason game — kept out of regular season standings and totals. */
+  isPlayoff?: boolean;
+  /** Where the game sits in the bracket, e.g. "Round 1 · Game 2". */
+  round?: string;
   /** Players who appeared for both teams; listed once in their own section rather than under either roster. */
   sharedPlayers?: {
     label: string;
@@ -41,6 +45,160 @@ export interface Game {
 }
 
 export const games: Game[] = [
+  {
+    id: "playoff-r1-g2-2026",
+    date: "November 28, 2026",
+    season: "2026",
+    gameNumber: 2,
+    isPlayoff: true,
+    round: "Round 1 · Game 2",
+    winner: "Murray Mice",
+    notes: "The Murray Mice took the series with a second straight one-point win, 17-16. Adam Swartzfager scored 14 — 10 from one and both of his two-point attempts. Finn Anderegg answered with 12 on 22 one-point attempts, and Jameson Bench went 4-for-5 from the line, the most free throws anyone has made in a game. Playoff stats are kept separate from the regular season.",
+    newsSlug: "mice-sweep-titans-round-one",
+    teams: [
+      {
+        name: "Murray Mice",
+        score: 17,
+        players: [
+          {
+            playerId: "adam-swarzfager",
+            onePtMade: 10, onePtAtt: 16,
+            twoPtMade: 2, twoPtAtt: 2,
+            threePtMade: 0, threePtAtt: 5,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 3, rebounds: 0,
+          },
+          {
+            playerId: "frank-patrone",
+            onePtMade: 2, onePtAtt: 2,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 4,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 0, rebounds: 0,
+          },
+          {
+            playerId: "jaxon-gladhart",
+            onePtMade: 1, onePtAtt: 4,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 2,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 2, rebounds: 0,
+          },
+          {
+            playerId: "ben-martinsen",
+            onePtMade: 0, onePtAtt: 2,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 0,
+            ftMade: 0, ftAtt: 0,
+            assists: 1, blocks: 0, rebounds: 0,
+          },
+        ],
+      },
+      {
+        name: "Trampoline Titans",
+        score: 16,
+        players: [
+          {
+            playerId: "finn-anderegg",
+            onePtMade: 9, onePtAtt: 22,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 1, threePtAtt: 4,
+            ftMade: 0, ftAtt: 1,
+            assists: 0, blocks: 2, rebounds: 0,
+          },
+          {
+            playerId: "jameson-bench",
+            onePtMade: 0, onePtAtt: 4,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 3,
+            ftMade: 4, ftAtt: 5,
+            assists: 1, blocks: 0, rebounds: 0,
+          },
+          {
+            playerId: "ben-hoag",
+            onePtMade: 0, onePtAtt: 1,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 0,
+            ftMade: 0, ftAtt: 1,
+            assists: 0, blocks: 0, rebounds: 0,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "playoff-r1-g1-2026",
+    date: "November 28, 2026",
+    season: "2026",
+    gameNumber: 1,
+    isPlayoff: true,
+    round: "Round 1 · Game 1",
+    winner: "Murray Mice",
+    notes: "The Murray Mice opened the playoffs with a 12-11 win. Adam Swartzfager scored all 12 of their points. Finn Anderegg had 9 of the Titans' 11 on 17 one-point attempts. Playoff stats are kept separate from the regular season.",
+    newsSlug: "mice-sweep-titans-round-one",
+    teams: [
+      {
+        name: "Murray Mice",
+        score: 12,
+        players: [
+          {
+            playerId: "adam-swarzfager",
+            onePtMade: 9, onePtAtt: 13,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 1, threePtAtt: 6,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 4, rebounds: 0,
+          },
+          {
+            playerId: "frank-patrone",
+            onePtMade: 0, onePtAtt: 7,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 0,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 1, rebounds: 0,
+          },
+          {
+            playerId: "ben-martinsen",
+            onePtMade: 0, onePtAtt: 1,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 0,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 0, rebounds: 0,
+          },
+        ],
+      },
+      {
+        name: "Trampoline Titans",
+        score: 11,
+        players: [
+          {
+            playerId: "finn-anderegg",
+            onePtMade: 6, onePtAtt: 17,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 1, threePtAtt: 2,
+            ftMade: 0, ftAtt: 1,
+            assists: 0, blocks: 1, rebounds: 0,
+          },
+          {
+            playerId: "jameson-bench",
+            onePtMade: 2, onePtAtt: 4,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 4,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 2, rebounds: 0,
+          },
+          {
+            playerId: "ben-hoag",
+            onePtMade: 0, onePtAtt: 1,
+            twoPtMade: 0, twoPtAtt: 0,
+            threePtMade: 0, threePtAtt: 1,
+            ftMade: 0, ftAtt: 0,
+            assists: 0, blocks: 0, rebounds: 0,
+          },
+        ],
+      },
+    ],
+  },
   {
     id: "game-17-2026",
     date: "October 31, 2026",

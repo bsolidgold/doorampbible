@@ -119,6 +119,12 @@ function GameCard({ game }: { game: Game }) {
           </span>
         )}
 
+        {game.isPlayoff && (
+          <span className="text-[10px] font-bold text-ndl-gold uppercase tracking-wider flex-shrink-0 border border-ndl-gold/50 rounded px-1.5 py-0.5">
+            Playoff
+          </span>
+        )}
+
         {game.isForfeit && (
           <span className="text-[10px] font-bold text-ndl-muted uppercase tracking-wider flex-shrink-0 border border-ndl-muted/50 rounded px-1.5 py-0.5">
             Forfeit
@@ -135,6 +141,12 @@ function GameCard({ game }: { game: Game }) {
       {/* Expanded detail */}
       {open && (
         <div className="border-t border-ndl-surface px-4 py-4 space-y-5">
+          {game.round && (
+            <p className="text-ndl-gold text-xs font-heading font-bold uppercase tracking-widest">
+              {game.round}
+            </p>
+          )}
+
           {game.notes && (
             <p className="text-ndl-muted text-sm italic">{game.notes}</p>
           )}
