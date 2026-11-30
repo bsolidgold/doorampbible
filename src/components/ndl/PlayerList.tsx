@@ -66,6 +66,7 @@ interface PlayerListProps {
 export function PlayerList({ players }: PlayerListProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("averages");
   const [search, setSearch] = useState("");
+  const [playoffView, setPlayoffView] = useState<"totals" | "averages">("totals");
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
 
   const filtered = players.filter(
@@ -99,6 +100,29 @@ export function PlayerList({ players }: PlayerListProps) {
         />
       </div>
 
+      {activeTab === "playoffs" && (
+        <div className="flex items-center gap-2 -mt-1">
+          <span className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted">
+            Show
+          </span>
+          {(["totals", "averages"] as const).map((view) => (
+            <button
+              key={view}
+              type="button"
+              onClick={() => setPlayoffView(view)}
+              aria-pressed={playoffView === view}
+              className={`text-[11px] font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded border transition-colors ${
+                playoffView === view
+                  ? "bg-ndl-accent border-ndl-accent text-white"
+                  : "bg-ndl-secondary border-ndl-surface text-ndl-muted hover:text-ndl-text"
+              }`}
+            >
+              {view === "totals" ? "Totals" : "Averages"}
+            </button>
+          ))}
+        </div>
+      )}
+
       {filtered.length === 0 ? (
         <p className="text-ndl-muted text-sm py-6 text-center">
           {activeTab === "playoffs" ? "No playoff games played yet." : "No players found."}
@@ -119,7 +143,7 @@ export function PlayerList({ players }: PlayerListProps) {
                       player={player}
                       activeStats={getStats(player, activeTab)}
                       gamesPlayed={getGamesPlayed(player, activeTab)}
-                      showAverages={activeTab === "averages"}
+                      showAverages={activeTab === "averages" || (activeTab === "playoffs" && playoffView === "averages")}
                       onPhotoClick={() => setSelectedPlayer(player)}
                     />
                   ))}
@@ -150,7 +174,7 @@ export function PlayerList({ players }: PlayerListProps) {
                     player={player}
                     activeStats={getStats(player, activeTab)}
                     gamesPlayed={getGamesPlayed(player, activeTab)}
-                    showAverages={activeTab === "averages"}
+                    showAverages={activeTab === "averages" || (activeTab === "playoffs" && playoffView === "averages")}
                     onPhotoClick={() => setSelectedPlayer(player)}
                     hideStatus
                     hideEmptyStats

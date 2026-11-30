@@ -166,7 +166,6 @@ export const players: Player[] = [
     description: "---",
     accolades: "---",
     team: "River Kings",
-    injured: true,
   },
   {
     id: "ben-martinsen",
