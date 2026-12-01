@@ -99,6 +99,12 @@ export default function GamesPage() {
             Player packs
           </Link>
           <Link
+            href="/games/market"
+            className="px-4 py-2 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-text hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+          >
+            Auction house
+          </Link>
+          <Link
             href="/games/collection"
             className="px-4 py-2 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-text hover:border-ndl-accent hover:text-ndl-accent transition-colors"
           >
@@ -172,6 +178,14 @@ export default function GamesPage() {
           </Link>{" "}
           for Ð{GRADING_PRICE} and it comes back scored 1 to 10. A perfect 10
           lands about one card in twelve.
+        </p>
+        <p className="mt-4 text-ndl-muted text-sm leading-relaxed">
+          Spare cards can go on the{" "}
+          <Link href="/games/market" className="text-ndl-accent hover:underline">
+            auction house
+          </Link>{" "}
+          at whatever price you fancy — cheap ones go fast, greedy ones sit —
+          and the league&apos;s traders put a fresh shelf out every day.
         </p>
         <p className="mt-4 text-ndl-muted text-xs leading-relaxed">
           Your balance and cards are saved in this browser only — there are no

@@ -43,6 +43,11 @@ export const PackShopLoader = dynamic(
   { ssr: false, loading: () => <Loading height={360} /> },
 );
 
+export const MarketLoader = dynamic(
+  () => import("./Market").then((module) => module.Market),
+  { ssr: false, loading: () => <Loading height={520} /> },
+);
+
 export const CollectionLoader = dynamic(
   () => import("./Collection").then((module) => module.Collection),
   { ssr: false, loading: () => <Loading height={520} /> },
