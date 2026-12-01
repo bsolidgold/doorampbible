@@ -102,12 +102,20 @@ export function Collection({ roster }: Props) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DooBalance />
-        <Link
-          href="/games/packs"
-          className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
-        >
-          Open a pack
-        </Link>
+        <div className="flex gap-2">
+          <Link
+            href="/games/packs"
+            className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
+          >
+            Open a pack
+          </Link>
+          <Link
+            href="/games/market"
+            className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-text hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+          >
+            Auction house
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">

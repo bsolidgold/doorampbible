@@ -1,6 +1,7 @@
 "use client";
 
 import { GRADING_PRICE, rollGrade, type PulledCard, type Variant } from "@/lib/games/packs";
+import { timeToSellMs, valueOf } from "@/lib/games/market";
 
 /**
  * The Doo Dollar wallet and card collection.
@@ -32,6 +33,24 @@ export interface LedgerEntry {
   at: number;
 }
 
+/** A card you have put up for sale. It leaves the collection while listed. */
+export interface Listing {
+  id: string;
+  card: OwnedCard;
+  price: number;
+  listedAt: number;
+}
+
+/** A listing that has since been bought. */
+export interface Sale {
+  id: string;
+  playerId: string;
+  variant: Variant;
+  grade?: number;
+  price: number;
+  soldAt: number;
+}
+
 export interface Wallet {
   balance: number;
   cards: OwnedCard[];
@@ -41,6 +60,11 @@ export interface Wallet {
   ledger: LedgerEntry[];
   packsOpened: number;
   cardsGraded: number;
+  listings: Listing[];
+  /** Sales the seller has not been shown yet. */
+  sales: Sale[];
+  /** Traders' offers already bought, so the shelf does not re-offer them. */
+  boughtOffers: string[];
 }
 
 const EMPTY: Wallet = {
@@ -50,6 +74,9 @@ const EMPTY: Wallet = {
   ledger: [],
   packsOpened: 0,
   cardsGraded: 0,
+  listings: [],
+  sales: [],
+  boughtOffers: [],
 };
 
 let idCounter = 0;
@@ -87,6 +114,9 @@ export function readWallet(): Wallet {
       ledger: Array.isArray(parsed.ledger) ? parsed.ledger : [],
       packsOpened: typeof parsed.packsOpened === "number" ? parsed.packsOpened : 0,
       cardsGraded: typeof parsed.cardsGraded === "number" ? parsed.cardsGraded : 0,
+      listings: Array.isArray(parsed.listings) ? parsed.listings : [],
+      sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+      boughtOffers: Array.isArray(parsed.boughtOffers) ? parsed.boughtOffers : [],
     };
 
     if (migrated) persist(wallet);
@@ -204,6 +234,95 @@ export function gradeCard(cardId: string): number | null {
   wallet.cardsGraded += 1;
   writeWallet(wallet);
   return grade;
+}
+
+/* ------------------------------------------------------------- the market */
+
+/** Put a card up for sale. It leaves the collection until sold or pulled back. */
+export function listCard(cardId: string, price: number): boolean {
+  const wallet = readWallet();
+  const index = wallet.cards.findIndex((card) => card.id === cardId);
+  if (index === -1 || price < 1) return false;
+
+  const [card] = wallet.cards.splice(index, 1);
+  wallet.listings.push({ id: card.id, card, price: Math.round(price), listedAt: Date.now() });
+  writeWallet(wallet);
+  return true;
+}
+
+/** Take a listing down. The card goes back into the collection. */
+export function unlistCard(listingId: string): boolean {
+  const wallet = readWallet();
+  const index = wallet.listings.findIndex((listing) => listing.id === listingId);
+  if (index === -1) return false;
+
+  const [listing] = wallet.listings.splice(index, 1);
+  wallet.cards = [listing.card, ...wallet.cards];
+  writeWallet(wallet);
+  return true;
+}
+
+/**
+ * Work out which listings have been bought while you were away and pay for
+ * them. Called whenever the market is looked at. Returns the new sales.
+ */
+export function settleListings(now = Date.now()): Sale[] {
+  const wallet = readWallet();
+  const fresh: Sale[] = [];
+  const still: Listing[] = [];
+
+  for (const listing of wallet.listings) {
+    const value = valueOf(listing.card.variant, listing.card.grade);
+    if (now - listing.listedAt >= timeToSellMs(listing.price, value)) {
+      fresh.push({
+        id: listing.id,
+        playerId: listing.card.playerId,
+        variant: listing.card.variant,
+        grade: listing.card.grade,
+        price: listing.price,
+        soldAt: now,
+      });
+      wallet.balance += listing.price;
+    } else {
+      still.push(listing);
+    }
+  }
+
+  if (fresh.length === 0) return [];
+
+  wallet.listings = still;
+  wallet.sales = [...fresh, ...wallet.sales].slice(0, 30);
+  wallet.ledger = [
+    ...fresh.map((sale) => ({
+      amount: sale.price,
+      reason: "Card sold on the market",
+      at: sale.soldAt,
+    })),
+    ...wallet.ledger,
+  ].slice(0, 30);
+  writeWallet(wallet);
+  return fresh;
+}
+
+/** Buy a card off the traders' shelf. */
+export function buyOffer(
+  offerId: string,
+  playerId: string,
+  variant: Variant,
+  price: number,
+  grade?: number,
+): boolean {
+  const wallet = readWallet();
+  if (wallet.balance < price || wallet.boughtOffers.includes(offerId)) return false;
+
+  wallet.balance -= price;
+  wallet.boughtOffers.push(offerId);
+  wallet.cards = [
+    { id: newCardId(), playerId, variant, at: Date.now(), grade },
+    ...wallet.cards,
+  ];
+  writeWallet(wallet);
+  return true;
 }
 
 /** Wipe everything. Used by the reset button, which asks first. */
