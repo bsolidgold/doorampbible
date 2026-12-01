@@ -30,7 +30,7 @@ const rounds = [
   {
     label: "3rd Round",
     picks: [
-      { team: "Freaky Fredholers", player: "Isaac Solemen" },
+      { team: "Freaky Fredholers", player: "Isaac Solomon" },
       { team: "Trampoline Titans", player: "Jameson Bench" },
       { team: "River Kings", player: "Daniel Hassan" },
       { team: "Murray Mice", player: "Jaxon Gladhart" },

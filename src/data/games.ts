@@ -53,12 +53,12 @@ export const games: Game[] = [
     isPlayoff: true,
     round: "Round 1 · Game 2",
     winner: "Murray Mice",
-    notes: "The Murray Mice took the series with a second straight one-point win, 17-16. Adam Swartzfager scored 14 — 10 from one and both of his two-point attempts. Finn Anderegg answered with 12 on 22 one-point attempts, and Jameson Bench went 4-for-5 from the line, the most free throws anyone has made in a game. Playoff stats are kept separate from the regular season.",
+    notes: "The Murray Mice took the series with a second straight two-point win, 18-16. Adam Swartzfager scored 14 — 10 from one and both of his two-point attempts. Finn Anderegg answered with 12 on 22 one-point attempts, and Jameson Bench went 4-for-5 from the line, the most free throws anyone has made in a game. Adam also led the game with 4 assists. Playoff stats are kept separate from the regular season.",
     newsSlug: "mice-sweep-titans-round-one",
     teams: [
       {
         name: "Murray Mice",
-        score: 17,
+        score: 18,
         players: [
           {
             playerId: "adam-swarzfager",
@@ -66,7 +66,7 @@ export const games: Game[] = [
             twoPtMade: 2, twoPtAtt: 2,
             threePtMade: 0, threePtAtt: 5,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 3, rebounds: 0,
+            assists: 4, blocks: 4, rebounds: 1,
           },
           {
             playerId: "frank-patrone",
@@ -74,15 +74,15 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 4,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 0, rebounds: 0,
+            assists: 0, blocks: 1, rebounds: 0,
           },
           {
             playerId: "jaxon-gladhart",
-            onePtMade: 1, onePtAtt: 4,
+            onePtMade: 2, onePtAtt: 4,
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 2,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 2, rebounds: 0,
+            assists: 0, blocks: 3, rebounds: 0,
           },
           {
             playerId: "ben-martinsen",
@@ -90,7 +90,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 0,
             ftMade: 0, ftAtt: 0,
-            assists: 1, blocks: 0, rebounds: 0,
+            assists: 1, blocks: 1, rebounds: 0,
           },
         ],
       },
@@ -104,7 +104,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 1, threePtAtt: 4,
             ftMade: 0, ftAtt: 1,
-            assists: 0, blocks: 2, rebounds: 0,
+            assists: 0, blocks: 3, rebounds: 1,
           },
           {
             playerId: "jameson-bench",
@@ -112,7 +112,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 3,
             ftMade: 4, ftAtt: 5,
-            assists: 1, blocks: 0, rebounds: 0,
+            assists: 1, blocks: 1, rebounds: 0,
           },
           {
             playerId: "ben-hoag",
@@ -120,7 +120,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 0,
             ftMade: 0, ftAtt: 1,
-            assists: 0, blocks: 0, rebounds: 0,
+            assists: 0, blocks: 1, rebounds: 0,
           },
         ],
       },
@@ -147,7 +147,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 1, threePtAtt: 6,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 4, rebounds: 0,
+            assists: 0, blocks: 7, rebounds: 2,
           },
           {
             playerId: "frank-patrone",
@@ -155,7 +155,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 0,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 1, rebounds: 0,
+            assists: 1, blocks: 4, rebounds: 0,
           },
           {
             playerId: "ben-martinsen",
@@ -163,7 +163,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 0,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 0, rebounds: 0,
+            assists: 0, blocks: 2, rebounds: 0,
           },
         ],
       },
@@ -177,7 +177,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 1, threePtAtt: 2,
             ftMade: 0, ftAtt: 1,
-            assists: 0, blocks: 1, rebounds: 0,
+            assists: 0, blocks: 4, rebounds: 1,
           },
           {
             playerId: "jameson-bench",
@@ -185,7 +185,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 4,
             ftMade: 0, ftAtt: 0,
-            assists: 0, blocks: 2, rebounds: 0,
+            assists: 0, blocks: 4, rebounds: 0,
           },
           {
             playerId: "ben-hoag",
