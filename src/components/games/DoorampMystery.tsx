@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { MysteryPuzzle } from "@/lib/games/quiz";
+import { mysteryPayout } from "@/lib/games/packs";
+import { award, hasClaimed } from "@/lib/games/wallet";
+import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
   puzzle: MysteryPuzzle;
@@ -47,6 +50,7 @@ export function DoorampMystery({ puzzle }: Props) {
   const [status, setStatus] = useState<Status>(saved.status);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const [earned, setEarned] = useState(0);
 
   const done = status !== "playing";
   // One clue up front, then one more for every guess spent.
@@ -77,6 +81,14 @@ export function DoorampMystery({ puzzle }: Props) {
     setStatus(nextStatus);
     setQuery("");
     save(puzzle.number, { guesses: nextGuesses, status: nextStatus });
+
+    if (nextStatus !== "playing") {
+      const claim = `mystery-${puzzle.number}`;
+      if (!hasClaimed(claim)) {
+        const payout = mysteryPayout(nextGuesses.length, nextStatus === "won");
+        setEarned(award(payout.amount, payout.reason, claim));
+      }
+    }
   }
 
   async function copyShare() {
@@ -180,6 +192,7 @@ export function DoorampMystery({ puzzle }: Props) {
           <p className="font-heading font-black text-xl uppercase tracking-widest text-ndl-text">
             {puzzle.answer.name}
           </p>
+          <DooAward amount={earned} />
           <p className="text-ndl-muted text-sm">
             {status === "won"
               ? `Got it in ${guesses.length} guess${guesses.length === 1 ? "" : "es"}.`

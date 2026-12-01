@@ -38,6 +38,21 @@ export const DuelLoader = dynamic(
   { ssr: false, loading: () => <Loading height={420} /> },
 );
 
+export const PackShopLoader = dynamic(
+  () => import("./PackShop").then((module) => module.PackShop),
+  { ssr: false, loading: () => <Loading height={360} /> },
+);
+
+export const CollectionLoader = dynamic(
+  () => import("./Collection").then((module) => module.Collection),
+  { ssr: false, loading: () => <Loading height={520} /> },
+);
+
+export const DooBalanceLoader = dynamic(
+  () => import("./DooBalance").then((module) => module.DooBalance),
+  { ssr: false, loading: () => <div className="h-10 w-40 rounded-full bg-ndl-secondary/40 animate-pulse" /> },
+);
+
 export const MysteryLoader = dynamic(
   () => import("./DoorampMystery").then((module) => module.DoorampMystery),
   { ssr: false, loading: () => <Loading height={420} /> },

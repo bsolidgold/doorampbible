@@ -146,3 +146,26 @@ export function dailyMystery(now: Date = new Date()): MysteryPuzzle {
       .sort((a, b) => a.name.localeCompare(b.name)),
   };
 }
+
+/* ---------------------------------------------------------------- packs */
+
+export interface CardFaceData {
+  playerId: string;
+  name: string;
+  photo: string;
+  team: string;
+}
+
+/** Every dooramper who can appear on a card — the whole league, not just the active roster. */
+export function cardRoster(): CardFaceData[] {
+  return players
+    .map((player) => ({
+      playerId: player.id,
+      name: player.name,
+      photo: player.photo,
+      team:
+        player.team ??
+        (player.status === "retired" ? "Retired" : "Free agent"),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
