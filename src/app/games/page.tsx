@@ -149,7 +149,7 @@ export default function GamesPage() {
           </li>
           <li>
             · <span className="text-ndl-text">Krillion</span> — Ð{KRILLION_PER_POINT} for
-            every point scored. Once a round, and far and away the biggest earner.
+            every point scored, every round you play. Far and away the biggest earner.
           </li>
           <li>
             · <span className="text-ndl-text">Stat Duel</span> — Ð{DUEL_PER_CORRECT} every
