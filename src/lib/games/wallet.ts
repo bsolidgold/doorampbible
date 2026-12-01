@@ -174,7 +174,13 @@ export function addCards(pulled: PulledCard[]) {
 
 /** How many of each variant of a player are owned. */
 export function countsFor(cards: OwnedCard[], playerId: string): Record<Variant, number> {
-  const counts: Record<Variant, number> = { normal: 0, holo: 0, gold: 0, diamond: 0 };
+  const counts: Record<Variant, number> = {
+    normal: 0,
+    holo: 0,
+    gold: 0,
+    diamond: 0,
+    oil: 0,
+  };
   for (const card of cards) {
     if (card.playerId === playerId) counts[card.variant] += 1;
   }
