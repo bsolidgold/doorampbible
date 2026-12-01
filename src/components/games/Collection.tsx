@@ -8,6 +8,7 @@ import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
   SECRET_CARD,
+  SECRET_ODDS_LABEL,
   VARIANT_LABEL,
   gradeLabel,
   gradeOdds,
@@ -167,7 +168,7 @@ export function Collection({ roster }: Props) {
                 Secret rarity
               </p>
               <p className="text-ndl-muted text-xs mt-1">
-                Outside the 99-card set. One pack in a thousand.
+                Outside the 99-card set. {SECRET_ODDS_LABEL} packs.
               </p>
             </div>
             <span className="font-heading font-black text-2xl text-cyan-200">

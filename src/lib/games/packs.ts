@@ -25,8 +25,15 @@ export const SECRET_CARD = {
   team: "Secret rarity",
 };
 
-/** How often a pack's hit comes back as the secret diamond instead. */
-export const SECRET_CHANCE = 1 / 1000;
+/**
+ * How often a pack's hit comes back as the secret diamond instead.
+ * Temporarily 1 in 100 for testing — set the divisor back to 1000 for the
+ * real rate. Everything that mentions the odds reads this one number.
+ */
+export const SECRET_CHANCE = 1 / 100;
+
+/** "1 in 100" — derived, so the wording can never drift from the rate. */
+export const SECRET_ODDS_LABEL = `1 in ${Math.round(1 / SECRET_CHANCE).toLocaleString()}`;
 
 /** What a pack costs in Doo Dollars. */
 export const PACK_PRICE = 150;
