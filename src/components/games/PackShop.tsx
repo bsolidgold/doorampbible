@@ -9,9 +9,11 @@ import {
   COMMON_HOLO_CHANCE,
   HIT_GOLD_CHANCE,
   PACK_PRICE,
+  SECRET_CARD,
   openPack,
   type PulledCard,
 } from "@/lib/games/packs";
+import { SecretCutscene } from "@/components/games/SecretCutscene";
 import { addCards, countsFor, onWalletChange, readWallet, spend } from "@/lib/games/wallet";
 
 interface Props {
@@ -27,11 +29,15 @@ export function PackShop({ roster }: Props) {
   const [revealed, setRevealed] = useState(0);
   /** Players that were missing from the collection before this pack. */
   const [newOnes, setNewOnes] = useState<Set<string>>(new Set());
+  /** The secret pull takes over the screen before the card is shown. */
+  const [cutscene, setCutscene] = useState(false);
 
   useEffect(() => onWalletChange(() => setBalance(readWallet().balance)), []);
 
   const faceOf = (playerId: string) =>
-    roster.find((entry) => entry.playerId === playerId) ?? roster[0];
+    playerId === SECRET_CARD.playerId
+      ? SECRET_CARD
+      : (roster.find((entry) => entry.playerId === playerId) ?? roster[0]);
 
   function buy() {
     if (!spend(PACK_PRICE)) return;
@@ -56,6 +62,10 @@ export function PackShop({ roster }: Props) {
 
   function revealNext() {
     const next = revealed + 1;
+    // The secret card gets its own cutscene before it lands on the table.
+    if (pulled[next - 1]?.isSecret) {
+      setCutscene(true);
+    }
     setRevealed(next);
     if (next >= pulled.length) setPhase("opened");
   }
@@ -134,6 +144,8 @@ export function PackShop({ roster }: Props) {
 
   return (
     <div className="space-y-6">
+      {cutscene && <SecretCutscene onDone={() => setCutscene(false)} />}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DooBalance asLink={false} />
         <p className="text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-ndl-muted">
@@ -156,11 +168,13 @@ export function PackShop({ roster }: Props) {
                   flip
                   hit={card.isHit}
                   badge={
-                    newOnes.has(`${card.playerId}-${card.variant}`)
-                      ? "New"
-                      : card.isHit
-                        ? "Hit"
-                        : undefined
+                    card.isSecret
+                      ? "Secret"
+                      : newOnes.has(`${card.playerId}-${card.variant}`)
+                        ? "New"
+                        : card.isHit
+                          ? "Hit"
+                          : undefined
                   }
                 />
               ) : (

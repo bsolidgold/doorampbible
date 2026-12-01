@@ -5,13 +5,28 @@
  * be tested directly.
  */
 
-export type Variant = "normal" | "holo" | "gold";
+export type Variant = "normal" | "holo" | "gold" | "diamond";
 
 export const VARIANT_LABEL: Record<Variant, string> = {
   normal: "Normal",
   holo: "Holo",
   gold: "Gold",
+  diamond: "Diamond",
 };
+
+/**
+ * The secret card. It is not part of the 99-card set and is not listed
+ * anywhere until somebody actually pulls one.
+ */
+export const SECRET_CARD = {
+  playerId: "jollybendyman",
+  name: "jollybendyman",
+  photo: "/images/cards/jollybendyman.png",
+  team: "Secret rarity",
+};
+
+/** How often a pack's hit comes back as the secret diamond instead. */
+export const SECRET_CHANCE = 1 / 1000;
 
 /** What a pack costs in Doo Dollars. */
 export const PACK_PRICE = 150;
@@ -30,6 +45,8 @@ export interface PulledCard {
   variant: Variant;
   /** The third card: always holo or better. */
   isHit: boolean;
+  /** The 1-in-1000 diamond. */
+  isSecret?: boolean;
 }
 
 export type Rng = () => number;
@@ -58,11 +75,22 @@ export function openPack(roster: string[], rng: Rng = Math.random): PulledCard[]
     });
   }
 
-  cards.push({
-    playerId: pickPlayer(roster, rng),
-    variant: rng() < HIT_GOLD_CHANCE ? "gold" : "holo",
-    isHit: true,
-  });
+  // One roll per pack for the secret diamond. When it lands it takes the hit
+  // slot, so a pack is always three cards.
+  if (rng() < SECRET_CHANCE) {
+    cards.push({
+      playerId: SECRET_CARD.playerId,
+      variant: "diamond",
+      isHit: true,
+      isSecret: true,
+    });
+  } else {
+    cards.push({
+      playerId: pickPlayer(roster, rng),
+      variant: rng() < HIT_GOLD_CHANCE ? "gold" : "holo",
+      isHit: true,
+    });
+  }
 
   return cards;
 }

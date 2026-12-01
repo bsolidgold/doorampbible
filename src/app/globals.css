@@ -345,3 +345,165 @@
   .card-flash::before,
   .hit-burst::before { animation: none; opacity: 0; }
 }
+
+/* ------------------------------------------------------ diamond (secret) */
+/* The 1-in-1000 card. A cut-diamond lattice under a prismatic sweep, so it
+   reads as something other than "gold but shinier". */
+
+.card-diamond {
+  position: relative;
+  overflow: hidden;
+  border-color: #a5f3fc;
+  box-shadow: 0 0 22px rgba(165, 243, 252, 0.45), inset 0 0 18px rgba(165, 243, 252, 0.15);
+}
+
+/* The lattice itself: two crossing gradients make the diamond grid. */
+.card-diamond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.13) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.13) 0 2px, transparent 2px 14px);
+  mix-blend-mode: overlay;
+  animation: diamond-drift 7s linear infinite;
+}
+
+/* The prism moving across it. */
+.card-diamond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(165, 243, 252, 0.34) 32%,
+    rgba(221, 214, 254, 0.36) 43%,
+    rgba(255, 255, 255, 0.46) 50%,
+    rgba(254, 215, 170, 0.34) 57%,
+    rgba(167, 243, 208, 0.34) 68%,
+    transparent 84%
+  );
+  background-size: 280% 280%;
+  mix-blend-mode: screen;
+  animation: holo-sweep 2.6s ease-in-out infinite;
+}
+
+@keyframes diamond-drift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 26px 26px, -26px 26px; }
+}
+
+/* A colder, wider burst when the secret turns over. */
+.diamond-burst::before {
+  background: radial-gradient(circle, rgba(165,243,252,0.9) 0%, rgba(221,214,254,0.5) 45%, transparent 72%);
+  animation-duration: 1500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-diamond::before,
+  .card-diamond::after { animation: none; }
+}
+
+/* --------------------------------------------- secret pull cutscene */
+
+.cutscene-veil { animation: cutscene-veil 600ms ease-out both; }
+
+@keyframes cutscene-veil {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The room shakes before it arrives. */
+.cutscene-rumble { animation: cutscene-rumble 1100ms ease-in-out both; }
+
+@keyframes cutscene-rumble {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-3px, 1px, 0); }
+  22% { transform: translate3d(4px, -2px, 0); }
+  35% { transform: translate3d(-5px, 2px, 0); }
+  48% { transform: translate3d(5px, 1px, 0); }
+  62% { transform: translate3d(-6px, -2px, 0); }
+  76% { transform: translate3d(6px, 2px, 0); }
+  88% { transform: translate3d(-3px, -1px, 0); }
+}
+
+/* Rays turning behind the card. */
+.cutscene-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(165, 243, 252, 0.26) 0deg 7deg,
+    transparent 7deg 20deg
+  );
+  animation: cutscene-rays 9s linear infinite;
+}
+
+@keyframes cutscene-rays {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* The flash at the moment it breaks through. */
+.cutscene-flash { animation: cutscene-flash 900ms ease-out both; }
+
+@keyframes cutscene-flash {
+  0%   { opacity: 0; transform: scale(0.2); }
+  18%  { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* The card itself rising and settling. */
+.cutscene-card { animation: cutscene-card 1500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes cutscene-card {
+  0%   { transform: translateY(70vh) rotateY(900deg) scale(0.4); opacity: 0; }
+  45%  { opacity: 1; }
+  72%  { transform: translateY(-14px) rotateY(0deg) scale(1.06); }
+  100% { transform: translateY(0) rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.cutscene-title { animation: cutscene-title 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+
+@keyframes cutscene-title {
+  0%   { opacity: 0; letter-spacing: 1.2em; transform: scale(1.3); filter: blur(6px); }
+  100% { opacity: 1; letter-spacing: 0.35em; transform: scale(1); filter: blur(0); }
+}
+
+.cutscene-sub { animation: cutscene-sub 600ms ease-out 180ms both; }
+
+@keyframes cutscene-sub {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Shards drifting up past the card. */
+.cutscene-shard {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #a5f3fc, #ddd6fe);
+  transform: rotate(45deg);
+  opacity: 0;
+  animation: cutscene-shard 2600ms ease-out infinite;
+}
+
+@keyframes cutscene-shard {
+  0%   { opacity: 0; transform: translateY(40px) rotate(45deg) scale(0.4); }
+  20%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-260px) rotate(405deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutscene-rumble,
+  .cutscene-rays,
+  .cutscene-flash,
+  .cutscene-card,
+  .cutscene-title,
+  .cutscene-sub,
+  .cutscene-shard { animation: none; }
+  .cutscene-shard { opacity: 0; }
+}
