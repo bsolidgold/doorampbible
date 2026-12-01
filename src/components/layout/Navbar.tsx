@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/stats", label: "Stats" },
   { href: "/leaders", label: "Leaders" },
   { href: "/ask", label: "Ask AI" },
+  { href: "/games", label: "Games" },
   { href: "/standings", label: "Standings" },
   { href: "/schedule", label: "Schedule" },
   { href: "/feedback", label: "Feedback" },
