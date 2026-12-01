@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { Player, PlayerStats } from "@/data/players";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -109,9 +110,12 @@ export function PlayerCard({ player, activeStats: s, gamesPlayed, showAverages, 
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <p className="font-heading font-bold text-sm uppercase tracking-wide text-ndl-text">
+              <Link
+                href={`/players/${player.id}`}
+                className="font-heading font-bold text-sm uppercase tracking-wide text-ndl-text hover:text-ndl-accent transition-colors"
+              >
                 {player.name}
-              </p>
+              </Link>
               {player.isCaptain && (
                 <span className="text-[10px] font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-ndl-accent/20 text-ndl-accent">
                   Captain
