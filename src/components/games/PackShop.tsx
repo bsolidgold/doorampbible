@@ -9,7 +9,7 @@ import {
   COMMON_HOLO_CHANCE,
   HIT_GOLD_CHANCE,
   PACK_PRICE,
-  SECRET_CARD,
+  secretById,
   openPack,
   type PulledCard,
 } from "@/lib/games/packs";
@@ -30,14 +30,12 @@ export function PackShop({ roster }: Props) {
   /** Players that were missing from the collection before this pack. */
   const [newOnes, setNewOnes] = useState<Set<string>>(new Set());
   /** The secret pull takes over the screen before the card is shown. */
-  const [cutscene, setCutscene] = useState(false);
+  const [cutscene, setCutscene] = useState<string | null>(null);
 
   useEffect(() => onWalletChange(() => setBalance(readWallet().balance)), []);
 
   const faceOf = (playerId: string) =>
-    playerId === SECRET_CARD.playerId
-      ? SECRET_CARD
-      : (roster.find((entry) => entry.playerId === playerId) ?? roster[0]);
+    secretById(playerId) ?? roster.find((entry) => entry.playerId === playerId) ?? roster[0];
 
   function buy() {
     if (!spend(PACK_PRICE)) return;
@@ -63,8 +61,9 @@ export function PackShop({ roster }: Props) {
   function revealNext() {
     const next = revealed + 1;
     // The secret card gets its own cutscene before it lands on the table.
-    if (pulled[next - 1]?.isSecret) {
-      setCutscene(true);
+    const card = pulled[next - 1];
+    if (card?.isSecret) {
+      setCutscene(card.playerId);
     }
     setRevealed(next);
     if (next >= pulled.length) setPhase("opened");
@@ -144,7 +143,9 @@ export function PackShop({ roster }: Props) {
 
   return (
     <div className="space-y-6">
-      {cutscene && <SecretCutscene onDone={() => setCutscene(false)} />}
+      {cutscene && secretById(cutscene) && (
+        <SecretCutscene card={secretById(cutscene)!} onDone={() => setCutscene(null)} />
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DooBalance asLink={false} />

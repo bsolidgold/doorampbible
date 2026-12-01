@@ -5,34 +5,62 @@
  * be tested directly.
  */
 
-export type Variant = "normal" | "holo" | "gold" | "diamond";
+export type Variant = "normal" | "holo" | "gold" | "diamond" | "oil";
 
 export const VARIANT_LABEL: Record<Variant, string> = {
   normal: "Normal",
   holo: "Holo",
   gold: "Gold",
   diamond: "Diamond",
+  oil: "Oil Slick",
 };
 
 /**
- * The secret card. It is not part of the 99-card set and is not listed
- * anywhere until somebody actually pulls one.
+ * The secret cards. None of them are part of the 99-card set, and none are
+ * named anywhere on the site until somebody pulls one. Listed rarest first,
+ * which is also the order they are rolled in.
  */
-export const SECRET_CARD = {
-  playerId: "jollybendyman",
-  name: "jollybendyman",
-  photo: "/images/cards/jollybendyman.png",
-  team: "Secret rarity",
-};
+export interface SecretCard {
+  playerId: string;
+  name: string;
+  photo: string;
+  team: string;
+  variant: Variant;
+  /** Chance per pack that this one takes the hit slot. */
+  chance: number;
+}
 
-/**
- * How often a pack's hit comes back as the secret diamond instead.
- * Everything that mentions the odds reads this one number.
- */
-export const SECRET_CHANCE = 1 / 1000;
+export const SECRET_CARDS: SecretCard[] = [
+  {
+    playerId: "jollybendyman",
+    name: "jollybendyman",
+    photo: "/images/cards/jollybendyman.png",
+    team: "Secret rarity",
+    variant: "diamond",
+    chance: 1 / 1000,
+  },
+  {
+    playerId: "diddy-daniel",
+    name: "diddy daniel",
+    photo: "/images/cards/diddy-daniel.jpg",
+    team: "Secret rarity",
+    variant: "oil",
+    chance: 1 / 100,
+  },
+];
 
-/** "1 in 100" — derived, so the wording can never drift from the rate. */
-export const SECRET_ODDS_LABEL = `1 in ${Math.round(1 / SECRET_CHANCE).toLocaleString()}`;
+export function secretById(playerId: string): SecretCard | undefined {
+  return SECRET_CARDS.find((card) => card.playerId === playerId);
+}
+
+export function isSecretId(playerId: string): boolean {
+  return SECRET_CARDS.some((card) => card.playerId === playerId);
+}
+
+/** "1 in 1,000" — derived, so wording can never drift from the rate. */
+export function oddsLabel(chance: number): string {
+  return `1 in ${Math.round(1 / chance).toLocaleString()}`;
+}
 
 /** What a pack costs in Doo Dollars. */
 export const PACK_PRICE = 150;
@@ -51,7 +79,7 @@ export interface PulledCard {
   variant: Variant;
   /** The third card: always holo or better. */
   isHit: boolean;
-  /** The 1-in-1000 diamond. */
+  /** One of the secret cards. */
   isSecret?: boolean;
 }
 
@@ -81,22 +109,25 @@ export function openPack(roster: string[], rng: Rng = Math.random): PulledCard[]
     });
   }
 
-  // One roll per pack for the secret diamond. When it lands it takes the hit
-  // slot, so a pack is always three cards.
-  if (rng() < SECRET_CHANCE) {
-    cards.push({
-      playerId: SECRET_CARD.playerId,
-      variant: "diamond",
-      isHit: true,
-      isSecret: true,
-    });
-  } else {
-    cards.push({
-      playerId: pickPlayer(roster, rng),
-      variant: rng() < HIT_GOLD_CHANCE ? "gold" : "holo",
-      isHit: true,
-    });
+  // One roll per secret, rarest first. The first to land takes the hit slot,
+  // so a pack is always three cards and never holds two secrets.
+  for (const card of SECRET_CARDS) {
+    if (rng() < card.chance) {
+      cards.push({
+        playerId: card.playerId,
+        variant: card.variant,
+        isHit: true,
+        isSecret: true,
+      });
+      return cards;
+    }
   }
+
+  cards.push({
+    playerId: pickPlayer(roster, rng),
+    variant: rng() < HIT_GOLD_CHANCE ? "gold" : "holo",
+    isHit: true,
+  });
 
   return cards;
 }

@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { SECRET_CARD, SECRET_ODDS_LABEL } from "@/lib/games/packs";
+import { oddsLabel, type SecretCard } from "@/lib/games/packs";
 
 type Stage = "rumble" | "break" | "reveal";
 
 interface Props {
+  /** Whichever secret was pulled. */
+  card: SecretCard;
   onDone: () => void;
 }
 
@@ -14,7 +16,7 @@ interface Props {
  * What happens when the 1-in-1000 diamond turns up. The screen goes dark, the
  * room shakes, the card breaks through, and only then does it say what it is.
  */
-export function SecretCutscene({ onDone }: Props) {
+export function SecretCutscene({ card, onDone }: Props) {
   const [stage, setStage] = useState<Stage>("rumble");
   const timers = useRef<number[]>([]);
 
@@ -68,11 +70,15 @@ export function SecretCutscene({ onDone }: Props) {
           </p>
         ) : (
           <>
-            <div className="cutscene-card relative w-48 sm:w-56 rounded-lg border-2 card-diamond bg-ndl-secondary p-3">
+            <div
+              className={`cutscene-card relative w-48 sm:w-56 rounded-lg border-2 bg-ndl-secondary p-3 ${
+                card.variant === "oil" ? "card-oil" : "card-diamond"
+              }`}
+            >
               <div className="relative aspect-[3/4] w-full rounded overflow-hidden bg-ndl-primary">
                 <Image
-                  src={SECRET_CARD.photo}
-                  alt={SECRET_CARD.name}
+                  src={card.photo}
+                  alt={card.name}
                   fill
                   sizes="224px"
                   className="object-cover"
@@ -80,28 +86,40 @@ export function SecretCutscene({ onDone }: Props) {
                 />
               </div>
               <p className="relative z-10 mt-2 font-heading font-bold text-sm uppercase tracking-wider text-ndl-text">
-                {SECRET_CARD.name}
+                {card.name}
               </p>
-              <p className="relative z-10 text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-cyan-200 mt-0.5">
-                Diamond
+              <p
+                className={`relative z-10 text-[10px] font-heading font-bold uppercase tracking-[0.25em] mt-0.5 ${
+                  card.variant === "oil" ? "text-amber-50" : "text-cyan-200"
+                }`}
+              >
+                {card.variant === "oil" ? "Oil Slick" : "Diamond"}
               </p>
             </div>
 
             {stage === "reveal" && (
               <>
-                <p className="cutscene-title font-heading font-black text-2xl sm:text-4xl uppercase text-cyan-200 drop-shadow-[0_0_18px_rgba(165,243,252,0.8)]">
+                <p
+                  className={`cutscene-title font-heading font-black text-2xl sm:text-4xl uppercase ${
+                    card.variant === "oil"
+                      ? "text-amber-50 drop-shadow-[0_0_18px_rgba(255,255,255,0.8)]"
+                      : "text-cyan-200 drop-shadow-[0_0_18px_rgba(165,243,252,0.8)]"
+                  }`}
+                >
                   Secret Rarity
                 </p>
                 <p className="cutscene-sub text-ndl-text text-sm sm:text-base">
                   <span className="font-heading font-black text-ndl-gold">
-                    {SECRET_ODDS_LABEL}
+                    {oddsLabel(card.chance)}
                   </span>{" "}
                   packs. You just pulled one.
                 </p>
                 <button
                   type="button"
                   onClick={onDone}
-                  className="cutscene-sub mt-2 px-7 py-3 rounded font-heading font-bold text-xs uppercase tracking-widest bg-cyan-200 text-ndl-primary hover:opacity-90 transition-opacity"
+                  className={`cutscene-sub mt-2 px-7 py-3 rounded font-heading font-bold text-xs uppercase tracking-widest text-ndl-primary hover:opacity-90 transition-opacity ${
+                    card.variant === "oil" ? "bg-amber-50" : "bg-cyan-200"
+                  }`}
                 >
                   Unbelievable
                 </button>

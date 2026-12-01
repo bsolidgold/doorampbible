@@ -7,7 +7,8 @@ import { EmptySlot } from "@/components/games/EmptySlot";
 import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
-  SECRET_CARD,
+  SECRET_CARDS,
+  secretById,
   VARIANT_LABEL,
   gradeLabel,
   gradeOdds,
@@ -72,22 +73,27 @@ export function Collection({ roster }: Props) {
     }),
   );
 
-  const secretCopies = cards.filter((card) => card.playerId === SECRET_CARD.playerId);
+  // Each secret gets its own slot after the set, blacked out until pulled.
+  const secretSlots = SECRET_CARDS.map((secret, index) => {
+    const copies = cards.filter((card) => card.playerId === secret.playerId);
+    const grades = copies
+      .map((card) => card.grade)
+      .filter((grade): grade is number => grade !== undefined);
+    return {
+      secret,
+      number: roster.length * VARIANTS.length + index + 1,
+      copies,
+      topGrade: grades.length > 0 ? Math.max(...grades) : undefined,
+    };
+  });
 
   const owned = roster.filter((face) =>
     cards.some((card) => card.playerId === face.playerId),
   ).length;
-  const SECRET_NUMBER = setEntries.length + 1; // #100
-  const possible = setEntries.length + 1;
+  const possible = setEntries.length + secretSlots.length;
   const distinct =
-    setEntries.filter((entry) => entry.count > 0).length + (secretCopies.length > 0 ? 1 : 0);
-
-  const secretTopGrade = (() => {
-    const grades = secretCopies
-      .map((card) => card.grade)
-      .filter((grade): grade is number => grade !== undefined);
-    return grades.length > 0 ? Math.max(...grades) : undefined;
-  })();
+    setEntries.filter((entry) => entry.count > 0).length +
+    secretSlots.filter((slot) => slot.copies.length > 0).length;
 
   const shown =
     filter === "all" ? setEntries : setEntries.filter((entry) => entry.variant === filter);
@@ -168,32 +174,37 @@ export function Collection({ roster }: Props) {
         )}
 
         {filter === "all" &&
-          (secretCopies.length > 0 ? (
-            <CollectibleCard
-              number={SECRET_NUMBER}
-              face={SECRET_CARD}
-              variant="diamond"
-              grade={secretTopGrade}
-              duplicates={secretCopies.length - 1}
-              badge="Secret"
-              onClick={() =>
-                setOpenPlayer((current) =>
-                  current === SECRET_CARD.playerId ? null : SECRET_CARD.playerId,
-                )
-              }
-            />
-          ) : (
-            <EmptySlot number={SECRET_NUMBER} name="???" variant="diamond" mystery />
-          ))}
+          secretSlots.map((slot) =>
+            slot.copies.length > 0 ? (
+              <CollectibleCard
+                key={slot.secret.playerId}
+                number={slot.number}
+                face={slot.secret}
+                variant={slot.secret.variant}
+                grade={slot.topGrade}
+                duplicates={slot.copies.length - 1}
+                badge="Secret"
+                onClick={() =>
+                  setOpenPlayer((current) =>
+                    current === slot.secret.playerId ? null : slot.secret.playerId,
+                  )
+                }
+              />
+            ) : (
+              <EmptySlot
+                key={slot.secret.playerId}
+                number={slot.number}
+                name="???"
+                variant={slot.secret.variant}
+                mystery
+              />
+            ),
+          )}
       </div>
 
       {openPlayer && (
         <GradingPanel
-          face={
-            openPlayer === SECRET_CARD.playerId
-              ? SECRET_CARD
-              : roster.find((entry) => entry.playerId === openPlayer)!
-          }
+          face={secretById(openPlayer) ?? roster.find((entry) => entry.playerId === openPlayer)!}
           copies={cards.filter((card) => card.playerId === openPlayer)}
           balance={balance}
           grading={grading}
@@ -306,6 +317,8 @@ function GradingPanel({
                 className={`text-xs font-heading font-bold uppercase tracking-widest ${
                   card.variant === "diamond"
                     ? "text-cyan-200"
+                    : card.variant === "oil"
+                      ? "text-amber-50"
                     : card.variant === "gold"
                       ? "text-ndl-gold"
                       : card.variant === "holo"

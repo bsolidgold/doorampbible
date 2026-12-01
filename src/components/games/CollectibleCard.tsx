@@ -36,6 +36,7 @@ const VARIANT_CLASS: Record<Variant, string> = {
   holo: "card-holo",
   gold: "card-gold",
   diamond: "card-diamond",
+  oil: "card-oil",
 };
 
 const VARIANT_TEXT: Record<Variant, string> = {
@@ -43,6 +44,7 @@ const VARIANT_TEXT: Record<Variant, string> = {
   holo: "text-sky-300",
   gold: "text-ndl-gold",
   diamond: "text-cyan-200",
+  oil: "text-amber-50",
 };
 
 export function CollectibleCard({
@@ -70,9 +72,11 @@ export function CollectibleCard({
         flip && hit
           ? variant === "diamond"
             ? "hit-burst diamond-burst"
-            : variant === "gold"
-              ? "hit-burst gold-burst"
-              : "hit-burst"
+            : variant === "oil"
+              ? "hit-burst oil-burst"
+              : variant === "gold"
+                ? "hit-burst gold-burst"
+                : "hit-burst"
           : ""
       } ${onClick ? "cursor-pointer hover:border-ndl-accent transition-colors" : ""}`}
     >
