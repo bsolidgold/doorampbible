@@ -168,13 +168,19 @@ export function leaders(
     .map(({ player, value, detail: d }) => ({ player, value, detail: d }));
 }
 
-export interface SingleGameRecord {
-  label: string;
-  value: number;
+/** One performance that matches a record. A record can have several. */
+export interface RecordHolder {
   playerName: string;
   playerId: string;
   date: string;
   matchup: string;
+}
+
+export interface SingleGameRecord {
+  label: string;
+  value: number;
+  /** Everyone level on the record, oldest performance first. */
+  holders: RecordHolder[];
 }
 
 /** Best single-game figures across every game, exhibitions included. */
@@ -193,7 +199,8 @@ export function singleGameRecords(): SingleGameRecord[] {
 
   return categories
     .map(({ label, pick }) => {
-      let best: SingleGameRecord | null = null;
+      let best = 0;
+      let holders: RecordHolder[] = [];
 
       for (const game of games) {
         const entries = [
@@ -202,20 +209,30 @@ export function singleGameRecords(): SingleGameRecord[] {
         ];
         for (const line of entries) {
           const value = pick(line);
-          if (value <= 0 || (best && value <= best.value)) continue;
+          if (value <= 0 || value < best) continue;
+
+          // A new best clears the list; an equal one joins it, so a shared
+          // record shows everybody who holds it rather than whoever the loop
+          // happened to reach first.
+          if (value > best) {
+            best = value;
+            holders = [];
+          }
+
           const player = players.find((p) => p.id === line.playerId);
-          best = {
-            label,
-            value,
+          holders.push({
             playerName: player?.name ?? line.playerId,
             playerId: line.playerId,
             date: game.date,
             matchup: `${game.teams[0].name} vs ${game.teams[1].name}`,
-          };
+          });
         }
       }
 
-      return best;
+      // Games are stored newest first; a record reads better oldest first.
+      holders.reverse();
+
+      return holders.length > 0 ? { label, value: best, holders } : null;
     })
     .filter((record): record is SingleGameRecord => record !== null);
 }
