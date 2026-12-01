@@ -8,7 +8,7 @@ import {
   type KrillionPuzzle,
 } from "@/lib/games/krillion";
 import { krillionPayout } from "@/lib/games/packs";
-import { award, hasClaimed } from "@/lib/games/wallet";
+import { award } from "@/lib/games/wallet";
 import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
@@ -88,16 +88,23 @@ export function DoorampKrillion({ puzzle }: Props) {
 
   function next() {
     if (index + 1 >= puzzle.prompts.length) {
-      // The round is done: pay out once for this puzzle number.
-      const claim = `krillion-${puzzle.number}`;
-      if (!hasClaimed(claim)) {
-        const payout = krillionPayout(score);
-        setEarned(award(payout.amount, payout.reason, claim));
-      }
+      // Krillion pays out every round, not once a day.
+      const payout = krillionPayout(score);
+      setEarned(award(payout.amount, payout.reason));
       setPhase("over");
       return;
     }
     setIndex(index + 1);
+    setSecondsLeft(SECONDS_PER_PROMPT);
+    setPhase("playing");
+    inputRef.current?.focus();
+  }
+
+  function playAgain() {
+    setIndex(0);
+    setResults([]);
+    setGuess("");
+    setEarned(0);
     setSecondsLeft(SECONDS_PER_PROMPT);
     setPhase("playing");
     inputRef.current?.focus();
@@ -179,13 +186,22 @@ export function DoorampKrillion({ puzzle }: Props) {
               Every rarest answer. Nobody does this.
             </p>
           )}
-          <button
-            type="button"
-            onClick={copyShare}
-            className="mt-2 px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
-          >
-            {copied ? "Copied" : "Share score"}
-          </button>
+          <div className="flex flex-wrap gap-3 justify-center pt-1">
+            <button
+              type="button"
+              onClick={playAgain}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
+            >
+              Play again
+            </button>
+            <button
+              type="button"
+              onClick={copyShare}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-text hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+            >
+              {copied ? "Copied" : "Share score"}
+            </button>
+          </div>
         </div>
 
         <ol className="space-y-2">
@@ -233,7 +249,8 @@ export function DoorampKrillion({ puzzle }: Props) {
         </ol>
 
         <p className="text-ndl-muted text-xs text-center">
-          A new round every day at midnight UTC.
+          Every round pays out. The seven prompts stay the same until midnight
+          UTC, when a fresh set comes round.
         </p>
       </div>
     );
