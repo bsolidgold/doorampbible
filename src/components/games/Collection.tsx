@@ -8,7 +8,6 @@ import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
   SECRET_CARD,
-  SECRET_ODDS_LABEL,
   VARIANT_LABEL,
   gradeLabel,
   gradeOdds,
@@ -78,8 +77,17 @@ export function Collection({ roster }: Props) {
   const owned = roster.filter((face) =>
     cards.some((card) => card.playerId === face.playerId),
   ).length;
-  const possible = setEntries.length;
-  const distinct = setEntries.filter((entry) => entry.count > 0).length;
+  const SECRET_NUMBER = setEntries.length + 1; // #100
+  const possible = setEntries.length + 1;
+  const distinct =
+    setEntries.filter((entry) => entry.count > 0).length + (secretCopies.length > 0 ? 1 : 0);
+
+  const secretTopGrade = (() => {
+    const grades = secretCopies
+      .map((card) => card.grade)
+      .filter((grade): grade is number => grade !== undefined);
+    return grades.length > 0 ? Math.max(...grades) : undefined;
+  })();
 
   const shown =
     filter === "all" ? setEntries : setEntries.filter((entry) => entry.variant === filter);
@@ -158,47 +166,26 @@ export function Collection({ roster }: Props) {
             />
           ),
         )}
-      </div>
 
-      {secretCopies.length > 0 && (
-        <div className="rounded-lg border-2 border-cyan-200/60 bg-ndl-secondary p-5">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div>
-              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-cyan-200">
-                Secret rarity
-              </p>
-              <p className="text-ndl-muted text-xs mt-1">
-                Outside the 99-card set. {SECRET_ODDS_LABEL} packs.
-              </p>
-            </div>
-            <span className="font-heading font-black text-2xl text-cyan-200">
-              ×{secretCopies.length}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        {filter === "all" &&
+          (secretCopies.length > 0 ? (
             <CollectibleCard
+              number={SECRET_NUMBER}
               face={SECRET_CARD}
               variant="diamond"
-              grade={
-                secretCopies.some((card) => card.grade !== undefined)
-                  ? Math.max(
-                      ...secretCopies
-                        .map((card) => card.grade)
-                        .filter((grade): grade is number => grade !== undefined),
-                    )
-                  : undefined
-              }
+              grade={secretTopGrade}
               duplicates={secretCopies.length - 1}
+              badge="Secret"
               onClick={() =>
                 setOpenPlayer((current) =>
                   current === SECRET_CARD.playerId ? null : SECRET_CARD.playerId,
                 )
               }
             />
-          </div>
-        </div>
-      )}
+          ) : (
+            <EmptySlot number={SECRET_NUMBER} name="???" variant="diamond" mystery />
+          ))}
+      </div>
 
       {openPlayer && (
         <GradingPanel
