@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { SECRET_CARD } from "@/lib/games/packs";
+import { SECRET_CARD, SECRET_ODDS_LABEL } from "@/lib/games/packs";
 
 type Stage = "rumble" | "break" | "reveal";
 
@@ -93,8 +93,10 @@ export function SecretCutscene({ onDone }: Props) {
                   Secret Rarity
                 </p>
                 <p className="cutscene-sub text-ndl-text text-sm sm:text-base">
-                  <span className="font-heading font-black text-ndl-gold">1 in 1,000</span> packs.
-                  You just pulled one.
+                  <span className="font-heading font-black text-ndl-gold">
+                    {SECRET_ODDS_LABEL}
+                  </span>{" "}
+                  packs. You just pulled one.
                 </p>
                 <button
                   type="button"
