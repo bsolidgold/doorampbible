@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useCallback, useState } from "react";
 import { DUEL_STATS, type DuelCard, type DuelStat } from "@/lib/games/quiz";
+import { DUEL_PER_CORRECT } from "@/lib/games/packs";
+import { award } from "@/lib/games/wallet";
+import { DooAward, DooBalance } from "@/components/games/DooBalance";
 
 interface Props {
   roster: DuelCard[];
@@ -90,6 +93,7 @@ export function DoorampDuel({ roster }: Props) {
   const [phase, setPhase] = useState<Phase>("asking");
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState<number>(() => bestStreak());
+  const [runEarnings, setRunEarnings] = useState(0);
 
   const choose = useCallback(
     (side: "left" | "right") => {
@@ -103,6 +107,9 @@ export function DoorampDuel({ roster }: Props) {
         const next = streak + 1;
         setStreak(next);
         setPhase("right");
+        // Paid per correct answer, so a long streak is worth chasing.
+        award(DUEL_PER_CORRECT, "Stat Duel answer");
+        setRunEarnings((total) => total + DUEL_PER_CORRECT);
         if (next > best) {
           setBest(next);
           try {
@@ -125,6 +132,7 @@ export function DoorampDuel({ roster }: Props) {
 
   function restart() {
     setStreak(0);
+    setRunEarnings(0);
     next();
   }
 
@@ -133,6 +141,10 @@ export function DoorampDuel({ roster }: Props) {
 
   return (
     <div className="space-y-5">
+      <div className="flex justify-end">
+        <DooBalance />
+      </div>
+
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-ndl-muted">
@@ -172,7 +184,7 @@ export function DoorampDuel({ roster }: Props) {
       {phase === "right" && (
         <div className="text-center space-y-3">
           <p className="font-heading font-bold text-sm uppercase tracking-widest text-green-500">
-            Correct
+            Correct · +Ð{DUEL_PER_CORRECT}
           </p>
           <button
             type="button"
@@ -189,6 +201,7 @@ export function DoorampDuel({ roster }: Props) {
           <p className="font-heading font-bold text-sm uppercase tracking-widest text-ndl-accent">
             Wrong — streak ended at {streak}
           </p>
+          <DooAward amount={runEarnings} reason="earned this run" />
           <button
             type="button"
             onClick={restart}

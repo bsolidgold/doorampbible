@@ -165,3 +165,79 @@
   from { width: 4px; }
   to { width: 100%; }
 }
+
+/* ------------------------------------------------------------------ cards */
+/* Collectible player cards. The holo and gold treatments are the whole point
+   of a pack opening, so they get real movement rather than a coloured border. */
+
+.card-holo {
+  position: relative;
+  overflow: hidden;
+  border-color: #7dd3fc;
+}
+
+.card-holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(125, 211, 252, 0.45) 38%,
+    rgba(244, 114, 182, 0.4) 46%,
+    rgba(134, 239, 172, 0.4) 54%,
+    transparent 72%
+  );
+  background-size: 260% 260%;
+  mix-blend-mode: screen;
+  animation: holo-sweep 4.5s ease-in-out infinite;
+}
+
+@keyframes holo-sweep {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.card-gold {
+  position: relative;
+  overflow: hidden;
+  border-color: #D4AF37;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+.card-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(212, 175, 55, 0.65) 45%,
+    rgba(255, 240, 180, 0.75) 52%,
+    rgba(212, 175, 55, 0.65) 59%,
+    transparent 78%
+  );
+  background-size: 260% 260%;
+  mix-blend-mode: screen;
+  animation: holo-sweep 3s ease-in-out infinite;
+}
+
+/* The flip used when a pulled card is revealed. */
+.card-flip {
+  animation: card-flip-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center;
+}
+
+@keyframes card-flip-in {
+  0%   { transform: rotateY(90deg) scale(0.9); opacity: 0; }
+  60%  { transform: rotateY(-8deg) scale(1.02); opacity: 1; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-holo::after,
+  .card-gold::after { animation: none; }
+  .card-flip { animation: none; }
+}

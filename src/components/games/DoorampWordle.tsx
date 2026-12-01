@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { markGuess, type TileState } from "@/lib/games/wordle";
+import { wordlePayout } from "@/lib/games/packs";
+import { award, hasClaimed } from "@/lib/games/wallet";
+import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
   word: string;
@@ -61,6 +64,7 @@ export function DoorampWordle({ word, hint, number }: Props) {
   const [current, setCurrent] = useState("");
   const [toast, setToast] = useState("");
   const [copied, setCopied] = useState(false);
+  const [earned, setEarned] = useState(0);
 
   const done = status !== "playing";
 
@@ -87,6 +91,15 @@ export function DoorampWordle({ word, hint, number }: Props) {
     setStatus(nextStatus);
     setCurrent("");
     save(number, { guesses: nextGuesses, status: nextStatus });
+
+    // Pay out once per puzzle, however many times the page is reloaded.
+    if (nextStatus !== "playing") {
+      const claim = `wordle-${number}`;
+      if (!hasClaimed(claim)) {
+        const payout = wordlePayout(nextGuesses.length, nextStatus === "won");
+        setEarned(award(payout.amount, payout.reason, claim));
+      }
+    }
   }, [answer, current, flash, guesses, number]);
 
   const press = useCallback(
@@ -207,6 +220,7 @@ export function DoorampWordle({ word, hint, number }: Props) {
               : answer}
           </p>
           <p className="text-ndl-muted text-sm leading-relaxed">{hint}</p>
+          <DooAward amount={earned} />
           <button
             type="button"
             onClick={copyShare}

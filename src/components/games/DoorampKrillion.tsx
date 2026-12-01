@@ -7,6 +7,9 @@ import {
   type KrillionAnswer,
   type KrillionPuzzle,
 } from "@/lib/games/krillion";
+import { krillionPayout } from "@/lib/games/packs";
+import { award, hasClaimed } from "@/lib/games/wallet";
+import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
   puzzle: KrillionPuzzle;
@@ -32,6 +35,7 @@ export function DoorampKrillion({ puzzle }: Props) {
   const [results, setResults] = useState<Result[]>([]);
   const [secondsLeft, setSecondsLeft] = useState(SECONDS_PER_PROMPT);
   const [copied, setCopied] = useState(false);
+  const [earned, setEarned] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const prompt = puzzle.prompts[index];
@@ -84,6 +88,12 @@ export function DoorampKrillion({ puzzle }: Props) {
 
   function next() {
     if (index + 1 >= puzzle.prompts.length) {
+      // The round is done: pay out once for this puzzle number.
+      const claim = `krillion-${puzzle.number}`;
+      if (!hasClaimed(claim)) {
+        const payout = krillionPayout(score);
+        setEarned(award(payout.amount, payout.reason, claim));
+      }
       setPhase("over");
       return;
     }
@@ -163,6 +173,7 @@ export function DoorampKrillion({ puzzle }: Props) {
           </p>
           <p className="font-heading font-black text-5xl text-ndl-gold">{score}</p>
           <p className="text-ndl-muted text-sm">out of a possible {puzzle.maxScore}</p>
+          <DooAward amount={earned} />
           {perfect && (
             <p className="text-ndl-accent font-heading font-bold text-sm uppercase tracking-widest">
               Every rarest answer. Nobody does this.

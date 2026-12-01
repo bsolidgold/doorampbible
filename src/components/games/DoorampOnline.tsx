@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ONLINE_WIN_PAYOUT } from "@/lib/games/packs";
+import { award } from "@/lib/games/wallet";
+import { DooBalance } from "@/components/games/DooBalance";
 
 type Mode = "cpu" | "local";
 
@@ -310,7 +313,13 @@ export function DoorampOnline() {
             ball.live = false;
             if (shooter.score >= WIN_SCORE) {
               over = true;
-              flash = { text: `${shooter.name} wins`, sub: "Press R to run it back", ttl: 10_000 };
+              let sub = "Press R to run it back";
+              // Player one is the human in both modes; the CPU earns nothing.
+              if (shooter === one) {
+                award(ONLINE_WIN_PAYOUT, "Won a game of Dooramp Online");
+                sub = `+Ð${ONLINE_WIN_PAYOUT} Doo Dollars · press R to run it back`;
+              }
+              flash = { text: `${shooter.name} wins`, sub, ttl: 10_000 };
             } else {
               resetPossession(
                 shooter === one ? two : one,
@@ -510,6 +519,9 @@ export function DoorampOnline() {
             under the dome 1. First to {WIN_SCORE} wins.
           </p>
         </div>
+        <p className="text-ndl-muted text-sm">
+          Winning pays <span className="text-ndl-gold font-semibold">Ð{ONLINE_WIN_PAYOUT} Doo Dollars</span>.
+        </p>
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
@@ -532,6 +544,10 @@ export function DoorampOnline() {
 
   return (
     <div className="space-y-4">
+      <div className="flex justify-end">
+        <DooBalance />
+      </div>
+
       <canvas
         ref={canvasRef}
         width={WIDTH}
