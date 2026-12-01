@@ -250,6 +250,24 @@ export function listCard(cardId: string, price: number): boolean {
   return true;
 }
 
+/** List several identical cards at the same price in one go. */
+export function listCards(cardIds: string[], price: number): number {
+  const wallet = readWallet();
+  if (price < 1) return 0;
+
+  let listed = 0;
+  for (const cardId of cardIds) {
+    const index = wallet.cards.findIndex((card) => card.id === cardId);
+    if (index === -1) continue;
+    const [card] = wallet.cards.splice(index, 1);
+    wallet.listings.push({ id: card.id, card, price: Math.round(price), listedAt: Date.now() });
+    listed += 1;
+  }
+
+  if (listed > 0) writeWallet(wallet);
+  return listed;
+}
+
 /** Take a listing down. The card goes back into the collection. */
 export function unlistCard(listingId: string): boolean {
   const wallet = readWallet();

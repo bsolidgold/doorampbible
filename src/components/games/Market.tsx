@@ -16,7 +16,7 @@ import {
 } from "@/lib/games/market";
 import {
   buyOffer,
-  listCard,
+  listCards,
   onWalletChange,
   readWallet,
   settleListings,
@@ -35,8 +35,11 @@ type Tab = "buy" | "sell" | "listings";
 export function Market({ roster }: Props) {
   const [wallet, setWallet] = useState(() => readWallet());
   const [tab, setTab] = useState<Tab>("buy");
-  const [picked, setPicked] = useState<OwnedCard | null>(null);
+  /** The stack being sold from, keyed by player + variant + grade. */
+  const [pickedKey, setPickedKey] = useState<string | null>(null);
   const [price, setPrice] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [dupesOnly, setDupesOnly] = useState(true);
   const [justSold, setJustSold] = useState<Sale[]>([]);
   const [notice, setNotice] = useState("");
 
@@ -87,6 +90,38 @@ export function Market({ roster }: Props) {
     }
   }
 
+  /** Identical cards — same player, variant and grade — stack together. */
+  const stacks = (() => {
+    const map = new Map<string, { key: string; cards: OwnedCard[] }>();
+    for (const card of wallet.cards) {
+      const key = `${card.playerId}|${card.variant}|${card.grade ?? "-"}`;
+      const existing = map.get(key);
+      if (existing) existing.cards.push(card);
+      else map.set(key, { key, cards: [card] });
+    }
+    return [...map.values()].sort((a, b) => {
+      // Stacks with spares first, then by what they are worth.
+      if ((b.cards.length > 1 ? 1 : 0) !== (a.cards.length > 1 ? 1 : 0)) {
+        return (b.cards.length > 1 ? 1 : 0) - (a.cards.length > 1 ? 1 : 0);
+      }
+      const av = valueOf(a.cards[0].variant, a.cards[0].grade);
+      const bv = valueOf(b.cards[0].variant, b.cards[0].grade);
+      return bv - av;
+    });
+  })();
+
+  const dupeStacks = stacks.filter((stack) => stack.cards.length > 1);
+  const shownStacks = dupesOnly ? dupeStacks : stacks;
+  const picked = stacks.find((stack) => stack.key === pickedKey) ?? null;
+  const spares = picked ? picked.cards.length - 1 : 0;
+
+  function choose(stack: { key: string; cards: OwnedCard[] }) {
+    setPickedKey(stack.key);
+    setPrice(String(valueOf(stack.cards[0].variant, stack.cards[0].grade)));
+    // Default to selling the spares and keeping one.
+    setQuantity(Math.max(1, stack.cards.length - 1));
+  }
+
   function doList() {
     if (!picked) return;
     const asking = Number(price);
@@ -94,16 +129,18 @@ export function Market({ roster }: Props) {
       flash("Set a price first.");
       return;
     }
-    if (listCard(picked.id, asking)) {
+    const ids = picked.cards.slice(0, quantity).map((card) => card.id);
+    const listed = listCards(ids, asking);
+    if (listed > 0) {
       refresh();
-      setPicked(null);
+      setPickedKey(null);
       setPrice("");
       setTab("listings");
-      flash("Listed.");
+      flash(listed === 1 ? "Listed." : `Listed ${listed} cards.`);
     }
   }
 
-  const pickedValue = picked ? valueOf(picked.variant, picked.grade) : 0;
+  const pickedValue = picked ? valueOf(picked.cards[0].variant, picked.cards[0].grade) : 0;
   const asking = Number(price);
   const showSpeed = picked && Number.isFinite(asking) && asking >= 1;
 
@@ -211,64 +248,141 @@ export function Market({ roster }: Props) {
             </p>
           ) : (
             <>
-              <p className="text-ndl-muted text-sm">
-                Pick a card, name your price. Price it at or under what it is
-                worth and it goes quickly; ask far above and it will sit.
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-ndl-muted text-sm">
+                  Identical cards stack. Price it at or under what it is worth
+                  and it goes quickly; ask far above and it will sit.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDupesOnly((on) => !on);
+                    setPickedKey(null);
+                  }}
+                  className={`text-xs px-4 py-2 rounded-full border font-heading font-semibold uppercase tracking-widest transition-colors ${
+                    dupesOnly
+                      ? "border-ndl-accent text-ndl-accent"
+                      : "border-ndl-surface text-ndl-muted hover:text-ndl-text"
+                  }`}
+                >
+                  Duplicates only ({dupeStacks.length})
+                </button>
+              </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-2">
-                {wallet.cards.map((card) => {
-                  const face = faceOf(card.playerId);
-                  const chosen = picked?.id === card.id;
-                  return (
-                    <button
-                      key={card.id}
-                      type="button"
-                      onClick={() => {
-                        setPicked(card);
-                        setPrice(String(valueOf(card.variant, card.grade)));
-                      }}
-                      className={`rounded border-2 p-1.5 text-left transition-colors ${
-                        chosen ? "border-ndl-accent" : "border-transparent hover:border-ndl-surface"
-                      }`}
-                    >
-                      <p className="text-[10px] font-heading font-bold uppercase tracking-wider text-ndl-text truncate">
-                        {face.name}
-                      </p>
-                      <p
-                        className={`text-[10px] ${
-                          card.variant === "normal" ? "text-ndl-muted" : "text-ndl-gold"
+              {shownStacks.length === 0 ? (
+                <p className="rounded-lg border border-ndl-surface bg-ndl-secondary p-6 text-center text-ndl-muted text-sm">
+                  No duplicates right now — every card you hold is your only
+                  copy.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setDupesOnly(false)}
+                    className="text-ndl-accent hover:underline"
+                  >
+                    Show everything
+                  </button>
+                  .
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+                  {shownStacks.map((stack) => {
+                    const card = stack.cards[0];
+                    const face = faceOf(card.playerId);
+                    const chosen = pickedKey === stack.key;
+                    const extra = stack.cards.length - 1;
+                    return (
+                      <button
+                        key={stack.key}
+                        type="button"
+                        onClick={() => choose(stack)}
+                        className={`relative rounded border-2 p-2 text-left transition-colors ${
+                          chosen
+                            ? "border-ndl-accent bg-ndl-secondary"
+                            : "border-ndl-surface/60 hover:border-ndl-surface bg-ndl-secondary/60"
                         }`}
                       >
-                        {VARIANT_LABEL[card.variant]}
-                        {card.grade !== undefined && ` · ${card.grade}`}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
+                        {stack.cards.length > 1 && (
+                          <span className="absolute top-1.5 right-1.5 rounded-full bg-ndl-accent px-1.5 py-0.5 text-[9px] font-heading font-bold text-white">
+                            ×{stack.cards.length}
+                          </span>
+                        )}
+                        <p className="text-[11px] font-heading font-bold uppercase tracking-wider text-ndl-text truncate pr-6">
+                          {face.name}
+                        </p>
+                        <p
+                          className={`text-[10px] ${
+                            card.variant === "normal" ? "text-ndl-muted" : "text-ndl-gold"
+                          }`}
+                        >
+                          {VARIANT_LABEL[card.variant]}
+                          {card.grade !== undefined && ` · graded ${card.grade}`}
+                        </p>
+                        <p className="text-[10px] text-ndl-muted mt-0.5">
+                          {extra > 0 ? `${extra} spare` : "only copy"} · Ð
+                          {valueOf(card.variant, card.grade)} each
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {picked && (
                 <div className="rounded-lg border border-ndl-accent bg-ndl-secondary p-5 space-y-4">
                   <div className="flex flex-wrap items-start gap-4">
                     <div className="w-28 flex-shrink-0">
                       <CollectibleCard
-                        face={faceOf(picked.playerId)}
-                        variant={picked.variant}
-                        grade={picked.grade}
+                        face={faceOf(picked.cards[0].playerId)}
+                        variant={picked.cards[0].variant}
+                        grade={picked.cards[0].grade}
+                        duplicates={picked.cards.length - 1}
                       />
                     </div>
                     <div className="flex-1 min-w-[12rem] space-y-3">
                       <p className="text-ndl-muted text-sm">
-                        Worth about{" "}
+                        You hold{" "}
+                        <span className="text-ndl-text font-semibold">
+                          {picked.cards.length}
+                        </span>
+                        . Worth about{" "}
                         <span className="text-ndl-gold font-heading font-bold">
                           Ð{pickedValue}
-                        </span>
-                        {picked.grade !== undefined && (
-                          <span> as a {gradeLabel(picked.grade)} {picked.grade}</span>
+                        </span>{" "}
+                        each
+                        {picked.cards[0].grade !== undefined && (
+                          <span>
+                            {" "}
+                            as a {gradeLabel(picked.cards[0].grade)}{" "}
+                            {picked.cards[0].grade}
+                          </span>
                         )}
                         .
                       </p>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-ndl-muted">
+                          Sell
+                        </span>
+                        {Array.from({ length: picked.cards.length }, (_, i) => i + 1).map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => setQuantity(n)}
+                            className={`h-8 min-w-8 px-2 rounded border text-xs font-heading font-bold transition-colors ${
+                              quantity === n
+                                ? "border-ndl-accent text-ndl-accent"
+                                : "border-ndl-surface text-ndl-muted hover:text-ndl-text"
+                            }`}
+                          >
+                            {n}
+                          </button>
+                        ))}
+                        <span className="text-xs text-ndl-muted">
+                          {quantity >= picked.cards.length
+                            ? "keeps none"
+                            : `keeps ${picked.cards.length - quantity}`}
+                          {spares > 0 && quantity === spares && " · just the spares"}
+                        </span>
+                      </div>
 
                       <div className="flex gap-2">
                         <label htmlFor="market-price" className="sr-only">
@@ -278,7 +392,7 @@ export function Market({ roster }: Props) {
                           id="market-price"
                           type="number"
                           min={1}
-                          max={priceRange(picked.variant, picked.grade).max}
+                          max={priceRange(picked.cards[0].variant, picked.cards[0].grade).max}
                           value={price}
                           onChange={(event) => setPrice(event.target.value)}
                           className="w-36 bg-ndl-primary border border-ndl-surface rounded px-3 py-2.5 text-ndl-text focus:outline-none focus:border-ndl-accent transition-colors"
@@ -288,13 +402,19 @@ export function Market({ roster }: Props) {
                           onClick={doList}
                           className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
                         >
-                          List it
+                          {quantity === 1 ? "List it" : `List ${quantity}`}
                         </button>
                       </div>
 
                       {showSpeed && (
                         <p className="text-xs text-ndl-muted">
                           {speedLabel(asking, pickedValue)}
+                          {quantity > 1 && (
+                            <span>
+                              {" "}
+                              · Ð{Math.round(asking) * quantity} if all {quantity} sell
+                            </span>
+                          )}
                         </p>
                       )}
                     </div>
