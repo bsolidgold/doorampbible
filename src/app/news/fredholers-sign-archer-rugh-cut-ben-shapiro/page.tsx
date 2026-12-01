@@ -45,7 +45,7 @@ export default function FredholersSignArcherRughPage() {
         What It Means for the Fredholers
       </h2>
       <p>
-        Bowers now heads a roster of himself, Isaac Cameron, Isaac Solemen and Rugh. It is a lean group,
+        Bowers now heads a roster of himself, Isaac Cameron, Isaac Solomon and Rugh. It is a lean group,
         and one that will live or die on whether the new signing can contribute immediately. The Fredholers
         have made no secret of their frustration this season — this is the first real answer they have
         offered to it.

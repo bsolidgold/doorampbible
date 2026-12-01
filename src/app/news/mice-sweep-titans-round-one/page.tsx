@@ -3,20 +3,20 @@ import Link from "next/link";
 import { ArticleLayout } from "@/components/ndl/ArticleLayout";
 
 export const metadata: Metadata = {
-  title: "Two Games, Two Points: Mice Sweep the Titans — NDL Dooramp",
+  title: "Three Points in Two Games: Mice Sweep the Titans — NDL Dooramp",
 };
 
 export default function MiceSweepTitansPage() {
   return (
     <ArticleLayout
-      title="Two Games, Two Points: Mice Sweep the Titans"
+      title="Three Points in Two Games: Mice Sweep the Titans"
       date="November 28, 2026"
     >
       <p>
-        The Murray Mice are through to the next round, and they got there by the smallest margin the
-        format allows. <strong>12&ndash;11</strong>, then <strong>17&ndash;16</strong>. Two games, two
-        single-point wins, and the Trampoline Titans go home having lost a first-round series by a total
-        of two points.
+        The Murray Mice are through to the next round, and they got there about as narrowly as the
+        format allows. <strong>12&ndash;11</strong>, then <strong>18&ndash;16</strong>. Two games, two
+        wins, and the Trampoline Titans go home having lost a first-round series by a total of three
+        points.
       </p>
 
       <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
@@ -43,8 +43,9 @@ export default function MiceSweepTitansPage() {
         making a shot from the floor. Finn Anderegg added 12 on 22 one-point attempts.
       </p>
       <p>
-        Swartzfager answered with 14, including both of his two-point attempts. Jaxon Gladhart and Frank
-        Patrone chipped in the three points that turned out to be the series.
+        Swartzfager answered with 14, including both of his two-point attempts, and added a game-high
+        4 assists. Jaxon Gladhart and Frank Patrone chipped in two apiece &mdash; the points that turned
+        out to be the series.
       </p>
 
       <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
