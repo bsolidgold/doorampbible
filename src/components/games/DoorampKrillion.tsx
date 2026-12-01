@@ -8,7 +8,7 @@ import {
   type KrillionPuzzle,
 } from "@/lib/games/krillion";
 import { krillionPayout } from "@/lib/games/packs";
-import { award } from "@/lib/games/wallet";
+import { award, hasClaimed } from "@/lib/games/wallet";
 import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
@@ -36,6 +36,7 @@ export function DoorampKrillion({ puzzle }: Props) {
   const [secondsLeft, setSecondsLeft] = useState(SECONDS_PER_PROMPT);
   const [copied, setCopied] = useState(false);
   const [earned, setEarned] = useState(0);
+  const [alreadyPaid, setAlreadyPaid] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const prompt = puzzle.prompts[index];
@@ -88,9 +89,14 @@ export function DoorampKrillion({ puzzle }: Props) {
 
   function next() {
     if (index + 1 >= puzzle.prompts.length) {
-      // Krillion pays out every round, not once a day.
-      const payout = krillionPayout(score);
-      setEarned(award(payout.amount, payout.reason));
+      // Only the first round of the day pays. Replays are for the score.
+      const claim = `krillion-${puzzle.number}`;
+      if (hasClaimed(claim)) {
+        setAlreadyPaid(true);
+      } else {
+        const payout = krillionPayout(score);
+        setEarned(award(payout.amount, payout.reason, claim));
+      }
       setPhase("over");
       return;
     }
@@ -105,6 +111,7 @@ export function DoorampKrillion({ puzzle }: Props) {
     setResults([]);
     setGuess("");
     setEarned(0);
+    setAlreadyPaid(false);
     setSecondsLeft(SECONDS_PER_PROMPT);
     setPhase("playing");
     inputRef.current?.focus();
@@ -181,6 +188,12 @@ export function DoorampKrillion({ puzzle }: Props) {
           <p className="font-heading font-black text-5xl text-ndl-gold">{score}</p>
           <p className="text-ndl-muted text-sm">out of a possible {puzzle.maxScore}</p>
           <DooAward amount={earned} />
+          {alreadyPaid && (
+            <p className="text-ndl-muted text-xs">
+              Today&apos;s Doo Dollars are already collected — this one was for
+              the score.
+            </p>
+          )}
           {perfect && (
             <p className="text-ndl-accent font-heading font-bold text-sm uppercase tracking-widest">
               Every rarest answer. Nobody does this.
@@ -249,8 +262,8 @@ export function DoorampKrillion({ puzzle }: Props) {
         </ol>
 
         <p className="text-ndl-muted text-xs text-center">
-          Every round pays out. The seven prompts stay the same until midnight
-          UTC, when a fresh set comes round.
+          The first round each day pays Ð1 a point. Replay as often as you
+          like for the score. A fresh set of prompts arrives at midnight UTC.
         </p>
       </div>
     );

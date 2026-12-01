@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { MysteryPuzzle } from "@/lib/games/quiz";
-import { mysteryPayout } from "@/lib/games/packs";
-import { award, hasClaimed } from "@/lib/games/wallet";
+import { MYSTERY_PAYOUT, mysteryPayout } from "@/lib/games/packs";
+import { award } from "@/lib/games/wallet";
 import { DooAward } from "@/components/games/DooBalance";
 
 interface Props {
@@ -67,6 +67,14 @@ export function DoorampMystery({ puzzle }: Props) {
           )
           .slice(0, 6);
 
+  function playAgain() {
+    setGuesses([]);
+    setStatus("playing");
+    setQuery("");
+    setEarned(0);
+    save(puzzle.number, { guesses: [], status: "playing" });
+  }
+
   function guess(name: string) {
     if (done) return;
     const nextGuesses = [...guesses, name];
@@ -82,12 +90,10 @@ export function DoorampMystery({ puzzle }: Props) {
     setQuery("");
     save(puzzle.number, { guesses: nextGuesses, status: nextStatus });
 
+    // Pays every time you name them, with no daily limit.
     if (nextStatus !== "playing") {
-      const claim = `mystery-${puzzle.number}`;
-      if (!hasClaimed(claim)) {
-        const payout = mysteryPayout(nextGuesses.length, nextStatus === "won");
-        setEarned(award(payout.amount, payout.reason, claim));
-      }
+      const payout = mysteryPayout(nextGuesses.length, nextStatus === "won");
+      setEarned(award(payout.amount, payout.reason));
     }
   }
 
@@ -201,6 +207,13 @@ export function DoorampMystery({ puzzle }: Props) {
           <div className="flex flex-wrap gap-3 justify-center">
             <button
               type="button"
+              onClick={playAgain}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
+            >
+              Play again
+            </button>
+            <button
+              type="button"
               onClick={copyShare}
               className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
             >
@@ -213,7 +226,10 @@ export function DoorampMystery({ puzzle }: Props) {
               See their profile
             </a>
           </div>
-          <p className="text-ndl-muted text-xs">A new dooramper every day at midnight UTC.</p>
+          <p className="text-ndl-muted text-xs">
+            Ð{MYSTERY_PAYOUT} every time you name them, as often as you like. A
+            new dooramper arrives at midnight UTC.
+          </p>
         </div>
       )}
     </div>

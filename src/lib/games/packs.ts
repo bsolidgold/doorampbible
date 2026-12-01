@@ -27,10 +27,9 @@ export const SECRET_CARD = {
 
 /**
  * How often a pack's hit comes back as the secret diamond instead.
- * Temporarily 1 in 100 for testing — set the divisor back to 1000 for the
- * real rate. Everything that mentions the odds reads this one number.
+ * Everything that mentions the odds reads this one number.
  */
-export const SECRET_CHANCE = 1 / 100;
+export const SECRET_CHANCE = 1 / 1000;
 
 /** "1 in 100" — derived, so the wording can never drift from the rate. */
 export const SECRET_ODDS_LABEL = `1 in ${Math.round(1 / SECRET_CHANCE).toLocaleString()}`;
@@ -119,19 +118,20 @@ export function wordlePayout(guesses: number, won: boolean): Payout {
   };
 }
 
-/** Krillion: ten Doo Dollars for every point scored. Once per round. */
-export const KRILLION_PER_POINT = 10;
+/** Krillion: one Doo Dollar per point, and only the first round of the day pays. */
+export const KRILLION_PER_POINT = 1;
 
 export function krillionPayout(score: number): Payout {
   return { amount: score * KRILLION_PER_POINT, reason: "Krillion round" };
 }
 
-/** Guess the Dooramper: same shape as Wordle. Once per day. */
+/** Guess the Dooramper: a flat prize for naming them, as often as you like. */
+export const MYSTERY_PAYOUT = 20;
+
 export function mysteryPayout(guesses: number, won: boolean): Payout {
-  if (!won) return { amount: 10, reason: "Played Guess the Dooramper" };
-  const table = [100, 80, 65, 50, 40, 30];
+  if (!won) return { amount: 0, reason: "Did not get it" };
   return {
-    amount: table[Math.min(guesses, table.length) - 1] ?? 30,
+    amount: MYSTERY_PAYOUT,
     reason: `Named the dooramper in ${guesses}`,
   };
 }
