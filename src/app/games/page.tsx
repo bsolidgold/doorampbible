@@ -6,6 +6,7 @@ import {
   DUEL_PER_CORRECT,
   GRADING_PRICE,
   KRILLION_PER_POINT,
+  MYSTERY_PAYOUT,
   ONLINE_WIN_PAYOUT,
   PACK_PRICE,
 } from "@/lib/games/packs";
@@ -144,13 +145,16 @@ export default function GamesPage() {
         </p>
         <ul className="mt-4 space-y-1.5 text-sm text-ndl-muted">
           <li>
-            · <span className="text-ndl-text">Wordle</span> and{" "}
-            <span className="text-ndl-text">Guess the Dooramper</span> — up to Ð100,
-            more the fewer guesses you use. Once a day each.
+            · <span className="text-ndl-text">Wordle</span> — up to Ð100, more the
+            fewer guesses you use. Once a day.
           </li>
           <li>
-            · <span className="text-ndl-text">Krillion</span> — Ð{KRILLION_PER_POINT} for
-            every point scored, every round you play. Far and away the biggest earner.
+            · <span className="text-ndl-text">Guess the Dooramper</span> — Ð
+            {MYSTERY_PAYOUT} every time you name them, with no daily limit.
+          </li>
+          <li>
+            · <span className="text-ndl-text">Krillion</span> — Ð{KRILLION_PER_POINT} a
+            point, on the first round each day.
           </li>
           <li>
             · <span className="text-ndl-text">Stat Duel</span> — Ð{DUEL_PER_CORRECT} every
