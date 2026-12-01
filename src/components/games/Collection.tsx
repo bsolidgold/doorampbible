@@ -7,6 +7,7 @@ import { EmptySlot } from "@/components/games/EmptySlot";
 import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
+  SECRET_CARD,
   VARIANT_LABEL,
   gradeLabel,
   gradeOdds,
@@ -70,6 +71,8 @@ export function Collection({ roster }: Props) {
       };
     }),
   );
+
+  const secretCopies = cards.filter((card) => card.playerId === SECRET_CARD.playerId);
 
   const owned = roster.filter((face) =>
     cards.some((card) => card.playerId === face.playerId),
@@ -156,9 +159,53 @@ export function Collection({ roster }: Props) {
         )}
       </div>
 
+      {secretCopies.length > 0 && (
+        <div className="rounded-lg border-2 border-cyan-200/60 bg-ndl-secondary p-5">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-cyan-200">
+                Secret rarity
+              </p>
+              <p className="text-ndl-muted text-xs mt-1">
+                Outside the 99-card set. One pack in a thousand.
+              </p>
+            </div>
+            <span className="font-heading font-black text-2xl text-cyan-200">
+              ×{secretCopies.length}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+            <CollectibleCard
+              face={SECRET_CARD}
+              variant="diamond"
+              grade={
+                secretCopies.some((card) => card.grade !== undefined)
+                  ? Math.max(
+                      ...secretCopies
+                        .map((card) => card.grade)
+                        .filter((grade): grade is number => grade !== undefined),
+                    )
+                  : undefined
+              }
+              duplicates={secretCopies.length - 1}
+              onClick={() =>
+                setOpenPlayer((current) =>
+                  current === SECRET_CARD.playerId ? null : SECRET_CARD.playerId,
+                )
+              }
+            />
+          </div>
+        </div>
+      )}
+
       {openPlayer && (
         <GradingPanel
-          face={roster.find((entry) => entry.playerId === openPlayer)!}
+          face={
+            openPlayer === SECRET_CARD.playerId
+              ? SECRET_CARD
+              : roster.find((entry) => entry.playerId === openPlayer)!
+          }
           copies={cards.filter((card) => card.playerId === openPlayer)}
           balance={balance}
           grading={grading}
@@ -269,11 +316,13 @@ function GradingPanel({
             >
               <span
                 className={`text-xs font-heading font-bold uppercase tracking-widest ${
-                  card.variant === "gold"
-                    ? "text-ndl-gold"
-                    : card.variant === "holo"
-                      ? "text-sky-300"
-                      : "text-ndl-muted"
+                  card.variant === "diamond"
+                    ? "text-cyan-200"
+                    : card.variant === "gold"
+                      ? "text-ndl-gold"
+                      : card.variant === "holo"
+                        ? "text-sky-300"
+                        : "text-ndl-muted"
                 }`}
               >
                 {VARIANT_LABEL[card.variant]}

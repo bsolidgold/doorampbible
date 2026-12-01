@@ -35,12 +35,14 @@ const VARIANT_CLASS: Record<Variant, string> = {
   normal: "border-ndl-surface",
   holo: "card-holo",
   gold: "card-gold",
+  diamond: "card-diamond",
 };
 
 const VARIANT_TEXT: Record<Variant, string> = {
   normal: "text-ndl-muted",
   holo: "text-sky-300",
   gold: "text-ndl-gold",
+  diamond: "text-cyan-200",
 };
 
 export function CollectibleCard({
@@ -65,7 +67,13 @@ export function CollectibleCard({
       className={`relative block w-full text-left rounded-lg border-2 bg-ndl-secondary p-3 ${
         locked ? "border-ndl-surface/40 opacity-40" : VARIANT_CLASS[variant]
       } ${flip ? "card-reveal card-flash" : ""} ${
-        flip && hit ? (variant === "gold" ? "hit-burst gold-burst" : "hit-burst") : ""
+        flip && hit
+          ? variant === "diamond"
+            ? "hit-burst diamond-burst"
+            : variant === "gold"
+              ? "hit-burst gold-burst"
+              : "hit-burst"
+          : ""
       } ${onClick ? "cursor-pointer hover:border-ndl-accent transition-colors" : ""}`}
     >
       <div className="relative aspect-[3/4] w-full rounded overflow-hidden bg-ndl-primary">
