@@ -27,6 +27,8 @@ interface Props {
   /** Extra copies beyond the first. */
   duplicates?: number;
   badge?: string;
+  /** Position in the 99-card set, shown on the card. */
+  number?: number;
 }
 
 const VARIANT_CLASS: Record<Variant, string> = {
@@ -52,6 +54,7 @@ export function CollectibleCard({
   onClick,
   duplicates = 0,
   badge,
+  number,
 }: Props) {
   const Tag = onClick ? "button" : "div";
 
@@ -75,7 +78,13 @@ export function CollectibleCard({
         />
       </div>
 
-      <p className="mt-2 font-heading font-bold text-xs uppercase tracking-wider text-ndl-text leading-tight">
+      {number !== undefined && (
+        <p className="mt-2 text-[9px] font-heading font-bold tracking-[0.2em] text-ndl-muted">
+          #{String(number).padStart(3, "0")}
+        </p>
+      )}
+
+      <p className="mt-0.5 font-heading font-bold text-xs uppercase tracking-wider text-ndl-text leading-tight">
         {face.name}
       </p>
       <p className="text-[10px] text-ndl-muted mt-0.5 truncate">{face.team}</p>

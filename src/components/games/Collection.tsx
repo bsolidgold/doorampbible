@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CollectibleCard, type CardFace } from "@/components/games/CollectibleCard";
+import { EmptySlot } from "@/components/games/EmptySlot";
 import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
@@ -12,7 +13,6 @@ import {
   type Variant,
 } from "@/lib/games/packs";
 import {
-  countsFor,
   gradeCard,
   onWalletChange,
   readWallet,
@@ -25,14 +25,6 @@ interface Props {
 }
 
 const VARIANTS: Variant[] = ["normal", "holo", "gold"];
-
-/** The best variant owned decides which version of a player the grid shows. */
-function bestVariant(counts: Record<Variant, number>): Variant | null {
-  if (counts.gold > 0) return "gold";
-  if (counts.holo > 0) return "holo";
-  if (counts.normal > 0) return "normal";
-  return null;
-}
 
 export function Collection({ roster }: Props) {
   const [cards, setCards] = useState<OwnedCard[]>(() => readWallet().cards);
@@ -59,28 +51,34 @@ export function Collection({ roster }: Props) {
     [],
   );
 
-  const rows = roster.map((face) => {
-    const counts = countsFor(cards, face.playerId);
-    const grades = cards
-      .filter((card) => card.playerId === face.playerId && card.grade !== undefined)
-      .map((card) => card.grade as number);
-    return {
-      face,
-      counts,
-      best: bestVariant(counts),
-      topGrade: grades.length > 0 ? Math.max(...grades) : undefined,
-    };
-  });
-
-  const owned = rows.filter((row) => row.best !== null).length;
-  const possible = roster.length * VARIANTS.length;
-  const distinct = rows.reduce(
-    (sum, row) => sum + VARIANTS.filter((v) => row.counts[v] > 0).length,
-    0,
+  // The set: every player in all three variants, numbered 001 upward with a
+  // player's three sitting together.
+  const setEntries = roster.flatMap((face, playerIndex) =>
+    VARIANTS.map((variant, variantIndex) => {
+      const copies = cards.filter(
+        (card) => card.playerId === face.playerId && card.variant === variant,
+      );
+      const grades = copies
+        .map((card) => card.grade)
+        .filter((grade): grade is number => grade !== undefined);
+      return {
+        number: playerIndex * VARIANTS.length + variantIndex + 1,
+        face,
+        variant,
+        count: copies.length,
+        topGrade: grades.length > 0 ? Math.max(...grades) : undefined,
+      };
+    }),
   );
 
+  const owned = roster.filter((face) =>
+    cards.some((card) => card.playerId === face.playerId),
+  ).length;
+  const possible = setEntries.length;
+  const distinct = setEntries.filter((entry) => entry.count > 0).length;
+
   const shown =
-    filter === "all" ? rows : rows.filter((row) => row.counts[filter] > 0);
+    filter === "all" ? setEntries : setEntries.filter((entry) => entry.variant === filter);
 
   return (
     <div className="space-y-6">
@@ -131,51 +129,32 @@ export function Collection({ roster }: Props) {
         ))}
       </div>
 
-      {shown.length === 0 ? (
-        <p className="text-ndl-muted text-sm bg-ndl-secondary border border-ndl-surface rounded-lg p-6 text-center">
-          Nothing here yet.{" "}
-          <Link href="/games/packs" className="text-ndl-accent hover:underline">
-            Open a pack
-          </Link>{" "}
-          to start the collection.
-        </p>
-      ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
-          {shown.map(({ face, counts, best, topGrade }) => {
-            const variant = filter === "all" ? best : filter;
-            const total = VARIANTS.reduce((sum, v) => sum + counts[v], 0);
-            return (
-              <div key={face.playerId} className="space-y-1">
-                <CollectibleCard
-                  face={face}
-                  variant={variant ?? "normal"}
-                  locked={variant === null}
-                  grade={topGrade}
-                  onClick={
-                    variant === null
-                      ? undefined
-                      : () =>
-                          setOpenPlayer((current) =>
-                            current === face.playerId ? null : face.playerId,
-                          )
-                  }
-                  duplicates={
-                    variant === null ? 0 : Math.max(0, (filter === "all" ? total : counts[filter]) - 1)
-                  }
-                />
-                {variant !== null && (
-                  <p className="text-[10px] text-center text-ndl-muted">
-                    {VARIANTS.filter((v) => counts[v] > 0)
-                      .map((v) => `${VARIANT_LABEL[v]} ×${counts[v]}`)
-                      .join(" · ")}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
-
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        {shown.map((entry) =>
+          entry.count > 0 ? (
+            <CollectibleCard
+              key={entry.number}
+              number={entry.number}
+              face={entry.face}
+              variant={entry.variant}
+              grade={entry.topGrade}
+              duplicates={entry.count - 1}
+              onClick={() =>
+                setOpenPlayer((current) =>
+                  current === entry.face.playerId ? null : entry.face.playerId,
+                )
+              }
+            />
+          ) : (
+            <EmptySlot
+              key={entry.number}
+              number={entry.number}
+              name={entry.face.name}
+              variant={entry.variant}
+            />
+          ),
+        )}
+      </div>
 
       {openPlayer && (
         <GradingPanel
