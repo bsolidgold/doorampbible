@@ -84,9 +84,11 @@ export function wordlePayout(guesses: number, won: boolean): Payout {
   };
 }
 
-/** Krillion: one Doo Dollar per ten points. Once per round. */
+/** Krillion: ten Doo Dollars for every point scored. Once per round. */
+export const KRILLION_PER_POINT = 10;
+
 export function krillionPayout(score: number): Payout {
-  return { amount: Math.max(5, Math.round(score / 10)), reason: "Krillion round" };
+  return { amount: score * KRILLION_PER_POINT, reason: "Krillion round" };
 }
 
 /** Guess the Dooramper: same shape as Wordle. Once per day. */
