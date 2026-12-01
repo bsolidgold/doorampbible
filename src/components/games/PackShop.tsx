@@ -77,7 +77,7 @@ export function PackShop({ roster }: Props) {
 
         <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row gap-6 items-center">
-            <div className="relative w-36 h-48 flex-shrink-0 rounded-lg border-2 border-ndl-gold bg-gradient-to-br from-ndl-surface to-ndl-primary flex items-center justify-center card-gold">
+            <div className="relative w-36 h-48 flex-shrink-0 rounded-lg border-2 border-ndl-gold bg-gradient-to-br from-ndl-surface to-ndl-primary flex items-center justify-center card-gold pack-idle">
               <span className="relative font-heading font-black text-ndl-gold text-center text-sm uppercase tracking-widest leading-tight px-2">
                 NDL
                 <br />
@@ -154,6 +154,7 @@ export function PackShop({ roster }: Props) {
                   face={face}
                   variant={card.variant}
                   flip
+                  hit={card.isHit}
                   badge={
                     newOnes.has(`${card.playerId}-${card.variant}`)
                       ? "New"
@@ -163,7 +164,11 @@ export function PackShop({ roster }: Props) {
                   }
                 />
               ) : (
-                <div className="rounded-lg border-2 border-ndl-surface bg-gradient-to-br from-ndl-surface to-ndl-primary aspect-[3/4.35] flex items-center justify-center">
+                <div
+                  className={`rounded-lg border-2 border-ndl-surface bg-gradient-to-br from-ndl-surface to-ndl-primary aspect-[3/4.35] flex items-center justify-center ${
+                    index === revealed ? "pack-idle border-ndl-gold/60" : ""
+                  }`}
+                >
                   <span className="font-heading font-black text-ndl-muted text-xs uppercase tracking-widest">
                     NDL
                   </span>

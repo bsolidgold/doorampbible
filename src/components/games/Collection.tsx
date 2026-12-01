@@ -4,9 +4,16 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CollectibleCard, type CardFace } from "@/components/games/CollectibleCard";
 import { DooBalance } from "@/components/games/DooBalance";
-import { VARIANT_LABEL, type Variant } from "@/lib/games/packs";
+import {
+  GRADING_PRICE,
+  VARIANT_LABEL,
+  gradeLabel,
+  gradeOdds,
+  type Variant,
+} from "@/lib/games/packs";
 import {
   countsFor,
+  gradeCard,
   onWalletChange,
   readWallet,
   resetWallet,
@@ -32,6 +39,13 @@ export function Collection({ roster }: Props) {
   const [packs, setPacks] = useState<number>(() => readWallet().packsOpened);
   const [filter, setFilter] = useState<"all" | Variant>("all");
   const [confirmReset, setConfirmReset] = useState(false);
+  const [balance, setBalance] = useState<number>(() => readWallet().balance);
+  const [graded, setGraded] = useState<number>(() => readWallet().cardsGraded);
+  /** The player whose individual copies are open below the grid. */
+  const [openPlayer, setOpenPlayer] = useState<string | null>(null);
+  /** Card currently in the grading machine, and the grade it just got. */
+  const [grading, setGrading] = useState<string | null>(null);
+  const [justGraded, setJustGraded] = useState<{ id: string; grade: number } | null>(null);
 
   useEffect(
     () =>
@@ -39,13 +53,23 @@ export function Collection({ roster }: Props) {
         const wallet = readWallet();
         setCards(wallet.cards);
         setPacks(wallet.packsOpened);
+        setBalance(wallet.balance);
+        setGraded(wallet.cardsGraded);
       }),
     [],
   );
 
   const rows = roster.map((face) => {
     const counts = countsFor(cards, face.playerId);
-    return { face, counts, best: bestVariant(counts) };
+    const grades = cards
+      .filter((card) => card.playerId === face.playerId && card.grade !== undefined)
+      .map((card) => card.grade as number);
+    return {
+      face,
+      counts,
+      best: bestVariant(counts),
+      topGrade: grades.length > 0 ? Math.max(...grades) : undefined,
+    };
   });
 
   const owned = rows.filter((row) => row.best !== null).length;
@@ -70,12 +94,13 @@ export function Collection({ roster }: Props) {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {[
           { label: "Players found", value: `${owned}/${roster.length}` },
           { label: "Variants", value: `${distinct}/${possible}` },
           { label: "Cards held", value: cards.length },
           { label: "Packs opened", value: packs },
+          { label: "Cards graded", value: graded },
         ].map((tile) => (
           <div
             key={tile.label}
@@ -116,7 +141,7 @@ export function Collection({ roster }: Props) {
         </p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
-          {shown.map(({ face, counts, best }) => {
+          {shown.map(({ face, counts, best, topGrade }) => {
             const variant = filter === "all" ? best : filter;
             const total = VARIANTS.reduce((sum, v) => sum + counts[v], 0);
             return (
@@ -125,6 +150,15 @@ export function Collection({ roster }: Props) {
                   face={face}
                   variant={variant ?? "normal"}
                   locked={variant === null}
+                  grade={topGrade}
+                  onClick={
+                    variant === null
+                      ? undefined
+                      : () =>
+                          setOpenPlayer((current) =>
+                            current === face.playerId ? null : face.playerId,
+                          )
+                  }
                   duplicates={
                     variant === null ? 0 : Math.max(0, (filter === "all" ? total : counts[filter]) - 1)
                   }
@@ -140,6 +174,28 @@ export function Collection({ roster }: Props) {
             );
           })}
         </div>
+      )}
+
+
+      {openPlayer && (
+        <GradingPanel
+          face={roster.find((entry) => entry.playerId === openPlayer)!}
+          copies={cards.filter((card) => card.playerId === openPlayer)}
+          balance={balance}
+          grading={grading}
+          justGraded={justGraded}
+          onClose={() => setOpenPlayer(null)}
+          onGrade={(cardId) => {
+            if (grading) return;
+            setGrading(cardId);
+            // A short spin so the result lands rather than blinking into place.
+            window.setTimeout(() => {
+              const grade = gradeCard(cardId);
+              setGrading(null);
+              if (grade !== null) setJustGraded({ id: cardId, grade });
+            }, 1100);
+          }}
+        />
       )}
 
       <div className="pt-4 border-t border-ndl-surface/50 text-center space-y-2">
@@ -177,6 +233,132 @@ export function Collection({ roster }: Props) {
             Reset collection
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+interface GradingPanelProps {
+  face: CardFace;
+  copies: OwnedCard[];
+  balance: number;
+  grading: string | null;
+  justGraded: { id: string; grade: number } | null;
+  onGrade: (cardId: string) => void;
+  onClose: () => void;
+}
+
+function GradingPanel({
+  face,
+  copies,
+  balance,
+  grading,
+  justGraded,
+  onGrade,
+  onClose,
+}: GradingPanelProps) {
+  const ungraded = copies.filter((card) => card.grade === undefined).length;
+
+  return (
+    <div className="bg-ndl-secondary border border-ndl-accent rounded-lg p-5 space-y-4">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="font-heading font-bold text-lg uppercase tracking-wider text-ndl-text">
+            {face.name}
+          </h3>
+          <p className="text-ndl-muted text-xs mt-0.5">
+            {copies.length} card{copies.length === 1 ? "" : "s"} · {ungraded} ungraded
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted hover:text-ndl-accent transition-colors"
+        >
+          Close
+        </button>
+      </div>
+
+      <ul className="space-y-2">
+        {copies.map((card) => {
+          const isGrading = grading === card.id;
+          const fresh = justGraded?.id === card.id;
+          return (
+            <li
+              key={card.id}
+              className="flex items-center justify-between gap-3 rounded border border-ndl-surface px-3 py-2"
+            >
+              <span
+                className={`text-xs font-heading font-bold uppercase tracking-widest ${
+                  card.variant === "gold"
+                    ? "text-ndl-gold"
+                    : card.variant === "holo"
+                      ? "text-sky-300"
+                      : "text-ndl-muted"
+                }`}
+              >
+                {VARIANT_LABEL[card.variant]}
+              </span>
+
+              {isGrading ? (
+                <span className="flex items-center gap-2 text-xs text-ndl-muted">
+                  <span className="grading-spin inline-block h-5 w-5 rounded border-2 border-ndl-gold" />
+                  Grading…
+                </span>
+              ) : card.grade !== undefined ? (
+                <span className="flex items-center gap-2">
+                  <span className="text-xs text-ndl-muted">{gradeLabel(card.grade)}</span>
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded border-2 font-heading font-black ${
+                      card.grade === 10
+                        ? "border-ndl-gold text-ndl-gold grade-gem"
+                        : card.grade >= 8
+                          ? "border-sky-300 text-sky-300"
+                          : "border-ndl-surface text-ndl-text"
+                    } ${fresh ? "grade-stamp" : ""}`}
+                  >
+                    {card.grade}
+                  </span>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onGrade(card.id)}
+                  disabled={balance < GRADING_PRICE || grading !== null}
+                  className="text-[10px] px-3 py-1.5 rounded font-heading font-bold uppercase tracking-widest bg-ndl-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+                >
+                  Grade · Ð{GRADING_PRICE}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {balance < GRADING_PRICE && ungraded > 0 && (
+        <p className="text-ndl-muted text-xs">
+          Grading costs Ð{GRADING_PRICE}. You have Ð{balance}.
+        </p>
+      )}
+
+      <div>
+        <p className="text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-ndl-muted mb-2">
+          Grade odds
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {gradeOdds().map((row) => (
+            <span
+              key={row.grade}
+              className={`text-[10px] px-2 py-1 rounded border ${
+                row.grade === 10
+                  ? "border-ndl-gold text-ndl-gold"
+                  : "border-ndl-surface text-ndl-muted"
+              }`}
+            >
+              {row.grade} · {row.percent}%
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
