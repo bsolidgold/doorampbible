@@ -6,8 +6,12 @@ export const maxDuration = 60;
 
 const MAX_QUESTION_LENGTH = 400;
 
-/** Opus unless the league sets something cheaper in the hosting environment. */
-const MODEL = process.env.NDL_AI_MODEL || "claude-opus-5-5";
+/**
+ * Sonnet by default: plenty sharp for rulebook and stat questions, and a
+ * fraction of Opus per question. Override with NDL_AI_MODEL in the hosting
+ * environment ("claude-haiku-5-5" is cheaper still, "claude-opus-5-5" sharper).
+ */
+const MODEL = process.env.NDL_AI_MODEL || "claude-sonnet-5-5";
 
 export async function POST(request: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
