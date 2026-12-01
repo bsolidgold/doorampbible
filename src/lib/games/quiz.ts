@@ -66,10 +66,19 @@ export interface MysteryClue {
   value: string;
 }
 
-export interface MysteryPuzzle {
-  number: number;
+/** One player to be guessed, with the clues that give them away. */
+export interface MysteryEntry {
   answer: { id: string; name: string; photo: string };
   clues: MysteryClue[];
+}
+
+export interface MysteryPuzzle {
+  /** The day number, used for the daily save and the shared result. */
+  number: number;
+  /** The player for the first round of the day. */
+  daily: MysteryEntry;
+  /** Every player who can turn up on a replay, today's included. */
+  pool: MysteryEntry[];
   /** Every name a guess can be chosen from. */
   roster: { id: string; name: string }[];
 }
@@ -128,19 +137,27 @@ function cluesFor(player: Player): MysteryClue[] {
   return clues;
 }
 
+function entryFor(player: Player): MysteryEntry {
+  return {
+    answer: { id: player.id, name: player.name, photo: player.photo },
+    clues: cluesFor(player),
+  };
+}
+
 export function dailyMystery(now: Date = new Date()): MysteryPuzzle {
   const number = dayNumber(now);
+
   // Only players with a real record, so the clues say something.
-  const pool = players
+  const eligible = players
     .filter((player) => appearances(player.id).length > 0)
     .sort((a, b) => a.id.localeCompare(b.id));
 
-  const player = pool[(number * 7) % pool.length];
+  const featured = eligible[(number * 7) % eligible.length];
 
   return {
     number,
-    answer: { id: player.id, name: player.name, photo: player.photo },
-    clues: cluesFor(player),
+    daily: entryFor(featured),
+    pool: eligible.map(entryFor),
     roster: players
       .map((p) => ({ id: p.id, name: p.name }))
       .sort((a, b) => a.name.localeCompare(b.name)),
