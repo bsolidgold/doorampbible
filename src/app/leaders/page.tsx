@@ -193,15 +193,31 @@ export default function LeadersPage() {
                     {record.value}
                   </td>
                   <td className="px-4 py-2.5">
-                    <Link
-                      href={`/players/${record.playerId}`}
-                      className="text-ndl-text hover:text-ndl-accent transition-colors whitespace-nowrap"
-                    >
-                      {record.playerName}
-                    </Link>
+                    <div className="flex flex-col gap-0.5">
+                      {record.holders.map((holder) => (
+                        <Link
+                          key={`${holder.playerId}-${holder.date}`}
+                          href={`/players/${holder.playerId}`}
+                          className="text-ndl-text hover:text-ndl-accent transition-colors whitespace-nowrap"
+                        >
+                          {holder.playerName}
+                        </Link>
+                      ))}
+                    </div>
+                    {record.holders.length > 1 && (
+                      <span className="mt-1 inline-block text-[10px] font-heading font-bold uppercase tracking-widest text-ndl-gold">
+                        Tied
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-2.5 text-ndl-muted text-xs whitespace-nowrap">
-                    {record.matchup} &middot; {record.date}
+                    <div className="flex flex-col gap-0.5">
+                      {record.holders.map((holder) => (
+                        <span key={`${holder.playerId}-${holder.date}`}>
+                          {holder.matchup} &middot; {holder.date}
+                        </span>
+                      ))}
+                    </div>
                   </td>
                 </tr>
               ))}
