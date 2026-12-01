@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/rules", label: "Rules" },
   { href: "/history", label: "History" },
   { href: "/stats", label: "Stats" },
+  { href: "/leaders", label: "Leaders" },
   { href: "/standings", label: "Standings" },
   { href: "/schedule", label: "Schedule" },
   { href: "/feedback", label: "Feedback" },
@@ -28,10 +29,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   return (
     <header
@@ -115,6 +112,7 @@ export function Navbar() {
                 <li key={href}>
                   <Link
                     href={href}
+                    onClick={() => setMenuOpen(false)}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
                     className={`block px-6 py-3 text-sm font-heading font-semibold uppercase tracking-widest border-b border-ndl-surface/50 transition-colors ${
