@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { Variant } from "@/lib/games/packs";
+import { gradeLabel, type Variant } from "@/lib/games/packs";
 
 export interface CardFace {
   playerId: string;
@@ -15,8 +15,15 @@ interface Props {
   variant: Variant;
   /** Dims the card and hides the sheen — used for players not yet pulled. */
   locked?: boolean;
-  /** Plays the reveal flip. */
+  /** Plays the reveal animation used when a pack is opened. */
   flip?: boolean;
+  /** Marks this as the pack's guaranteed hit, which gets a burst behind it. */
+  hit?: boolean;
+  /** 1 to 10 once graded. */
+  grade?: number;
+  /** Plays the stamp animation, for a grade awarded just now. */
+  gradeJustAwarded?: boolean;
+  onClick?: () => void;
   /** Extra copies beyond the first. */
   duplicates?: number;
   badge?: string;
@@ -39,14 +46,24 @@ export function CollectibleCard({
   variant,
   locked = false,
   flip = false,
+  hit = false,
+  grade,
+  gradeJustAwarded = false,
+  onClick,
   duplicates = 0,
   badge,
 }: Props) {
+  const Tag = onClick ? "button" : "div";
+
   return (
-    <div
-      className={`relative rounded-lg border-2 bg-ndl-secondary p-3 ${
+    <Tag
+      type={onClick ? "button" : undefined}
+      onClick={onClick}
+      className={`relative block w-full text-left rounded-lg border-2 bg-ndl-secondary p-3 ${
         locked ? "border-ndl-surface/40 opacity-40" : VARIANT_CLASS[variant]
-      } ${flip ? "card-flip" : ""}`}
+      } ${flip ? "card-reveal card-flash" : ""} ${
+        flip && hit ? (variant === "gold" ? "hit-burst gold-burst" : "hit-burst") : ""
+      } ${onClick ? "cursor-pointer hover:border-ndl-accent transition-colors" : ""}`}
     >
       <div className="relative aspect-[3/4] w-full rounded overflow-hidden bg-ndl-primary">
         <Image
@@ -82,6 +99,30 @@ export function CollectibleCard({
           {badge}
         </span>
       )}
-    </div>
+
+      {grade !== undefined && !locked && (
+        <span
+          className={`absolute -bottom-2 -right-2 z-10 flex flex-col items-center justify-center rounded-md border-2 px-2 py-1 ${
+            grade === 10
+              ? "border-ndl-gold bg-ndl-primary grade-gem"
+              : grade >= 8
+                ? "border-sky-300 bg-ndl-primary"
+                : "border-ndl-surface bg-ndl-primary"
+          } ${gradeJustAwarded ? "grade-stamp" : ""}`}
+          title={`${gradeLabel(grade)} — graded ${grade} of 10`}
+        >
+          <span
+            className={`font-heading font-black leading-none text-lg ${
+              grade === 10 ? "text-ndl-gold" : grade >= 8 ? "text-sky-300" : "text-ndl-text"
+            }`}
+          >
+            {grade}
+          </span>
+          <span className="text-[7px] font-heading font-bold uppercase tracking-widest text-ndl-muted">
+            Grade
+          </span>
+        </span>
+      )}
+    </Tag>
   );
 }

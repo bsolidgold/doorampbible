@@ -106,3 +106,57 @@ export const DUEL_PER_CORRECT = 5;
 
 /** Winning a game of Dooramp Online. */
 export const ONLINE_WIN_PAYOUT = 40;
+
+/* --------------------------------------------------------------- grading */
+
+/** What it costs to send one card off to be graded. */
+export const GRADING_PRICE = 100;
+
+/**
+ * Grade weights, out of 100. Most cards come back somewhere in the sevens and
+ * eights; a perfect 10 lands about one time in twelve, and a really poor grade
+ * is rare enough to be funny rather than annoying.
+ */
+const GRADE_WEIGHTS: { grade: number; weight: number }[] = [
+  { grade: 1, weight: 2 },
+  { grade: 2, weight: 3 },
+  { grade: 3, weight: 4 },
+  { grade: 4, weight: 6 },
+  { grade: 5, weight: 9 },
+  { grade: 6, weight: 13 },
+  { grade: 7, weight: 19 },
+  { grade: 8, weight: 21 },
+  { grade: 9, weight: 15 },
+  { grade: 10, weight: 8 },
+];
+
+export const GRADE_TOTAL_WEIGHT = GRADE_WEIGHTS.reduce((sum, row) => sum + row.weight, 0);
+
+/** Roll a grade from 1 to 10. */
+export function rollGrade(rng: Rng = Math.random): number {
+  let ticket = rng() * GRADE_TOTAL_WEIGHT;
+  for (const row of GRADE_WEIGHTS) {
+    ticket -= row.weight;
+    if (ticket < 0) return row.grade;
+  }
+  return GRADE_WEIGHTS[GRADE_WEIGHTS.length - 1].grade;
+}
+
+/** The label a grade earns, in the style of a grading house. */
+export function gradeLabel(grade: number): string {
+  if (grade === 10) return "Gem Mint";
+  if (grade === 9) return "Mint";
+  if (grade === 8) return "Near Mint";
+  if (grade === 7) return "Excellent";
+  if (grade >= 5) return "Very Good";
+  if (grade >= 3) return "Good";
+  return "Poor";
+}
+
+/** Chance of each grade, for showing the odds honestly on the page. */
+export function gradeOdds(): { grade: number; percent: number }[] {
+  return GRADE_WEIGHTS.map((row) => ({
+    grade: row.grade,
+    percent: Math.round((row.weight / GRADE_TOTAL_WEIGHT) * 100),
+  }));
+}

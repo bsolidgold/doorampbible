@@ -1,6 +1,6 @@
 "use client";
 
-import type { PulledCard, Variant } from "@/lib/games/packs";
+import { GRADING_PRICE, rollGrade, type PulledCard, type Variant } from "@/lib/games/packs";
 
 /**
  * The Doo Dollar wallet and card collection.
@@ -16,10 +16,14 @@ const KEY = "dooramp-wallet-v1";
 const EVENT = "dooramp-wallet-change";
 
 export interface OwnedCard {
+  /** Unique per copy, so a grade belongs to one card and not to a duplicate. */
+  id: string;
   playerId: string;
   variant: Variant;
   /** When it was pulled, so the collection can show the newest first. */
   at: number;
+  /** 1 to 10, once the card has been graded. */
+  grade?: number;
 }
 
 export interface LedgerEntry {
@@ -36,9 +40,26 @@ export interface Wallet {
   /** Most recent earnings, newest first, capped. */
   ledger: LedgerEntry[];
   packsOpened: number;
+  cardsGraded: number;
 }
 
-const EMPTY: Wallet = { balance: 0, cards: [], claimed: [], ledger: [], packsOpened: 0 };
+const EMPTY: Wallet = {
+  balance: 0,
+  cards: [],
+  claimed: [],
+  ledger: [],
+  packsOpened: 0,
+  cardsGraded: 0,
+};
+
+let idCounter = 0;
+
+function newCardId(): string {
+  idCounter += 1;
+  return `${Date.now().toString(36)}-${idCounter.toString(36)}-${Math.random()
+    .toString(36)
+    .slice(2, 8)}`;
+}
 const LEDGER_LIMIT = 30;
 
 export function readWallet(): Wallet {
@@ -47,25 +68,48 @@ export function readWallet(): Wallet {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw) as Partial<Wallet>;
-    return {
+    const stored = Array.isArray(parsed.cards) ? parsed.cards : [];
+
+    // Cards pulled before grading existed have no id. Give them one — and save
+    // it straight back, because an id that changed on every read would never
+    // match the card being sent off to be graded.
+    let migrated = false;
+    const cards = stored.map((card) => {
+      if (card.id) return card;
+      migrated = true;
+      return { ...card, id: newCardId() };
+    });
+
+    const wallet: Wallet = {
       balance: typeof parsed.balance === "number" ? parsed.balance : 0,
-      cards: Array.isArray(parsed.cards) ? parsed.cards : [],
+      cards,
       claimed: Array.isArray(parsed.claimed) ? parsed.claimed : [],
       ledger: Array.isArray(parsed.ledger) ? parsed.ledger : [],
       packsOpened: typeof parsed.packsOpened === "number" ? parsed.packsOpened : 0,
+      cardsGraded: typeof parsed.cardsGraded === "number" ? parsed.cardsGraded : 0,
     };
+
+    if (migrated) persist(wallet);
+
+    return wallet;
   } catch {
     return EMPTY;
   }
 }
 
-function writeWallet(wallet: Wallet) {
+/** Save without announcing a change — used by the id migration on read. */
+function persist(wallet: Wallet) {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(wallet));
   } catch {
     // Storage full or blocked. The session still works, it just will not save.
   }
+}
+
+function writeWallet(wallet: Wallet) {
+  persist(wallet);
+  if (typeof window === "undefined") return;
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -116,7 +160,12 @@ export function addCards(pulled: PulledCard[]) {
   const wallet = readWallet();
   const now = Date.now();
   wallet.cards = [
-    ...pulled.map((card) => ({ playerId: card.playerId, variant: card.variant, at: now })),
+    ...pulled.map((card) => ({
+      id: newCardId(),
+      playerId: card.playerId,
+      variant: card.variant,
+      at: now,
+    })),
     ...wallet.cards,
   ];
   wallet.packsOpened += 1;
@@ -130,6 +179,25 @@ export function countsFor(cards: OwnedCard[], playerId: string): Record<Variant,
     if (card.playerId === playerId) counts[card.variant] += 1;
   }
   return counts;
+}
+
+/**
+ * Send one card off to be graded. Costs the grading fee, and only works on a
+ * card that has not been graded already. Returns the grade, or null if the
+ * balance was short or the card was not found.
+ */
+export function gradeCard(cardId: string): number | null {
+  const wallet = readWallet();
+  const card = wallet.cards.find((entry) => entry.id === cardId);
+  if (!card || card.grade !== undefined) return null;
+  if (wallet.balance < GRADING_PRICE) return null;
+
+  const grade = rollGrade();
+  wallet.balance -= GRADING_PRICE;
+  card.grade = grade;
+  wallet.cardsGraded += 1;
+  writeWallet(wallet);
+  return grade;
 }
 
 /** Wipe everything. Used by the reset button, which asks first. */

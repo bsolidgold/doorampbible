@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { DooBalanceLoader } from "@/components/games/GameLoaders";
 import {
   DUEL_PER_CORRECT,
+  GRADING_PRICE,
   KRILLION_PER_POINT,
   ONLINE_WIN_PAYOUT,
   PACK_PRICE,
@@ -160,6 +161,14 @@ export default function GamesPage() {
             {ONLINE_WIN_PAYOUT} for a win.
           </li>
         </ul>
+        <p className="mt-4 text-ndl-muted text-sm leading-relaxed">
+          Pulled a card you like? Send it off to be{" "}
+          <Link href="/games/collection" className="text-ndl-accent hover:underline">
+            graded
+          </Link>{" "}
+          for Ð{GRADING_PRICE} and it comes back scored 1 to 10. A perfect 10
+          lands about one card in twelve.
+        </p>
         <p className="mt-4 text-ndl-muted text-xs leading-relaxed">
           Your balance and cards are saved in this browser only — there are no
           accounts on the site, so they will not follow you to another device.
