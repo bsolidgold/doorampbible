@@ -25,6 +25,8 @@ export interface OwnedCard {
   at: number;
   /** 1 to 10, once the card has been graded. */
   grade?: number;
+  /** Kept back: never included in Sell All, and warned about individually. */
+  favorite?: boolean;
 }
 
 export interface LedgerEntry {
@@ -250,6 +252,41 @@ export function listCard(cardId: string, price: number): boolean {
   return true;
 }
 
+/** Star a card so a bulk sell never touches it. Returns the new state. */
+export function toggleFavorite(cardId: string): boolean {
+  const wallet = readWallet();
+  const card = wallet.cards.find((entry) => entry.id === cardId);
+  if (!card) return false;
+  card.favorite = !card.favorite;
+  writeWallet(wallet);
+  return card.favorite === true;
+}
+
+/**
+ * Everything a bulk sell would put up: the spare copies of each card, at the
+ * going rate, never a favourite and never your last copy of anything.
+ */
+export function spareCards(cards: OwnedCard[]): OwnedCard[] {
+  const byKind = new Map<string, OwnedCard[]>();
+  for (const card of cards) {
+    const key = `${card.playerId}|${card.variant}|${card.grade ?? "-"}`;
+    const list = byKind.get(key);
+    if (list) list.push(card);
+    else byKind.set(key, [card]);
+  }
+
+  const spares: OwnedCard[] = [];
+  for (const group of byKind.values()) {
+    // Keep one copy. Favourites are kept first, then whichever is left.
+    const keepable = group.filter((card) => card.favorite);
+    const keeper = keepable[0] ?? group[0];
+    for (const card of group) {
+      if (card.id !== keeper.id && !card.favorite) spares.push(card);
+    }
+  }
+  return spares;
+}
+
 /** List several identical cards at the same price in one go. */
 export function listCards(cardIds: string[], price: number): number {
   const wallet = readWallet();
@@ -266,6 +303,30 @@ export function listCards(cardIds: string[], price: number): number {
 
   if (listed > 0) writeWallet(wallet);
   return listed;
+}
+
+/**
+ * Put every spare up at the going rate. Keeps one of each card and skips
+ * anything starred. Returns how many went up and what they are worth.
+ */
+export function sellAllSpares(): { count: number; total: number } {
+  const wallet = readWallet();
+  const spares = spareCards(wallet.cards);
+  if (spares.length === 0) return { count: 0, total: 0 };
+
+  const now = Date.now();
+  let total = 0;
+  const spareIds = new Set(spares.map((card) => card.id));
+
+  for (const card of spares) {
+    const price = valueOf(card.variant, card.grade);
+    total += price;
+    wallet.listings.push({ id: card.id, card, price, listedAt: now });
+  }
+
+  wallet.cards = wallet.cards.filter((card) => !spareIds.has(card.id));
+  writeWallet(wallet);
+  return { count: spares.length, total };
 }
 
 /** Take a listing down. The card goes back into the collection. */

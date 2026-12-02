@@ -17,6 +17,9 @@ import {
 import {
   buyOffer,
   listCards,
+  sellAllSpares,
+  spareCards,
+  toggleFavorite,
   onWalletChange,
   readWallet,
   settleListings,
@@ -40,6 +43,7 @@ export function Market({ roster }: Props) {
   const [price, setPrice] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [dupesOnly, setDupesOnly] = useState(true);
+  const [confirmSellAll, setConfirmSellAll] = useState(false);
   const [justSold, setJustSold] = useState<Sale[]>([]);
   const [notice, setNotice] = useState("");
 
@@ -113,13 +117,23 @@ export function Market({ roster }: Props) {
   const dupeStacks = stacks.filter((stack) => stack.cards.length > 1);
   const shownStacks = dupesOnly ? dupeStacks : stacks;
   const picked = stacks.find((stack) => stack.key === pickedKey) ?? null;
-  const spares = picked ? picked.cards.length - 1 : 0;
+  /** Starred copies are never offered for sale. */
+  const sellable = picked ? picked.cards.filter((card) => !card.favorite) : [];
+  const starred = picked ? picked.cards.length - sellable.length : 0;
+  const spares = Math.max(0, sellable.length - (starred > 0 ? 0 : 1));
+
+  const allSpares = spareCards(wallet.cards);
+  const allSpareValue = allSpares.reduce(
+    (sum, card) => sum + valueOf(card.variant, card.grade),
+    0,
+  );
 
   function choose(stack: { key: string; cards: OwnedCard[] }) {
     setPickedKey(stack.key);
     setPrice(String(valueOf(stack.cards[0].variant, stack.cards[0].grade)));
-    // Default to selling the spares and keeping one.
-    setQuantity(Math.max(1, stack.cards.length - 1));
+    const free = stack.cards.filter((card) => !card.favorite).length;
+    const keepOne = stack.cards.length === free ? 1 : 0;
+    setQuantity(Math.max(1, free - keepOne));
   }
 
   function doList() {
@@ -129,7 +143,7 @@ export function Market({ roster }: Props) {
       flash("Set a price first.");
       return;
     }
-    const ids = picked.cards.slice(0, quantity).map((card) => card.id);
+    const ids = sellable.slice(0, quantity).map((card) => card.id);
     const listed = listCards(ids, asking);
     if (listed > 0) {
       refresh();
@@ -253,6 +267,16 @@ export function Market({ roster }: Props) {
                   Identical cards stack. Price it at or under what it is worth
                   and it goes quickly; ask far above and it will sit.
                 </p>
+                <div className="flex flex-wrap gap-2">
+                {allSpares.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmSellAll(true)}
+                    className="text-xs px-4 py-2 rounded-full border border-ndl-gold text-ndl-gold font-heading font-semibold uppercase tracking-widest hover:bg-ndl-gold hover:text-ndl-primary transition-colors"
+                  >
+                    Sell all spares ({allSpares.length})
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -267,7 +291,49 @@ export function Market({ roster }: Props) {
                 >
                   Duplicates only ({dupeStacks.length})
                 </button>
+                </div>
               </div>
+
+              {confirmSellAll && (
+                <div className="rounded-lg border border-ndl-gold bg-ndl-secondary p-5 space-y-3">
+                  <p className="font-heading font-bold text-sm uppercase tracking-widest text-ndl-text">
+                    List {allSpares.length} spare card{allSpares.length === 1 ? "" : "s"}?
+                  </p>
+                  <p className="text-ndl-muted text-sm leading-relaxed">
+                    All at the going rate, about{" "}
+                    <span className="text-ndl-gold font-semibold">
+                      Ð{allSpareValue.toLocaleString()}
+                    </span>{" "}
+                    together, which sells within a few minutes. One copy of
+                    every card stays with you, and starred cards are left alone.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const result = sellAllSpares();
+                        setConfirmSellAll(false);
+                        setPickedKey(null);
+                        refresh();
+                        setTab("listings");
+                        flash(
+                          `Listed ${result.count} card${result.count === 1 ? "" : "s"} for about Ð${result.total.toLocaleString()}.`,
+                        );
+                      }}
+                      className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-gold text-ndl-primary hover:opacity-90 transition-opacity"
+                    >
+                      List them all
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmSellAll(false)}
+                      className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-muted hover:text-ndl-text transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {shownStacks.length === 0 ? (
                 <p className="rounded-lg border border-ndl-surface bg-ndl-secondary p-6 text-center text-ndl-muted text-sm">
@@ -320,6 +386,11 @@ export function Market({ roster }: Props) {
                           {extra > 0 ? `${extra} spare` : "only copy"} · Ð
                           {valueOf(card.variant, card.grade)} each
                         </p>
+                        {stack.cards.some((entry) => entry.favorite) && (
+                          <p className="text-[10px] text-ndl-gold mt-0.5">
+                            ★ {stack.cards.filter((entry) => entry.favorite).length} kept back
+                          </p>
+                        )}
                       </button>
                     );
                   })}
@@ -362,7 +433,7 @@ export function Market({ roster }: Props) {
                         <span className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-ndl-muted">
                           Sell
                         </span>
-                        {Array.from({ length: picked.cards.length }, (_, i) => i + 1).map((n) => (
+                        {Array.from({ length: Math.max(sellable.length, 1) }, (_, i) => i + 1).map((n) => (
                           <button
                             key={n}
                             type="button"
@@ -381,7 +452,23 @@ export function Market({ roster }: Props) {
                             ? "keeps none"
                             : `keeps ${picked.cards.length - quantity}`}
                           {spares > 0 && quantity === spares && " · just the spares"}
+                          {starred > 0 && ` · ★ ${starred} kept back`}
                         </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggleFavorite(picked.cards[0].id);
+                            refresh();
+                          }}
+                          className={`text-base leading-none transition-colors ${
+                            picked.cards[0].favorite
+                              ? "text-ndl-gold"
+                              : "text-ndl-surface hover:text-ndl-muted"
+                          }`}
+                          title="Keep one copy back from bulk sells"
+                        >
+                          {picked.cards[0].favorite ? "★" : "☆"}
+                        </button>
                       </div>
 
                       <div className="flex gap-2">
