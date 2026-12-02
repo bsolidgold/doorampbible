@@ -6,6 +6,7 @@ import { CollectibleCard, type CardFace } from "@/components/games/CollectibleCa
 import { DooBalance } from "@/components/games/DooBalance";
 import {
   CARDS_PER_PACK,
+  COMMON_GOLD_CHANCE,
   COMMON_HOLO_CHANCE,
   HIT_GOLD_CHANCE,
   PACK_PRICE,
@@ -109,7 +110,9 @@ export function PackShop({ roster }: Props) {
               <ul className="text-ndl-muted text-sm space-y-1">
                 <li>
                   · Two ordinary cards, each a{" "}
-                  <span className="text-sky-300">1 in 5</span> shot at holo
+                  <span className="text-sky-300">1 in 5</span> shot at holo and a{" "}
+                  <span className="text-ndl-gold">1 in {Math.round(1 / COMMON_GOLD_CHANCE)}</span>{" "}
+                  shot at gold
                 </li>
                 <li>
                   · One guaranteed hit — always holo, with a{" "}
@@ -223,8 +226,10 @@ export function PackShop({ roster }: Props) {
       </div>
 
       <p className="text-ndl-muted text-xs text-center">
-        Odds: holo on an ordinary card {Math.round(COMMON_HOLO_CHANCE * 100)}%, gold on the hit{" "}
-        {Math.round(HIT_GOLD_CHANCE * 100)}%.
+        Odds per card: an ordinary card is holo {Math.round(COMMON_HOLO_CHANCE * 100)}% of the
+        time and gold {Math.round(COMMON_GOLD_CHANCE * 1000) / 10}%; the hit is gold{" "}
+        {Math.round(HIT_GOLD_CHANCE * 100)}% of the time. Any of the three can be gold, but the
+        hit has much the best shot at it.
       </p>
     </div>
   );
