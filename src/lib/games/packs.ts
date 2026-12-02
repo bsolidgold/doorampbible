@@ -71,6 +71,12 @@ export const CARDS_PER_PACK = 3;
 /** An ordinary slot comes back holo this often. */
 export const COMMON_HOLO_CHANCE = 1 / 5;
 
+/**
+ * An ordinary slot can also come back gold, though far less often than the
+ * hit does — the hit is already holo, so it is the one with a real shot at it.
+ */
+export const COMMON_GOLD_CHANCE = 1 / 40;
+
 /** The hit is always at least holo, and upgrades to gold this often. */
 export const HIT_GOLD_CHANCE = 1 / 10;
 
@@ -92,9 +98,11 @@ function pickPlayer(roster: string[], rng: Rng): string {
 /**
  * Open one pack.
  *
- * Two ordinary cards, each with a 1-in-5 shot at holo, then the hit: holo
- * guaranteed, with a 1-in-10 chance it lands gold instead. The hit comes last
- * so the reveal builds.
+ * Two ordinary cards, each with a 1-in-40 shot at gold and otherwise a 1-in-5
+ * shot at holo, then the hit: holo guaranteed, with a 1-in-10 chance it lands
+ * gold instead. Any of the three can be gold, but the hit is four times as
+ * likely to be, since it starts as a holo. The hit comes last so the reveal
+ * builds.
  */
 export function openPack(roster: string[], rng: Rng = Math.random): PulledCard[] {
   if (roster.length === 0) return [];
@@ -102,11 +110,11 @@ export function openPack(roster: string[], rng: Rng = Math.random): PulledCard[]
   const cards: PulledCard[] = [];
 
   for (let i = 0; i < CARDS_PER_PACK - 1; i++) {
-    cards.push({
-      playerId: pickPlayer(roster, rng),
-      variant: rng() < COMMON_HOLO_CHANCE ? "holo" : "normal",
-      isHit: false,
-    });
+    // Gold first, then holo, so the rarer result is not shadowed by the commoner one.
+    const roll = rng();
+    const variant: Variant =
+      roll < COMMON_GOLD_CHANCE ? "gold" : rng() < COMMON_HOLO_CHANCE ? "holo" : "normal";
+    cards.push({ playerId: pickPlayer(roster, rng), variant, isHit: false });
   }
 
   // One roll per secret, rarest first. The first to land takes the hit slot,
