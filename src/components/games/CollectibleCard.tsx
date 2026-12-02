@@ -29,6 +29,8 @@ interface Props {
   badge?: string;
   /** Position in the 99-card set, shown on the card. */
   number?: number;
+  /** Starred: shows a star and is left out of bulk sells. */
+  favorite?: boolean;
 }
 
 const VARIANT_CLASS: Record<Variant, string> = {
@@ -59,6 +61,7 @@ export function CollectibleCard({
   duplicates = 0,
   badge,
   number,
+  favorite = false,
 }: Props) {
   const Tag = onClick ? "button" : "div";
 
@@ -110,7 +113,11 @@ export function CollectibleCard({
       </p>
 
       {duplicates > 0 && (
-        <span className="absolute top-2 right-2 rounded-full bg-ndl-primary/90 border border-ndl-surface px-1.5 py-0.5 text-[10px] font-bold text-ndl-text">
+        <span
+          className={`absolute rounded-full bg-ndl-primary/90 border border-ndl-surface px-1.5 py-0.5 text-[10px] font-bold text-ndl-text ${
+            favorite ? "top-2 right-7" : "top-2 right-2"
+          }`}
+        >
           ×{duplicates + 1}
         </span>
       )}
@@ -118,6 +125,16 @@ export function CollectibleCard({
       {badge && (
         <span className="absolute top-2 left-2 rounded-full bg-ndl-accent px-2 py-0.5 text-[9px] font-heading font-bold uppercase tracking-widest text-white">
           {badge}
+        </span>
+      )}
+
+      {favorite && !locked && (
+        <span
+          className="absolute top-2 right-2 z-10 text-ndl-gold text-sm leading-none drop-shadow-[0_0_6px_rgba(212,175,55,0.9)]"
+          title="Kept back — never sold in a bulk sell"
+          aria-label="Favourite"
+        >
+          ★
         </span>
       )}
 

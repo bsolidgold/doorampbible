@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CollectibleCard, type CardFace } from "@/components/games/CollectibleCard";
 import { EmptySlot } from "@/components/games/EmptySlot";
+import { valueOf } from "@/lib/games/market";
 import { DooBalance } from "@/components/games/DooBalance";
 import {
   GRADING_PRICE,
@@ -16,6 +17,9 @@ import {
 } from "@/lib/games/packs";
 import {
   gradeCard,
+  sellAllSpares,
+  spareCards,
+  toggleFavorite,
   onWalletChange,
   readWallet,
   resetWallet,
@@ -40,6 +44,8 @@ export function Collection({ roster }: Props) {
   /** Card currently in the grading machine, and the grade it just got. */
   const [grading, setGrading] = useState<string | null>(null);
   const [justGraded, setJustGraded] = useState<{ id: string; grade: number } | null>(null);
+  const [confirmSellAll, setConfirmSellAll] = useState(false);
+  const [soldNotice, setSoldNotice] = useState("");
 
   useEffect(
     () =>
@@ -69,6 +75,7 @@ export function Collection({ roster }: Props) {
         variant,
         count: copies.length,
         topGrade: grades.length > 0 ? Math.max(...grades) : undefined,
+        favorite: copies.some((card) => card.favorite),
       };
     }),
   );
@@ -98,6 +105,12 @@ export function Collection({ roster }: Props) {
   const shown =
     filter === "all" ? setEntries : setEntries.filter((entry) => entry.variant === filter);
 
+  const spares = spareCards(cards);
+  const spareValue = spares.reduce(
+    (sum, card) => sum + valueOf(card.variant, card.grade),
+    0,
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -115,8 +128,59 @@ export function Collection({ roster }: Props) {
           >
             Auction house
           </Link>
+          {spares.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setConfirmSellAll(true)}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-gold text-ndl-gold hover:bg-ndl-gold hover:text-ndl-primary transition-colors"
+            >
+              Sell all spares ({spares.length})
+            </button>
+          )}
         </div>
       </div>
+
+      {soldNotice && (
+        <p className="rounded border border-ndl-gold/60 bg-ndl-secondary px-4 py-2.5 text-sm text-ndl-text">
+          {soldNotice}
+        </p>
+      )}
+
+      {confirmSellAll && (
+        <div className="rounded-lg border border-ndl-gold bg-ndl-secondary p-5 space-y-3">
+          <p className="font-heading font-bold text-sm uppercase tracking-widest text-ndl-text">
+            Sell {spares.length} spare card{spares.length === 1 ? "" : "s"}?
+          </p>
+          <p className="text-ndl-muted text-sm leading-relaxed">
+            They go up at the going rate, about{" "}
+            <span className="text-ndl-gold font-semibold">Ð{spareValue.toLocaleString()}</span>{" "}
+            all told, and sell within a few minutes. One copy of every card
+            stays with you, and anything you have starred is left alone.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const result = sellAllSpares();
+                setConfirmSellAll(false);
+                setSoldNotice(
+                  `Listed ${result.count} card${result.count === 1 ? "" : "s"} for about Ð${result.total.toLocaleString()}.`,
+                );
+              }}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-gold text-ndl-primary hover:opacity-90 transition-opacity"
+            >
+              List them all
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmSellAll(false)}
+              className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-muted hover:text-ndl-text transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {[
@@ -164,6 +228,7 @@ export function Collection({ roster }: Props) {
               face={entry.face}
               variant={entry.variant}
               grade={entry.topGrade}
+              favorite={entry.favorite}
               duplicates={entry.count - 1}
               onClick={() =>
                 setOpenPlayer((current) =>
@@ -218,6 +283,9 @@ export function Collection({ roster }: Props) {
           grading={grading}
           justGraded={justGraded}
           onClose={() => setOpenPlayer(null)}
+          onStar={(cardId) => {
+            toggleFavorite(cardId);
+          }}
           onGrade={(cardId) => {
             if (grading) return;
             setGrading(cardId);
@@ -278,6 +346,7 @@ interface GradingPanelProps {
   grading: string | null;
   justGraded: { id: string; grade: number } | null;
   onGrade: (cardId: string) => void;
+  onStar: (cardId: string) => void;
   onClose: () => void;
 }
 
@@ -288,6 +357,7 @@ function GradingPanel({
   grading,
   justGraded,
   onGrade,
+  onStar,
   onClose,
 }: GradingPanelProps) {
   const ungraded = copies.filter((card) => card.grade === undefined).length;
@@ -321,6 +391,17 @@ function GradingPanel({
               key={card.id}
               className="flex items-center justify-between gap-3 rounded border border-ndl-surface px-3 py-2"
             >
+              <span className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onStar(card.id)}
+                  title={card.favorite ? "Starred — kept out of bulk sells" : "Keep this copy back"}
+                  className={`text-base leading-none transition-colors ${
+                    card.favorite ? "text-ndl-gold" : "text-ndl-surface hover:text-ndl-muted"
+                  }`}
+                >
+                  {card.favorite ? "★" : "☆"}
+                </button>
               <span
                 className={`text-xs font-heading font-bold uppercase tracking-widest ${
                   card.variant === "diamond"
@@ -335,6 +416,7 @@ function GradingPanel({
                 }`}
               >
                 {VARIANT_LABEL[card.variant]}
+              </span>
               </span>
 
               {isGrading ? (
