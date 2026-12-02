@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/ndl/Hero";
+import { WinterdomeHero } from "@/components/ndl/WinterdomeHero";
 import { NewsGrid } from "@/components/ndl/NewsGrid";
 import { StandingsTable } from "@/components/ndl/StandingsTable";
 import { SectionHeader } from "@/components/ndl/SectionHeader";
@@ -21,6 +22,9 @@ export default function Home() {
 
   return (
     <>
+      {/* The Winterdome leads the page — it is the event the league is built around. */}
+      <WinterdomeHero />
+
       <Hero />
 
       {/* Season at a glance */}
@@ -240,8 +244,8 @@ export default function Home() {
                 desc: "Official doorampball, trampolines, domes, retaining walls, and more.",
               },
               {
-                title: "Winterdome",
-                desc: "The annual dooramp tournament — live broadcasting coming soon.",
+                title: "Winterdome broadcast",
+                desc: "Live coverage of the tournament, beyond the trailer up top.",
               },
             ].map(({ title, desc }) => (
               <div
