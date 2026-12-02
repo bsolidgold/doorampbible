@@ -90,7 +90,7 @@ export const games: Game[] = [
             twoPtMade: 0, twoPtAtt: 0,
             threePtMade: 0, threePtAtt: 0,
             ftMade: 0, ftAtt: 0,
-            assists: 1, blocks: 1, rebounds: 0,
+            assists: 2, blocks: 1, rebounds: 0,
           },
         ],
       },

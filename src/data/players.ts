@@ -176,7 +176,7 @@ export const players: Player[] = [
     allTimeTotals: { onePtMade: "2", onePtAtt: "13", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "2", ftMade: "1", ftAtt: "1", assists: "1", blocks: "12", rebounds: "1" },
     seasonGamesPlayed: 5,
     allTimeGamesPlayed: 5,
-    playoffTotals: { onePtMade: "0", onePtAtt: "3", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "0", ftMade: "0", ftAtt: "0", assists: "1", blocks: "3", rebounds: "0" },
+    playoffTotals: { onePtMade: "0", onePtAtt: "3", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "0", ftMade: "0", ftAtt: "0", assists: "2", blocks: "3", rebounds: "0" },
     playoffGamesPlayed: 2,
     nicknames: "Benny Buckets",
     description: "---",
