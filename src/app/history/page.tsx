@@ -27,7 +27,9 @@ export default function HistoryPage() {
         <GameArchive />
       </CollapsibleSection>
 
-      <WinterdomeSections />
+      <div id="winterdome" className="scroll-mt-24">
+        <WinterdomeSections />
+      </div>
 
       {[
         {
