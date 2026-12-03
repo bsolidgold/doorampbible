@@ -36,6 +36,15 @@ export default function GamesPage() {
 
   const games: GameCard[] = [
     {
+      href: "/games/series1",
+      title: "Series 1 Packs",
+      tagline: "The official set",
+      blurb:
+        "Five cards a pack, two guaranteed holofoil slots, every parallel up to the one of ones. Free to open, and there are booster boxes.",
+      cadence: "Passcode required",
+      accent: "text-ndl-gold",
+    },
+    {
       href: "/games/wordle",
       title: "Dooramp Wordle",
       tagline: "Five letters, six guesses",
@@ -97,6 +106,12 @@ export default function GamesPage() {
             className="px-4 py-2 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white hover:opacity-90 transition-opacity"
           >
             Player packs
+          </Link>
+          <Link
+            href="/games/series1/collection"
+            className="px-4 py-2 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-text hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+          >
+            Series 1 binder
           </Link>
           <Link
             href="/games/market"

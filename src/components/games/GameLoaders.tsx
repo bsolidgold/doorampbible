@@ -43,6 +43,16 @@ export const PackShopLoader = dynamic(
   { ssr: false, loading: () => <Loading height={360} /> },
 );
 
+export const Series1OpenerLoader = dynamic(
+  () => import("./Series1Opener").then((module) => module.Series1Opener),
+  { ssr: false, loading: () => <Loading height={420} /> },
+);
+
+export const Series1CollectionLoader = dynamic(
+  () => import("./Series1Collection").then((module) => module.Series1Collection),
+  { ssr: false, loading: () => <Loading height={520} /> },
+);
+
 export const MarketLoader = dynamic(
   () => import("./Market").then((module) => module.Market),
   { ssr: false, loading: () => <Loading height={520} /> },

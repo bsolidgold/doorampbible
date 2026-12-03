@@ -1,0 +1,16 @@
+/* Lifted from the NDL card gallery. Card visuals only. */
+.card:active{cursor:grabbing}
+.ndl-card img{-webkit-user-drag:none}
+figure{margin:0}
+.shm0{--m:url(/cards/shimmasks/shm0.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm1{--m:url(/cards/shimmasks/shm1.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm2{--m:url(/cards/shimmasks/shm2.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm3{--m:url(/cards/shimmasks/shm3.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm4{--m:url(/cards/shimmasks/shm4.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm5{--m:url(/cards/shimmasks/shm5.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm6{--m:url(/cards/shimmasks/shm6.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm7{--m:url(/cards/shimmasks/shm7.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm8{--m:url(/cards/shimmasks/shm8.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm9{--m:url(/cards/shimmasks/shm9.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm10{--m:url(/cards/shimmasks/shm10.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.shm11{--m:url(/cards/shimmasks/shm11.png);-webkit-mask-image:var(--m);mask-image:var(--m)}
