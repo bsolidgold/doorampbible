@@ -3,6 +3,7 @@ import { Barlow_Condensed, Barlow } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Providers } from "@/components/layout/Providers";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -37,9 +38,11 @@ export default function RootLayout({
       className={`${barlowCondensed.variable} ${barlow.variable} dark`}
     >
       <body className="min-h-screen flex flex-col bg-ndl-primary text-ndl-text antialiased">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <Providers>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

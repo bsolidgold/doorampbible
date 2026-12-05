@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AccountButton } from "./AccountButton";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -58,7 +59,8 @@ export function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-3">
+        <ul className="flex items-center gap-1">
           {navLinks.map(({ href, label, external }) => {
             const isActive = !external && (href === "/" ? pathname === "/" : pathname.startsWith(href));
             return (
@@ -85,6 +87,8 @@ export function Navbar() {
             );
           })}
         </ul>
+          <AccountButton />
+        </div>
 
         {/* Mobile hamburger */}
         <button
@@ -126,6 +130,9 @@ export function Navbar() {
                 </li>
               );
             })}
+            <li className="px-6 py-4 border-b border-ndl-surface/50">
+              <AccountButton onNavigate={() => setMenuOpen(false)} />
+            </li>
           </motion.ul>
         )}
       </AnimatePresence>
