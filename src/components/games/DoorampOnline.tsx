@@ -19,7 +19,10 @@ const GROUND_Y = 480;
 const GRAVITY = 0.52;
 const MOVE_SPEED = 4.4;
 const JUMP_FROM_GRASS = 7;
-const JUMP_FROM_TRAMP = 11.5;
+/** Every tramp bounce is at least this, with no winding up. */
+const BOUNCE_BASE = 11;
+/** What a fully held W gets you — roughly three times the height. */
+const BOUNCE_MAX = 19;
 
 const BALL_R = 10;
 /** A player, heel to crown: five and a half feet. */
@@ -199,6 +202,7 @@ export function DoorampOnline() {
     let score = 0;
     let attempts = 0;
     let popCooldown = 0;
+    let wHeld = 0;
     let spaceWasDown = false;
     /** True while the Space press that caught the ball is still held. */
     let spaceLatched = false;
@@ -247,6 +251,7 @@ export function DoorampOnline() {
     /* ----------------------------------------------------------- update */
 
     function stepPlayer() {
+      wHeld = keys.has("w") ? wHeld + 1 : 0;
       const left = keys.has("a");
       const right = keys.has("d");
       player.vx = left && !right ? -MOVE_SPEED : right && !left ? MOVE_SPEED : 0;
@@ -260,22 +265,15 @@ export function DoorampOnline() {
         // The tramp throws you back up; grass does not.
         if (onTramp(player.x)) {
           /*
-           * A tramp bounces you whether you ask it to or not. Holding W pumps
-           * the bounce higher the way you would on a real one, and letting go
-           * settles you back down — that is the height control.
+           * Every bounce off the tramp is the same decent height, regardless
+           * of what you came down with. Building up from tiny hops was just
+           * something to sit through. Holding W loads a bigger one — the
+           * longer it is held, the higher it sends you.
            */
-          const pumping = keys.has("w");
-          const carried = Math.abs(player.vy) * (pumping ? 0.86 : 0.58);
-          const floor = pumping ? 7 : 3.4;
-          const ceiling = pumping ? JUMP_FROM_TRAMP : 8;
-          const bounce = Math.min(ceiling, Math.max(floor, carried + (pumping ? 3.2 : 0)));
-          if (bounce > 3.6) {
-            player.vy = -bounce;
-            player.onGround = false;
-          } else {
-            player.vy = 0;
-            player.onGround = true;
-          }
+          const charge = Math.min(1, wHeld / 45);
+          const bounce = BOUNCE_BASE + charge * (BOUNCE_MAX - BOUNCE_BASE);
+          player.vy = -bounce;
+          player.onGround = false;
         } else {
           player.vy = 0;
           player.onGround = true;
@@ -892,7 +890,7 @@ export function DoorampOnline() {
               <span className="text-ndl-text font-semibold">A / D</span> — move
             </li>
             <li>
-              <span className="text-ndl-text font-semibold">W</span> — jump. Huge off the tramp, a hop off the grass
+              <span className="text-ndl-text font-semibold">W</span> — the tramp bounces you on its own; hold W to go much higher, the longer the higher
             </li>
             <li>
               <span className="text-ndl-text font-semibold">Space</span> — grab a live ball. Holding it, hold Space to bobble, longer for a higher toss
