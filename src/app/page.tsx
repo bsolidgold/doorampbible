@@ -4,6 +4,7 @@ import { Hero } from "@/components/ndl/Hero";
 import { WinterdomeHero } from "@/components/ndl/WinterdomeHero";
 import { NewsGrid } from "@/components/ndl/NewsGrid";
 import { StandingsTable } from "@/components/ndl/StandingsTable";
+import { DoorampAI } from "@/components/ndl/DoorampAI";
 import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { newsArticles } from "@/data/news";
 import { standings } from "@/data/standings";
@@ -219,6 +220,17 @@ export default function Home() {
             </div>
           </aside>
         </div>
+
+        {/* Ask AI — used to be its own tab, it lives here now. */}
+        <section className="mt-16">
+          <SectionHeader
+            title="Ask Dooramp AI"
+            subtitle="It reads the full rulebook and every box score on this site before it answers."
+          />
+          <div className="max-w-3xl">
+            <DoorampAI />
+          </div>
+        </section>
 
         {/* Hotline */}
         <section className="mt-16">

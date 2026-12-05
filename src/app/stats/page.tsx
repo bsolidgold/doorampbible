@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { PlayerList } from "@/components/ndl/PlayerList";
 import { CollapsibleSection } from "@/components/ndl/CollapsibleSection";
 import { players } from "@/data/players";
+import { LeagueLeaders } from "@/components/ndl/LeagueLeaders";
 
 export const metadata: Metadata = { title: "Stats — NDL Dooramp" };
 
@@ -18,7 +19,7 @@ export default function StatsPage() {
           Player Statistics
         </h1>
         <p className="mt-2 text-ndl-muted text-sm">
-          Season averages, totals, and all-time records.
+          Season averages, totals, league leaders and all-time records.
         </p>
       </div>
 
@@ -41,6 +42,19 @@ export default function StatsPage() {
         >
           <PlayerList players={retiredPlayers} />
         </CollapsibleSection>
+      </div>
+
+      {/* Leaders used to be its own tab; it lives here now. */}
+      <div className="mt-16 pt-12 border-t border-ndl-surface">
+        <div className="mb-8">
+          <h2 className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-widest text-ndl-text">
+            League Leaders
+          </h2>
+          <p className="mt-2 text-ndl-muted text-sm">
+            Calculated from every box score on the site. Updates itself when a game is added.
+          </p>
+        </div>
+        <LeagueLeaders />
       </div>
     </div>
   );
