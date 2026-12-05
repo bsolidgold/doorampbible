@@ -86,10 +86,7 @@ function outlineNormal(x: number): { nx: number; ny: number } {
  */
 const GOAL_LEFT = DOME_PTS[1].x;
 const GOAL_RIGHT = DOME_PTS[2].x;
-/** The ball enters across the near edge of that panel. */
-const GOAL_X = GOAL_LEFT;
 const GOAL_TOP = DOME_PTS[1].y;
-const GOAL_BOTTOM = GROUND_Y;
 
 /** You cannot walk through the dome. */
 const MAX_X = DOME.cx - DOME.r - 14;
@@ -203,6 +200,8 @@ export function DoorampOnline() {
     let attempts = 0;
     let popCooldown = 0;
     let spaceWasDown = false;
+    /** True while the Space press that caught the ball is still held. */
+    let spaceLatched = false;
     let shake = 0;
 
     function say(text: string, sub: string, tone: Flash["tone"] = "info") {
@@ -259,11 +258,24 @@ export function DoorampOnline() {
       if (player.y >= GROUND_Y) {
         player.y = GROUND_Y;
         // The tramp throws you back up; grass does not.
-        if (onTramp(player.x) && player.vy > 8) {
-          // A gentle return. The tramp used to fire you into orbit, which made
-          // lining up under the ball a matter of luck.
-          player.vy = -Math.min(8.5, player.vy * 0.5);
-          player.onGround = false;
+        if (onTramp(player.x)) {
+          /*
+           * A tramp bounces you whether you ask it to or not. Holding W pumps
+           * the bounce higher the way you would on a real one, and letting go
+           * settles you back down — that is the height control.
+           */
+          const pumping = keys.has("w");
+          const carried = Math.abs(player.vy) * (pumping ? 0.86 : 0.58);
+          const floor = pumping ? 7 : 3.4;
+          const ceiling = pumping ? JUMP_FROM_TRAMP : 8;
+          const bounce = Math.min(ceiling, Math.max(floor, carried + (pumping ? 3.2 : 0)));
+          if (bounce > 3.6) {
+            player.vy = -bounce;
+            player.onGround = false;
+          } else {
+            player.vy = 0;
+            player.onGround = true;
+          }
         } else {
           player.vy = 0;
           player.onGround = true;
@@ -272,8 +284,8 @@ export function DoorampOnline() {
         player.onGround = false;
       }
 
-      if (keys.has("w") && player.onGround) {
-        player.vy = -(onTramp(player.x) ? JUMP_FROM_TRAMP : JUMP_FROM_GRASS);
+      if (keys.has("w") && player.onGround && !onTramp(player.x)) {
+        player.vy = -JUMP_FROM_GRASS;
         player.onGround = false;
       }
 
@@ -289,7 +301,7 @@ export function DoorampOnline() {
         player.groundedFor += 1;
         if (player.landingsHeld > 1) {
           turnover("Grounding", "That was your second bounce — bobble between them");
-        } else if (player.groundedFor > 48) {
+        } else if (player.groundedFor > 72) {
           turnover("Grounding", "Shoot off your free bounce, or bobble");
         }
       } else if (!player.onGround) {
@@ -371,12 +383,18 @@ export function DoorampOnline() {
     /** Pop ups happen on their own: a falling ball meeting a head or knee. */
     function tryPopUp() {
       if (player.holding || ball.state !== "tramped" || popCooldown > 0) return;
-      if (ball.vy <= 0) return;
+      // Must be on its way down, with a little slack around the apex.
+      if (ball.vy <= -1.5) return;
 
       const head = headCentre();
       const knee = kneeCentre();
-      const hitHead = Math.hypot(ball.x - head.x, ball.y - head.y) < HEAD_R + BALL_R + 8;
-      const hitKnee = Math.hypot(ball.x - knee.x, ball.y - knee.y) < BALL_R + 22;
+      /*
+       * These zones are deliberately forgiving. Measured tight, the ball sailed
+       * a hand's width past your head and nothing happened, which read as the
+       * game ignoring you rather than as a miss.
+       */
+      const hitHead = Math.hypot(ball.x - head.x, ball.y - head.y) < HEAD_R + BALL_R + 22;
+      const hitKnee = Math.hypot(ball.x - knee.x, ball.y - knee.y) < BALL_R + 36;
 
       if (hitHead || hitKnee) {
         ball.state = "live";
@@ -438,12 +456,17 @@ export function DoorampOnline() {
       attempts += 1;
     }
 
-    /** Did the ball just pass through the towel triangle, heading in? */
-    let lastBallX = 0;
+    /**
+     * A point for the ball being inside the gold panel, however it got there.
+     * Testing for a left-to-right crossing of one plane missed every ball that
+     * arced over the frame and dropped in, which looked exactly like a goal
+     * and scored nothing.
+     */
     function checkGoal() {
       if (ball.state !== "live") return;
-      const crossed = lastBallX < GOAL_X && ball.x >= GOAL_X;
-      if (crossed && ball.vx > 0 && ball.y > GOAL_TOP && ball.y < GOAL_BOTTOM) {
+      const inColumn = ball.x > GOAL_LEFT - BALL_R && ball.x < GOAL_RIGHT + BALL_R;
+      const panelTop = outlineY(Math.max(GOAL_LEFT, Math.min(GOAL_RIGHT, ball.x)));
+      if (inColumn && ball.y > panelTop && ball.y < GROUND_Y) {
         score += 1;
         shake = 14;
         say("Score", "One point — pop it up again", "good");
@@ -457,26 +480,39 @@ export function DoorampOnline() {
     function handleInput() {
       const spaceDown = keys.has(" ");
 
-      if (spaceDown) {
-        if (player.holding) {
-          tossCharge = Math.min(1, tossCharge + 0.035);
-        } else {
-          tryGrab();
-        }
-      } else if (spaceWasDown && player.holding) {
+      /*
+       * Shooting wins over bobbling. Two things used to steal the shot: the
+       * same Space press that caught the ball carried straight on into a toss,
+       * and holding Space while aiming tossed the ball out of your hands. So a
+       * catch now locks that press out, and an armed shot suppresses the toss
+       * entirely.
+       */
+      const aiming = mouse.down && player.holding;
+
+      if (spaceDown && !player.holding) {
+        const had = player.holding;
+        tryGrab();
+        // The press that caught it must be released before it can toss.
+        if (!had && player.holding) spaceLatched = true;
+      } else if (spaceDown && player.holding && !spaceLatched && !aiming) {
+        tossCharge = Math.min(1, tossCharge + 0.035);
+      } else if (!spaceDown && spaceWasDown && player.holding && !spaceLatched && !aiming) {
         toss(tossCharge);
         tossCharge = 0;
       }
-      if (!spaceDown) tossCharge = 0;
+      if (!spaceDown) {
+        tossCharge = 0;
+        spaceLatched = false;
+      }
       spaceWasDown = spaceDown;
 
-      if (mouse.down && player.holding) {
+      if (aiming) {
         shotCharge = Math.min(1, shotCharge + 0.028);
-      } else if (!mouse.down && shotCharge > 0) {
+      } else if (!mouse.down && shotCharge > 0 && player.holding) {
         shoot(shotCharge);
         shotCharge = 0;
       }
-      if (!player.holding && !mouse.down) shotCharge = 0;
+      if (!player.holding) shotCharge = 0;
     }
 
     /* ------------------------------------------------------------- draw */
@@ -653,14 +689,14 @@ export function DoorampOnline() {
       if (!player.holding && ball.state === "tramped") {
         const knee = kneeCentre();
         ctx.beginPath();
-        ctx.arc(knee.x, knee.y, 22, 0, Math.PI * 2);
+        ctx.arc(knee.x, knee.y, 36, 0, Math.PI * 2);
         ctx.strokeStyle = "rgba(212,175,55,0.5)";
         ctx.setLineDash([3, 4]);
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.arc(headCentre().x, headCentre().y, HEAD_R + 8, 0, Math.PI * 2);
+        ctx.arc(headCentre().x, headCentre().y, HEAD_R + 20, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -780,7 +816,6 @@ export function DoorampOnline() {
 
     let raf = 0;
     const step = () => {
-      lastBallX = ball.x;
       if (popCooldown > 0) popCooldown -= 1;
       handleInput();
       stepPlayer();
