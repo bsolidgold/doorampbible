@@ -1,5 +1,9 @@
 # Turning accounts on
 
+The live site is <https://doorampbible.com> (Vercel also serves it at
+`doorampbible.vercel.app`). Both addresses are registered below, so sign-in
+works whichever one someone lands on.
+
 The code is already deployed. Until the four groups of values below are added
 to Vercel, the site works exactly as it does today and `/account` simply says
 accounts aren't switched on yet. Nothing breaks while you work through this,
@@ -10,6 +14,12 @@ Everything here is free. Budget about twenty minutes.
 Add every value in **Vercel → your project → Settings → Environment Variables**,
 for Production, Preview and Development. Redeploy afterwards — environment
 variables only take effect on a new deployment.
+
+**This needs someone with access to the Vercel dashboard.** There is no way to
+do it from the repository: this repo is public, so a secret committed here
+would be readable by anyone and scraped within minutes. If you sign in to
+Vercel with the same GitHub account that owns this repo, you most likely
+already have the access you need.
 
 > Never paste any of these values into a chat, a commit, or a Discord message.
 > They are passwords for your site.
@@ -53,9 +63,12 @@ If you ever change it, everyone gets signed out. That is the only consequence.
    **New Application**. Name it something like `NDL Dooramp Bible`.
 2. In **OAuth2**, under **Redirects**, add exactly:
 
-       https://doorampbible.vercel.app/api/auth/callback/discord
+       https://doorampbible.com/api/auth/callback/discord
 
-   If you use a custom domain later, add that one too — you can have several.
+   Add the Vercel URL as a second redirect too, so preview builds and the
+   fallback address keep working — you can have as many as you like:
+
+       https://doorampbible.vercel.app/api/auth/callback/discord
 3. Still in **OAuth2**, copy the **Client ID**, then **Reset Secret** and copy
    the **Client Secret** (it is shown once).
 
@@ -76,6 +89,7 @@ If you ever change it, everyone gets signed out. That is the only consequence.
 3. **Create Credentials → OAuth client ID → Web application**. Under
    **Authorised redirect URIs** add exactly:
 
+       https://doorampbible.com/api/auth/callback/google
        https://doorampbible.vercel.app/api/auth/callback/google
 
 4. Copy the client ID and secret.
@@ -102,7 +116,7 @@ The pieces are independent:
 
 ## Checking it worked
 
-Visit `https://doorampbible.vercel.app/api/account/status`. It answers with
+Visit `https://doorampbible.com/api/account/status`. It answers with
 something like:
 
     {"ready":true,"providers":["discord","google"],"database":true}
