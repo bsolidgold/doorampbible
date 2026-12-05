@@ -12,14 +12,14 @@ import { useEffect, useRef, useState } from "react";
  */
 const FT = 27.8;
 const WIDTH = 1000;
-const HEIGHT = 520;
+const HEIGHT = 620;
 /** The grass. The tramp is in-ground, so its bed sits flush with this. */
-const GROUND_Y = 400;
+const GROUND_Y = 480;
 
 const GRAVITY = 0.52;
 const MOVE_SPEED = 4.4;
 const JUMP_FROM_GRASS = 7;
-const JUMP_FROM_TRAMP = 17.5;
+const JUMP_FROM_TRAMP = 11.5;
 
 const BALL_R = 10;
 /** A player, heel to crown: five and a half feet. */
@@ -109,6 +109,9 @@ interface Player {
   holding: boolean;
   /** Frames spent on the floor while holding — grounding if it runs out. */
   groundedFor: number;
+  /** Landings made while holding. The first is free; the second is grounding. */
+  landingsHeld: number;
+  wasOnGround: boolean;
 }
 
 interface Ball {
@@ -189,6 +192,8 @@ export function DoorampOnline() {
       onGround: true,
       holding: false,
       groundedFor: 0,
+      landingsHeld: 0,
+      wasOnGround: true,
     };
 
     const ball: Ball = { x: 0, y: 0, vx: 0, vy: 0, state: "dead", lock: 0 };
@@ -214,6 +219,7 @@ export function DoorampOnline() {
       ball.lock = 0;
       player.holding = false;
       player.groundedFor = 0;
+      player.landingsHeld = 0;
     }
 
     serve();
@@ -253,8 +259,10 @@ export function DoorampOnline() {
       if (player.y >= GROUND_Y) {
         player.y = GROUND_Y;
         // The tramp throws you back up; grass does not.
-        if (onTramp(player.x) && player.vy > 5) {
-          player.vy = -Math.min(JUMP_FROM_TRAMP, player.vy * 0.92);
+        if (onTramp(player.x) && player.vy > 8) {
+          // A gentle return. The tramp used to fire you into orbit, which made
+          // lining up under the ball a matter of luck.
+          player.vy = -Math.min(8.5, player.vy * 0.5);
           player.onGround = false;
         } else {
           player.vy = 0;
@@ -269,15 +277,25 @@ export function DoorampOnline() {
         player.onGround = false;
       }
 
-      // Grounding: you may not hold the ball and touch down at the same time.
+      /*
+       * Grounding. You get one free bounce holding the ball — land once and
+       * you may shoot off it — but a second landing without bobbling in
+       * between is grounding, and so is loitering on that first one.
+       */
+      const justLanded = player.onGround && !player.wasOnGround;
+      if (player.holding && justLanded) player.landingsHeld += 1;
+
       if (player.holding && player.onGround) {
         player.groundedFor += 1;
-        if (player.groundedFor > 26) {
-          turnover("Grounding", "You cannot hold the ball with your feet down");
+        if (player.landingsHeld > 1) {
+          turnover("Grounding", "That was your second bounce — bobble between them");
+        } else if (player.groundedFor > 48) {
+          turnover("Grounding", "Shoot off your free bounce, or bobble");
         }
       } else if (!player.onGround) {
         player.groundedFor = 0;
       }
+      player.wasOnGround = player.onGround;
     }
 
     function stepBall() {
@@ -334,7 +352,7 @@ export function DoorampOnline() {
            * the way down — the first pass used 6 and the ball never rose above
            * an ankle, so the whole game was unplayable.
            */
-          ball.vy = -Math.max(12.5, Math.abs(ball.vy) * 0.9);
+          ball.vy = -Math.min(15, Math.max(12, Math.abs(ball.vy) * 0.82));
           ball.vx *= 0.94;
           if (ball.state === "dead") ball.state = "tramped";
         } else {
@@ -385,6 +403,7 @@ export function DoorampOnline() {
       if (reach < BODY_H * 0.72) {
         player.holding = true;
         player.groundedFor = 0;
+        player.landingsHeld = player.onGround ? 1 : 0;
       }
     }
 
@@ -392,6 +411,7 @@ export function DoorampOnline() {
       if (!player.holding) return;
       const c = carryPos();
       player.holding = false;
+      player.landingsHeld = 0;
       ball.x = c.x;
       ball.y = c.y;
       ball.vx = player.vx * 0.5;
@@ -404,10 +424,11 @@ export function DoorampOnline() {
       if (!player.holding) return;
       const c = carryPos();
       player.holding = false;
+      player.landingsHeld = 0;
       const dx = mouse.x - c.x;
       const dy = mouse.y - c.y;
       const len = Math.hypot(dx, dy) || 1;
-      const speed = 10 + power * 13;
+      const speed = 17 + power * 15;
       ball.x = c.x;
       ball.y = c.y;
       ball.vx = (dx / len) * speed;
@@ -650,7 +671,7 @@ export function DoorampOnline() {
       const dx = mouse.x - c.x;
       const dy = mouse.y - c.y;
       const len = Math.hypot(dx, dy) || 1;
-      const speed = 10 + shotCharge * 13;
+      const speed = 17 + shotCharge * 15;
       let sx = c.x;
       let sy = c.y;
       const svx = (dx / len) * speed;
