@@ -50,7 +50,7 @@ const DOME_PTS: { x: number; y: number }[] = Array.from(
   },
 );
 
-/** Height of the faceted outline at a given x. */
+/** Height of the faceted outline at a given x, for drawing and for bounces. */
 function outlineY(x: number): number {
   for (let i = 0; i + 1 < DOME_PTS.length; i++) {
     const a = DOME_PTS[i];
@@ -63,14 +63,32 @@ function outlineY(x: number): number {
   return GROUND_Y;
 }
 
+/** The outward normal of whichever face sits above a given x. */
+function outlineNormal(x: number): { nx: number; ny: number } {
+  for (let i = 0; i + 1 < DOME_PTS.length; i++) {
+    const a = DOME_PTS[i];
+    const b = DOME_PTS[i + 1];
+    if (x >= a.x && x <= b.x) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      // Perpendicular, flipped to point away from the ground.
+      return { nx: dy / len, ny: -dx / len };
+    }
+  }
+  return { nx: 0, ny: -1 };
+}
+
 /**
- * The goal is the panel on the dome's near face — the whole opening, not a
- * small target. It runs from the dome's left edge in, and up to wherever the
- * outline happens to be, so it always sits on the frame.
+ * The goal is the whole of the dome's second front panel — the full face
+ * between the first and second joints up the near slope. The bottom wedge
+ * below it is frame, not goal.
  */
-const GOAL_RIGHT = DOME.cx - DOME.r * 0.55;
-const GOAL_X = DOME.cx - DOME.r * 0.78;
-const GOAL_TOP = outlineY(GOAL_X);
+const GOAL_LEFT = DOME_PTS[1].x;
+const GOAL_RIGHT = DOME_PTS[2].x;
+/** The ball enters across the near edge of that panel. */
+const GOAL_X = GOAL_LEFT;
+const GOAL_TOP = DOME_PTS[1].y;
 const GOAL_BOTTOM = GROUND_Y;
 
 /** You cannot walk through the dome. */
@@ -284,17 +302,26 @@ export function DoorampOnline() {
         ball.vx = Math.abs(ball.vx) * 0.6;
       }
 
-      // The dome shell is solid; the ball comes off it.
-      const dx = ball.x - DOME.cx;
-      const dist = Math.hypot(dx, ball.y - GROUND_Y);
-      if (dist < DOME.r + BALL_R && ball.y < GROUND_Y) {
-        const nx = dx / (dist || 1);
-        const ny = (ball.y - GROUND_Y) / (dist || 1);
-        ball.x = DOME.cx + nx * (DOME.r + BALL_R);
-        ball.y = GROUND_Y + ny * (DOME.r + BALL_R);
-        const dot = ball.vx * nx + ball.vy * ny;
-        ball.vx = (ball.vx - 2 * dot * nx) * 0.55;
-        ball.vy = (ball.vy - 2 * dot * ny) * 0.55;
+      /*
+       * The frame is solid everywhere except the gold panel. The ball comes
+       * off the bars; only the goal lets it through.
+       */
+      const domeL = DOME_PTS[0].x;
+      const domeR = DOME_PTS[DOME_PTS.length - 1].x;
+      const inGoalColumn = ball.x > GOAL_LEFT && ball.x < GOAL_RIGHT;
+      if (!inGoalColumn && ball.x > domeL - BALL_R && ball.x < domeR + BALL_R) {
+        const surface = outlineY(Math.max(domeL, Math.min(domeR, ball.x)));
+        if (ball.y + BALL_R > surface && ball.y < GROUND_Y) {
+          const { nx, ny } = outlineNormal(Math.max(domeL, Math.min(domeR, ball.x)));
+          // Lift it back out to the surface, then bounce off that face.
+          ball.x += nx * (surface - (ball.y + BALL_R)) * -1 * 0.5;
+          ball.y = surface - BALL_R;
+          const dot = ball.vx * nx + ball.vy * ny;
+          if (dot < 0) {
+            ball.vx = (ball.vx - 2 * dot * nx) * 0.52;
+            ball.vy = (ball.vy - 2 * dot * ny) * 0.52;
+          }
+        }
       }
 
       if (ball.y >= GROUND_Y - BALL_R) {
@@ -534,16 +561,13 @@ export function DoorampOnline() {
       ctx.lineTo(DOME_PTS[DOME_PTS.length - 1].x, GROUND_Y);
       ctx.stroke();
 
-      // The goal panel, picked out in gold. Everything inside it is the
-      // opening — put the ball through here.
+      // The goal panel, picked out in gold: the whole second face up the near
+      // slope. Everything inside it is the opening.
       ctx.beginPath();
-      ctx.moveTo(DOME_PTS[0].x, GROUND_Y);
-      ctx.lineTo(DOME_PTS[0].x, DOME_PTS[0].y);
-      for (const pt of DOME_PTS) {
-        if (pt.x > DOME_PTS[0].x && pt.x <= GOAL_RIGHT) ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.lineTo(GOAL_RIGHT, outlineY(GOAL_RIGHT));
+      ctx.moveTo(GOAL_LEFT, GOAL_TOP);
+      ctx.lineTo(GOAL_RIGHT, DOME_PTS[2].y);
       ctx.lineTo(GOAL_RIGHT, GROUND_Y);
+      ctx.lineTo(GOAL_LEFT, GROUND_Y);
       ctx.closePath();
       ctx.fillStyle = "rgba(212,175,55,0.13)";
       ctx.fill();
