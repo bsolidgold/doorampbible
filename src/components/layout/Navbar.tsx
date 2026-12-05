@@ -7,19 +7,14 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AccountButton } from "./AccountButton";
 
-const navLinks = [
+const navLinks: { href: string; label: string; external?: boolean }[] = [
   { href: "/", label: "Home" },
   { href: "/rules", label: "Rules" },
   { href: "/history", label: "History" },
   { href: "/stats", label: "Stats" },
-  { href: "/leaders", label: "Leaders" },
-  { href: "/ask", label: "Ask AI" },
   { href: "/games", label: "Games" },
   { href: "/standings", label: "Standings" },
   { href: "/schedule", label: "Schedule" },
-  { href: "/feedback", label: "Feedback" },
-  { href: "https://www.youtube.com/@Doorampball", label: "YouTube", external: true },
-  { href: "https://discord.gg/YNectrQTT", label: "Discord", external: true },
 ];
 
 export function Navbar() {
