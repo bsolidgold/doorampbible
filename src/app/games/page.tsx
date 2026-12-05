@@ -67,7 +67,7 @@ export default function GamesPage() {
       title: "Dooramp Online",
       tagline: "Actually play it",
       blurb:
-        "One tramp, one dome, one towel-marked triangle. Hold the ball on the floor and you lose it — grounding is a turnover here too.",
+        "Pop the ball up off the tramp, bobble to keep it, and put it through the towels. Hold it with your feet down and you lose it.",
       cadence: "Vs. CPU or two players, one keyboard",
       accent: "text-ndl-accent",
     },

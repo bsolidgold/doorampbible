@@ -5,7 +5,7 @@ import { OnlineLoader } from "@/components/games/GameLoaders";
 
 export const metadata: Metadata = {
   title: "Dooramp Online — NDL Dooramp",
-  description: "Play dooramp in the browser: one tramp, one dome, first to 11.",
+  description: "Play dooramp in the browser: pop it up, bobble it, put it through the towels.",
 };
 
 export default function OnlinePage() {
@@ -21,7 +21,7 @@ export default function OnlinePage() {
       <div className="mt-5">
         <SectionHeader
           title="Dooramp Online"
-          subtitle="One tramp, one dome, one towel. First to 11 points."
+          subtitle="One tramp, one dome, one towel-marked triangle."
         />
       </div>
 
