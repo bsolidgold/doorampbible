@@ -34,16 +34,18 @@ const TRAMP = { x1: TRAMP_CX - TRAMP_RX, x2: TRAMP_CX + TRAMP_RX };
 /** The climbing dome: ten feet wide, sitting four feet off the tramp. */
 const DOME = { cx: TRAMP.x2 + 4 * FT + 5 * FT, r: 5 * FT };
 
-function domeHeightAt(x: number): number {
-  const dx = x - DOME.cx;
-  const inside = DOME.r * DOME.r - dx * dx;
-  return inside <= 0 ? 0 : Math.sqrt(inside);
-}
-
-/** The towel-marked triangle, hanging on the face of the dome. */
-const GOAL_X = DOME.cx - DOME.r * 0.72;
-const GOAL_TOP = GROUND_Y - domeHeightAt(GOAL_X) + 8;
-const GOAL_BOTTOM = GOAL_TOP + Math.round(2.6 * FT);
+/**
+ * The goal. Towels are draped over the face of the dome, and the whole area
+ * they span is the opening — so this is a wide mouth reaching most of the way
+ * up the dome, not the small triangle an earlier pass drew.
+ */
+const GOAL_W = 2.7 * FT;
+const GOAL_X = DOME.cx - DOME.r * 0.70;
+/** The mouth follows the dome's own slope, so it sits on the face rather
+ *  than hanging off the side of it. */
+const GOAL_TOP =
+  GROUND_Y - Math.sqrt(Math.max(0, DOME.r ** 2 - (DOME.r * 0.7) ** 2)) * 0.95 + 6;
+const GOAL_BOTTOM = GROUND_Y - 0.2 * FT;
 
 /** You cannot walk through the dome. */
 const MAX_X = DOME.cx - DOME.r - 14;
@@ -445,114 +447,113 @@ export function DoorampOnline() {
       }
       ctx.restore();
 
-      // The geodesic dome: straight tubular struts meeting in triangles, the
-      // way the real one is built. Arcs and radial spokes looked like a
-      // spiderweb, which is not what a climbing dome is.
+      // The geodesic dome, drawn as a front elevation: a faceted outer
+      // silhouette with an inner band of struts behind it. Projecting the
+      // horizontal rings properly made a lumpy mess at this size — the
+      // readable version is the one that looks like the thing.
       ctx.save();
       ctx.lineCap = "round";
-      const RINGS = 2;
-      const SEGS = 9;
-      // Vertices on each ring, inner rings rotated half a step so the struts
-      // between them form triangles rather than squares.
-      const ring: { x: number; y: number }[][] = [];
-      for (let r = 0; r <= RINGS; r++) {
-        const radius = DOME.r * (1 - r / (RINGS + 0.9));
-        const offset = (r % 2) * (Math.PI / SEGS);
+      const TAN = "#c8a97e";
+      const GREEN = "#1e6b52";
+      const R = DOME.r;
+
+      const arc = (radius: number, n: number, squash: number) => {
         const pts: { x: number; y: number }[] = [];
-        for (let i = 0; i <= SEGS; i++) {
-          const t = Math.PI + (Math.PI / SEGS) * i + offset;
-          if (t > Math.PI * 2 + 0.001) continue;
+        for (let i = 0; i <= n; i++) {
+          const t = Math.PI + (Math.PI * i) / n;
           pts.push({
             x: DOME.cx + Math.cos(t) * radius,
-            y: GROUND_Y + Math.sin(t) * radius,
+            y: GROUND_Y + Math.sin(t) * radius * squash,
           });
         }
-        ring.push(pts);
-      }
+        return pts;
+      };
 
-      const strut = (
+      const outer = arc(R, 11, 0.95);
+      const inner = arc(R * 0.58, 6, 0.9);
+      // A hint of the far side, so the frame reads as open.
+      const behind = arc(R * 0.80, 6, 0.55);
+
+      const bar = (
         a: { x: number; y: number },
-        bPt: { x: number; y: number },
+        bv: { x: number; y: number },
         colour: string,
         width: number,
+        alpha = 1,
       ) => {
+        ctx.globalAlpha = alpha;
         ctx.strokeStyle = colour;
         ctx.lineWidth = width;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
-        ctx.lineTo(bPt.x, bPt.y);
+        ctx.lineTo(bv.x, bv.y);
         ctx.stroke();
+        ctx.globalAlpha = 1;
       };
 
-      const TEAL = "#2bb3ad";
-      const BLUE = "#2a6fd6";
-
-      // Triangulation between rings.
-      for (let r = 0; r < RINGS; r++) {
-        const outer = ring[r];
-        const inner = ring[r + 1];
-        for (let i = 0; i < outer.length; i++) {
-          const near = inner[Math.min(i, inner.length - 1)];
-          const nearNext = inner[Math.min(i + 1, inner.length - 1)];
-          strut(outer[i], near, r % 2 ? TEAL : BLUE, 4);
-          if (i + 1 < outer.length) strut(outer[i + 1], nearNext, r % 2 ? BLUE : TEAL, 4);
-        }
+      // Far side, faint.
+      for (let i = 0; i + 1 < behind.length; i++) {
+        bar(behind[i], behind[i + 1], i % 2 ? TAN : GREEN, 3, 0.3);
+        bar(behind[i], { x: behind[i].x, y: GROUND_Y }, GREEN, 2.5, 0.22);
       }
-      // The rings themselves, as straight chords — this is what makes the
-      // silhouette faceted instead of round.
-      for (let r = 0; r <= RINGS; r++) {
-        const pts = ring[r];
-        for (let i = 0; i + 1 < pts.length; i++) {
-          strut(pts[i], pts[i + 1], r === 0 ? BLUE : TEAL, r === 0 ? 5 : 4);
-        }
-      }
-      // Legs down to the grass.
-      for (const pt of ring[RINGS]) strut(pt, { x: pt.x, y: GROUND_Y }, BLUE, 3);
 
-      // Joints.
-      ctx.fillStyle = "#13203a";
-      for (const pts of ring) {
+      // Inner band.
+      for (let i = 0; i + 1 < inner.length; i++) {
+        bar(inner[i], inner[i + 1], i % 2 ? GREEN : TAN, 4, 0.85);
+      }
+      // Struts from the silhouette in to the inner band, making triangles.
+      for (let i = 0; i < outer.length; i++) {
+        const target = inner[Math.round((i / outer.length) * (inner.length - 1))];
+        bar(outer[i], target, i % 2 ? TAN : GREEN, 3.5, 0.9);
+      }
+      // Legs from the inner band down to the grass.
+      for (let i = 1; i + 1 < inner.length; i++) {
+        bar(inner[i], { x: inner[i].x, y: GROUND_Y }, i % 2 ? TAN : GREEN, 3.5, 0.75);
+      }
+      // The silhouette last, so it sits in front.
+      for (let i = 0; i + 1 < outer.length; i++) {
+        bar(outer[i], outer[i + 1], i % 2 ? TAN : GREEN, 5.5);
+      }
+
+      // Black joint hubs.
+      ctx.fillStyle = "#14161c";
+      for (const pts of [outer, inner]) {
         for (const pt of pts) {
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
           ctx.fill();
         }
       }
       ctx.lineCap = "butt";
       ctx.restore();
 
-      // The towels: heavy cloths draped over the bars, hanging down either
-      // side of the scoring triangle.
-      const goalW = 2.2 * FT;
+      // The goal. The towels hang on the face of the dome and everything they
+      // span is the opening, so this is a mouth rather than a small target.
       ctx.save();
-      const drape = (x: number, top: number, w: number, h: number) => {
-        const g = ctx.createLinearGradient(x, top, x, top + h);
-        g.addColorStop(0, "#9aa4b2");
-        g.addColorStop(1, "#5b6676");
+      ctx.fillStyle = "rgba(5,8,16,0.8)";
+      ctx.fillRect(GOAL_X, GOAL_TOP, GOAL_W, GOAL_BOTTOM - GOAL_TOP);
+
+      const towel = (x: number, w: number, h: number) => {
+        const g = ctx.createLinearGradient(x, GOAL_TOP - 12, x, GOAL_TOP + h);
+        g.addColorStop(0, "#b4bcc8");
+        g.addColorStop(1, "#5d6675");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.moveTo(x, top);
-        ctx.lineTo(x + w, top);
-        ctx.lineTo(x + w, top + h);
-        // A soft wave along the hem so it reads as cloth.
-        ctx.quadraticCurveTo(x + w * 0.5, top + h + 9, x, top + h);
+        ctx.moveTo(x, GOAL_TOP - 14);
+        ctx.lineTo(x + w, GOAL_TOP - 14);
+        ctx.lineTo(x + w, GOAL_TOP + h);
+        ctx.quadraticCurveTo(x + w / 2, GOAL_TOP + h + 11, x, GOAL_TOP + h);
         ctx.closePath();
         ctx.fill();
       };
-      drape(GOAL_X - 1.0 * FT, GOAL_TOP - 14, 1.0 * FT, 3.0 * FT);
-      drape(GOAL_X + goalW, GOAL_TOP - 14, 1.0 * FT, 2.6 * FT);
+      towel(GOAL_X - 0.8 * FT, 0.8 * FT, GOAL_BOTTOM - GOAL_TOP - 0.2 * FT);
+      towel(GOAL_X + GOAL_W, 0.85 * FT, GOAL_BOTTOM - GOAL_TOP - 0.8 * FT);
+      ctx.fillStyle = "#97a0ae";
+      ctx.fillRect(GOAL_X - 0.8 * FT, GOAL_TOP - 16, GOAL_W + 1.65 * FT, 13);
 
-      // The scoring triangle, pointing down between them.
-      ctx.beginPath();
-      ctx.moveTo(GOAL_X, GOAL_TOP);
-      ctx.lineTo(GOAL_X + goalW, GOAL_TOP);
-      ctx.lineTo(GOAL_X + goalW / 2, GOAL_BOTTOM);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(10,14,26,0.55)";
-      ctx.fill();
       ctx.strokeStyle = "#D4AF37";
       ctx.lineWidth = 3;
-      ctx.stroke();
+      ctx.strokeRect(GOAL_X, GOAL_TOP, GOAL_W, GOAL_BOTTOM - GOAL_TOP);
       ctx.restore();
     }
 
