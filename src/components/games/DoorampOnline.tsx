@@ -35,17 +35,43 @@ const TRAMP = { x1: TRAMP_CX - TRAMP_RX, x2: TRAMP_CX + TRAMP_RX };
 const DOME = { cx: TRAMP.x2 + 4 * FT + 5 * FT, r: 5 * FT };
 
 /**
- * The goal. Towels are draped over the face of the dome, and the whole area
- * they span is the opening — so this is a wide mouth reaching most of the way
- * up the dome, not the small triangle an earlier pass drew.
+ * The dome is drawn as a faceted side-on outline — deliberately angular, not a
+ * smooth arc. These are the vertices of that outline, left to right.
  */
-const GOAL_W = 2.7 * FT;
-const GOAL_X = DOME.cx - DOME.r * 0.70;
-/** The mouth follows the dome's own slope, so it sits on the face rather
- *  than hanging off the side of it. */
-const GOAL_TOP =
-  GROUND_Y - Math.sqrt(Math.max(0, DOME.r ** 2 - (DOME.r * 0.7) ** 2)) * 0.95 + 6;
-const GOAL_BOTTOM = GROUND_Y - 0.2 * FT;
+const DOME_SEGS = 5;
+const DOME_PTS: { x: number; y: number }[] = Array.from(
+  { length: DOME_SEGS + 1 },
+  (_, i) => {
+    const t = Math.PI + (Math.PI * i) / DOME_SEGS;
+    return {
+      x: DOME.cx + Math.cos(t) * DOME.r,
+      y: GROUND_Y + Math.sin(t) * DOME.r * 0.95,
+    };
+  },
+);
+
+/** Height of the faceted outline at a given x. */
+function outlineY(x: number): number {
+  for (let i = 0; i + 1 < DOME_PTS.length; i++) {
+    const a = DOME_PTS[i];
+    const b = DOME_PTS[i + 1];
+    if (x >= a.x && x <= b.x) {
+      const t = (x - a.x) / (b.x - a.x || 1);
+      return a.y + (b.y - a.y) * t;
+    }
+  }
+  return GROUND_Y;
+}
+
+/**
+ * The goal is the panel on the dome's near face — the whole opening, not a
+ * small target. It runs from the dome's left edge in, and up to wherever the
+ * outline happens to be, so it always sits on the frame.
+ */
+const GOAL_RIGHT = DOME.cx - DOME.r * 0.55;
+const GOAL_X = DOME.cx - DOME.r * 0.78;
+const GOAL_TOP = outlineY(GOAL_X);
+const GOAL_BOTTOM = GROUND_Y;
 
 /** You cannot walk through the dome. */
 const MAX_X = DOME.cx - DOME.r - 14;
@@ -165,7 +191,7 @@ export function DoorampOnline() {
       ball.x = TRAMP_CX + (Math.random() * 120 - 60);
       ball.y = 40;
       ball.vx = 0;
-      ball.vy = 0;
+      ball.vy = 4;
       ball.state = "dead";
       ball.lock = 0;
       player.holding = false;
@@ -274,9 +300,15 @@ export function DoorampOnline() {
       if (ball.y >= GROUND_Y - BALL_R) {
         ball.y = GROUND_Y - BALL_R;
         if (onTramp(ball.x)) {
-          // The tramp keeps it alive and gives it height to be popped.
-          ball.vy = -Math.max(6, Math.abs(ball.vy) * 0.84);
-          ball.vx *= 0.92;
+          /*
+           * The tramp has to throw the ball back up past knee and head height,
+           * or a pop up is literally unreachable. At this gravity a bounce of
+           * 12 carries it about four and a half feet, which is chest high on
+           * the way down — the first pass used 6 and the ball never rose above
+           * an ankle, so the whole game was unplayable.
+           */
+          ball.vy = -Math.max(12.5, Math.abs(ball.vy) * 0.9);
+          ball.vx *= 0.94;
           if (ball.state === "dead") ball.state = "tramped";
         } else {
           // Grass kills it.
@@ -447,113 +479,80 @@ export function DoorampOnline() {
       }
       ctx.restore();
 
-      // The geodesic dome, drawn as a front elevation: a faceted outer
-      // silhouette with an inner band of struts behind it. Projecting the
-      // horizontal rings properly made a lumpy mess at this size — the
-      // readable version is the one that looks like the thing.
+      // The dome: an outline in straight lines, with the frame showing as
+      // triangles. Plain on purpose — the goal panel is the only thing that
+      // needs to catch the eye.
       ctx.save();
+      ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      const TAN = "#c8a97e";
-      const GREEN = "#1e6b52";
-      const R = DOME.r;
 
-      const arc = (radius: number, n: number, squash: number) => {
-        const pts: { x: number; y: number }[] = [];
-        for (let i = 0; i <= n; i++) {
-          const t = Math.PI + (Math.PI * i) / n;
-          pts.push({
-            x: DOME.cx + Math.cos(t) * radius,
-            y: GROUND_Y + Math.sin(t) * radius * squash,
-          });
-        }
-        return pts;
-      };
+      const FRAME = "#7f8aa3";
 
-      const outer = arc(R, 11, 0.95);
-      const inner = arc(R * 0.58, 6, 0.9);
-      // A hint of the far side, so the frame reads as open.
-      const behind = arc(R * 0.80, 6, 0.55);
+      // Inner band, to give the frame its geometry.
+      const innerPts = Array.from({ length: 4 }, (_, i) => {
+        const t = Math.PI + (Math.PI * i) / 3;
+        return {
+          x: DOME.cx + Math.cos(t) * DOME.r * 0.52,
+          y: GROUND_Y + Math.sin(t) * DOME.r * 0.52 * 0.95,
+        };
+      });
 
-      const bar = (
-        a: { x: number; y: number },
-        bv: { x: number; y: number },
-        colour: string,
-        width: number,
-        alpha = 1,
-      ) => {
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = colour;
-        ctx.lineWidth = width;
+      ctx.strokeStyle = FRAME;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.75;
+      // Struts from the outline in to the inner band, making the triangles.
+      for (let i = 0; i < DOME_PTS.length; i++) {
+        const target = innerPts[Math.round((i / DOME_SEGS) * (innerPts.length - 1))];
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(bv.x, bv.y);
+        ctx.moveTo(DOME_PTS[i].x, DOME_PTS[i].y);
+        ctx.lineTo(target.x, target.y);
         ctx.stroke();
-        ctx.globalAlpha = 1;
-      };
-
-      // Far side, faint.
-      for (let i = 0; i + 1 < behind.length; i++) {
-        bar(behind[i], behind[i + 1], i % 2 ? TAN : GREEN, 3, 0.3);
-        bar(behind[i], { x: behind[i].x, y: GROUND_Y }, GREEN, 2.5, 0.22);
       }
-
-      // Inner band.
-      for (let i = 0; i + 1 < inner.length; i++) {
-        bar(inner[i], inner[i + 1], i % 2 ? GREEN : TAN, 4, 0.85);
-      }
-      // Struts from the silhouette in to the inner band, making triangles.
-      for (let i = 0; i < outer.length; i++) {
-        const target = inner[Math.round((i / outer.length) * (inner.length - 1))];
-        bar(outer[i], target, i % 2 ? TAN : GREEN, 3.5, 0.9);
-      }
-      // Legs from the inner band down to the grass.
-      for (let i = 1; i + 1 < inner.length; i++) {
-        bar(inner[i], { x: inner[i].x, y: GROUND_Y }, i % 2 ? TAN : GREEN, 3.5, 0.75);
-      }
-      // The silhouette last, so it sits in front.
-      for (let i = 0; i + 1 < outer.length; i++) {
-        bar(outer[i], outer[i + 1], i % 2 ? TAN : GREEN, 5.5);
-      }
-
-      // Black joint hubs.
-      ctx.fillStyle = "#14161c";
-      for (const pts of [outer, inner]) {
-        for (const pt of pts) {
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.lineCap = "butt";
-      ctx.restore();
-
-      // The goal. The towels hang on the face of the dome and everything they
-      // span is the opening, so this is a mouth rather than a small target.
-      ctx.save();
-      ctx.fillStyle = "rgba(5,8,16,0.8)";
-      ctx.fillRect(GOAL_X, GOAL_TOP, GOAL_W, GOAL_BOTTOM - GOAL_TOP);
-
-      const towel = (x: number, w: number, h: number) => {
-        const g = ctx.createLinearGradient(x, GOAL_TOP - 12, x, GOAL_TOP + h);
-        g.addColorStop(0, "#b4bcc8");
-        g.addColorStop(1, "#5d6675");
-        ctx.fillStyle = g;
+      // Inner band itself, and its legs to the grass.
+      ctx.beginPath();
+      ctx.moveTo(innerPts[0].x, innerPts[0].y);
+      for (const pt of innerPts.slice(1)) ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      for (const pt of innerPts.slice(1, -1)) {
         ctx.beginPath();
-        ctx.moveTo(x, GOAL_TOP - 14);
-        ctx.lineTo(x + w, GOAL_TOP - 14);
-        ctx.lineTo(x + w, GOAL_TOP + h);
-        ctx.quadraticCurveTo(x + w / 2, GOAL_TOP + h + 11, x, GOAL_TOP + h);
-        ctx.closePath();
-        ctx.fill();
-      };
-      towel(GOAL_X - 0.8 * FT, 0.8 * FT, GOAL_BOTTOM - GOAL_TOP - 0.2 * FT);
-      towel(GOAL_X + GOAL_W, 0.85 * FT, GOAL_BOTTOM - GOAL_TOP - 0.8 * FT);
-      ctx.fillStyle = "#97a0ae";
-      ctx.fillRect(GOAL_X - 0.8 * FT, GOAL_TOP - 16, GOAL_W + 1.65 * FT, 13);
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x, GROUND_Y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
 
+      // The outline.
+      ctx.strokeStyle = FRAME;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(DOME_PTS[0].x, DOME_PTS[0].y);
+      for (const pt of DOME_PTS.slice(1)) ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      // Ground line under the dome.
+      ctx.beginPath();
+      ctx.moveTo(DOME_PTS[0].x, GROUND_Y);
+      ctx.lineTo(DOME_PTS[DOME_PTS.length - 1].x, GROUND_Y);
+      ctx.stroke();
+
+      // The goal panel, picked out in gold. Everything inside it is the
+      // opening — put the ball through here.
+      ctx.beginPath();
+      ctx.moveTo(DOME_PTS[0].x, GROUND_Y);
+      ctx.lineTo(DOME_PTS[0].x, DOME_PTS[0].y);
+      for (const pt of DOME_PTS) {
+        if (pt.x > DOME_PTS[0].x && pt.x <= GOAL_RIGHT) ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.lineTo(GOAL_RIGHT, outlineY(GOAL_RIGHT));
+      ctx.lineTo(GOAL_RIGHT, GROUND_Y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(212,175,55,0.13)";
+      ctx.fill();
       ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(GOAL_X, GOAL_TOP, GOAL_W, GOAL_BOTTOM - GOAL_TOP);
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.lineJoin = "miter";
+      ctx.lineCap = "butt";
       ctx.restore();
     }
 
