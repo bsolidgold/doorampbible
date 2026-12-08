@@ -173,9 +173,13 @@ export interface CardFaceData {
   team: string;
 }
 
-/** Every dooramper who can appear on a card — the whole league, not just the active roster. */
+/**
+ * Every dooramper who can appear on a card. That is the whole league rather
+ * than the active roster, minus anyone explicitly taken off the set.
+ */
 export function cardRoster(): CardFaceData[] {
   return players
+    .filter((player) => player.onCard !== false)
     .map((player) => ({
       playerId: player.id,
       name: player.name,

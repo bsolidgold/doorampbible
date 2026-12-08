@@ -32,6 +32,11 @@ export interface Player {
   accolades: string;
   team?: string;
   isCaptain?: boolean;
+  /**
+   * Set false to keep a player off the collectible card set while leaving
+   * their record and box scores untouched.
+   */
+  onCard?: boolean;
   /** Currently sidelined — shows an "Injured" marker on the stats page. */
   injured?: boolean;
   /** Optional detail shown on hover, e.g. "Torn UCL". */
@@ -187,7 +192,10 @@ export const players: Player[] = [
     id: "atlee-gallagher",
     name: "Atlee Gallagher",
     photo: "/images/players/atlee-gallagher.png",
-    status: "active",
+    // Off the roster and off the cards. The record stays because he played
+    // the games the box scores and news archive describe.
+    status: "retired",
+    onCard: false,
     seasonTotals: { onePtMade: "0", onePtAtt: "8", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "3", assists: "1", blocks: "5", rebounds: "0" },
     allTimeTotals: { onePtMade: "0", onePtAtt: "8", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "3", assists: "1", blocks: "5", rebounds: "0" },
     seasonGamesPlayed: 2,
@@ -195,7 +203,6 @@ export const players: Player[] = [
     nicknames: "Beater McGeeter",
     description: "---",
     accolades: "---",
-    team: "BDT's",
   },
   {
     id: "isaac-cameron",
