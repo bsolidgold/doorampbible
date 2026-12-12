@@ -33,7 +33,8 @@ function hasPlayed(player: Player, tab: TabKey): boolean {
   return tab !== "playoffs" || (player.playoffGamesPlayed ?? 0) > 0;
 }
 
-const UNASSIGNED = "Free Agents";
+/** Grouping key for players on no team — they are applying for the draft. */
+const UNASSIGNED = "2027 Draft Applicants";
 
 /** Group players by team, captains first, following teamOrder. */
 function groupByTeam(players: Player[]): { team: string; players: Player[] }[] {
@@ -155,17 +156,17 @@ export function PlayerList({ players }: PlayerListProps) {
 
       <div className="space-y-3 pt-4">
         <h3 className="font-heading font-bold text-lg uppercase tracking-widest text-ndl-accent border-b-2 border-ndl-accent pb-2">
-          Free Agents
+          2027 Draft Applicants
         </h3>
         {(() => {
           const fa = groups.find((g) => g.team === UNASSIGNED);
           return fa && fa.players.length > 0 ? (
             <div className="space-y-3">
               <p className="text-ndl-muted text-sm leading-relaxed">
-                Free agents are players who have put their hand up to be drafted. The players listed here
-                are aiming for the 2027 draft, though they can join sooner if the league agrees to let them
-                in early. To become a free agent, talk to a dooramper and have one of the captains notified
-                so they can add you to the list.
+                Draft applicants are players who have put their hand up to be drafted. The players listed
+                here are aiming for the 2027 draft, though they can join sooner if the league agrees to let
+                them in early. To apply, talk to a dooramper and have one of the captains notified so they
+                can add you to the list.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {fa.players.map((player) => (
@@ -183,7 +184,7 @@ export function PlayerList({ players }: PlayerListProps) {
               </div>
             </div>
           ) : (
-            <p className="text-ndl-muted text-sm py-4 italic">No free agents at this time.</p>
+            <p className="text-ndl-muted text-sm py-4 italic">No draft applicants at this time.</p>
           );
         })()}
       </div>
