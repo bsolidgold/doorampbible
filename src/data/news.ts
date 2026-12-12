@@ -15,7 +15,7 @@ export const newsArticles: NewsArticle[] = [
     title: "Breaking: Armijo Tears MCL in Auto Shop, One Day Before the Playoffs",
     date: "December 12, 2026",
     excerpt:
-      "Zachary Armijo tore his MCL playing pickup basketball in auto shop with Murray High's Jackson Taylor, a day before the BDT's open their playoff series. He will not play in it, and nothing in the rulebook gives the BDT's any relief.",
+      "Zachary Armijo tore his MCL playing pickup basketball in auto shop with Murray High's Jackson Taylor, a day before the BDT's open their playoff series against the River Kings. He will not play in it, and nothing in the rulebook gives the BDT's any relief.",
   },
   {
     slug: "mice-sweep-titans-round-one",
