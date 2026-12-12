@@ -87,6 +87,7 @@ interface PlayerCardProps {
 }
 
 export function PlayerCard({ player, activeStats: s, gamesPlayed, showAverages, onPhotoClick, hideStatus, hideEmptyStats }: PlayerCardProps) {
+  const [injuryOpen, setInjuryOpen] = useState(false);
   const hasStats = s.onePtAtt !== "---";
   const hasAverages = showAverages && gamesPlayed > 0;
 
@@ -172,12 +173,39 @@ export function PlayerCard({ player, activeStats: s, gamesPlayed, showAverages, 
         )}
 
         {player.injured && (
-          <span
-            title={player.injuryNote ?? "Injured"}
-            className="flex-shrink-0 self-center text-xs sm:text-sm font-heading font-black uppercase tracking-wider px-3 py-1 rounded-full bg-ndl-accent/25 text-ndl-accent border border-ndl-accent/60"
-          >
-            ✚ Injured
-          </span>
+          <>
+            <button
+              type="button"
+              onClick={() => setInjuryOpen(true)}
+              title="What happened?"
+              aria-label={`${player.name} is injured — see the details`}
+              className="flex-shrink-0 self-center text-xs sm:text-sm font-heading font-black uppercase tracking-wider px-3 py-1 rounded-full bg-ndl-accent/25 text-ndl-accent border border-ndl-accent/60 cursor-pointer hover:bg-ndl-accent/40 transition-colors"
+            >
+              ✚ Injured
+            </button>
+
+            <Dialog open={injuryOpen} onOpenChange={(o) => !o && setInjuryOpen(false)}>
+              <DialogContent className="bg-ndl-secondary border-ndl-surface text-ndl-text max-w-xs">
+                <DialogHeader>
+                  <DialogTitle className="font-heading font-black text-xl uppercase tracking-wide text-ndl-text">
+                    {player.name}
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="mt-2">
+                  <h3 className="text-xs font-heading font-bold uppercase tracking-widest text-ndl-accent mb-1">
+                    Injury
+                  </h3>
+                  <p className="text-xl font-heading font-black text-ndl-text">
+                    {player.injuryNote ?? "Injured"}
+                  </p>
+                  <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
+                    {player.injuryDetail ??
+                      "No further detail has been given. The league lists him as out."}
+                  </p>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </>
         )}
       </div>
     </div>

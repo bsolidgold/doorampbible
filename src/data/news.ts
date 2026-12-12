@@ -16,6 +16,9 @@ export const newsArticles: NewsArticle[] = [
     date: "December 12, 2026",
     excerpt:
       "Zachary Armijo tore his MCL playing pickup basketball in auto shop with Murray High's Jackson Taylor, a day before the BDT's open their playoff series against the River Kings. He will not play in it, and nothing in the rulebook gives the BDT's any relief.",
+    image: "/images/news/armijo-mcl-brace.jpg",
+    imageAlt: "Zachary Armijo's braced knee",
+    imagePosition: "center 35%",
   },
   {
     slug: "mice-sweep-titans-round-one",
