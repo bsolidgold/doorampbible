@@ -483,6 +483,8 @@ export const players: Player[] = [
     description: "---",
     accolades: "---",
     team: "BDT's",
+    injured: true,
+    injuryNote: "Torn MCL",
   },
   {
     id: "lydia-wild",
