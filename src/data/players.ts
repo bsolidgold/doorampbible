@@ -491,6 +491,21 @@ export const players: Player[] = [
       "Torn playing pickup basketball in auto shop with Murray High's Jackson Taylor, the day before the BDT's playoff series against the River Kings. No return timeline has been set.",
   },
   {
+    id: "luke-olson-hansen",
+    name: "Luke Olson-Hansen",
+    // No photo yet — the league silhouette stands in, as it does for everyone
+    // else who has not sent one.
+    photo: "/logos/dooSilhouette.png",
+    status: "active",
+    seasonTotals: blankStats,
+    allTimeTotals: blankStats,
+    seasonGamesPlayed: 0,
+    allTimeGamesPlayed: 0,
+    nicknames: "---",
+    description: "---",
+    accolades: "---",
+  },
+  {
     id: "dilan-acosta",
     name: "Dilan Acosta",
     photo: "/images/players/dilan-acosta.jpg",
