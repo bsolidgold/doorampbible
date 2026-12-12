@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArticleLayout } from "@/components/ndl/ArticleLayout";
 
 export const metadata: Metadata = {
@@ -33,6 +34,21 @@ export default function ArmijoMCLPage() {
         dispute is that Armijo&apos;s knee gave out, that he did not get up on
         his own, and that the medial collateral ligament is torn.
       </p>
+
+      {/* Portrait photo, so it is sized by width and centred rather than
+          cropped into a wide band. */}
+      <figure className="my-8">
+        <Image
+          src="/images/news/armijo-mcl-brace.jpg"
+          alt="Zachary Armijo's braced knee"
+          width={1080}
+          height={1440}
+          className="mx-auto w-full max-w-sm h-auto rounded-lg border border-ndl-surface"
+        />
+        <figcaption className="mt-3 text-center text-xs text-ndl-muted">
+          Armijo&apos;s knee, braced, the evening of the injury.
+        </figcaption>
+      </figure>
 
       <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
         The Timing

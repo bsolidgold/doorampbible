@@ -39,8 +39,10 @@ export interface Player {
   onCard?: boolean;
   /** Currently sidelined — shows an "Injured" marker on the stats page. */
   injured?: boolean;
-  /** Optional detail shown on hover, e.g. "Torn UCL". */
+  /** Short label for the injury, e.g. "Torn MCL". */
   injuryNote?: string;
+  /** A sentence or two shown when the injured badge is clicked. */
+  injuryDetail?: string;
 }
 
 /** Team roster order for grouping on the stats page. */
@@ -485,6 +487,8 @@ export const players: Player[] = [
     team: "BDT's",
     injured: true,
     injuryNote: "Torn MCL",
+    injuryDetail:
+      "Torn playing pickup basketball in auto shop with Murray High's Jackson Taylor, the day before the BDT's playoff series against the River Kings. No return timeline has been set.",
   },
   {
     id: "lydia-wild",
