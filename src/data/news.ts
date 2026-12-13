@@ -11,6 +11,13 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "dave-sits-out-winterdome-bdts-forfeit",
+    title: "Dave Sits Out the Winterdome, and the BDT's Hand the River Kings Both",
+    date: "December 12, 2026",
+    excerpt:
+      "David Anderegg has told the league he does not want to play the Winterdome, and the BDT's are forfeiting both games of their series to his brother Ashton's River Kings. Hours after losing Armijo to a torn MCL, the BDT's leave the postseason without contesting it.",
+  },
+  {
     slug: "zach-armijo-mcl-autoshop",
     title: "Breaking: Armijo Tears MCL in Auto Shop, One Day Before the Playoffs",
     date: "December 12, 2026",
