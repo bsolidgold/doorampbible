@@ -42,15 +42,17 @@ export default function DaveForfeitPage() {
       </p>
 
       <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
-        Brother Against Brother, Except Nobody Plays
+        Father Against Son, Except Nobody Plays
       </h2>
       <p>
         The River Kings are captained by{" "}
-        <strong className="text-ndl-text">Ashton Anderegg</strong>. The series
-        the BDT&apos;s have walked away from was the one fixture on the calendar
-        with an Anderegg on each side of the dome. Ashton takes two wins he did
-        not have to earn, and the question of which brother wins it on the tramp
-        goes unanswered for another year.
+        <strong className="text-ndl-text">Ashton Anderegg</strong>
+        {" — "}
+        David&apos;s son. The series the BDT&apos;s have walked away from was the one fixture
+        on the calendar with an Anderegg captaining each side of the dome, and
+        the only one where a father had to beat his own son to advance. Ashton
+        takes two wins he did not have to earn, and the question goes unanswered
+        for another year.
       </p>
 
       <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
