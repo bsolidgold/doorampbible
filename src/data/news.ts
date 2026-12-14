@@ -11,6 +11,15 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "winterdome-seven-ot-two-suspensions",
+    title: "Seven Overtimes at the Winterdome, Then Two Suspensions",
+    date: "December 14, 2026",
+    excerpt:
+      "The Murray Mice beat the River Kings in seven overtime periods at the Winterdome. Jack Baker is suspended two games for throwing a chair at spectator Jameson Bench, and Jaxon Gladhart one for driving his car at Eli Huntsman afterwards.",
+    image: "/images/news/winterdome-baker-chair.jpg",
+    imageAlt: "Jack Baker on the frozen tramp at the Winterdome",
+  },
+  {
     slug: "dave-sits-out-winterdome-bdts-forfeit",
     title: "Dave Sits Out the Winterdome, and the BDT's Hand the River Kings Both",
     date: "December 12, 2026",
