@@ -11,6 +11,27 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "mvp-roty-2026",
+    title: "Adam Swartzfager Is the 2026 MVP. Jameson Bench Is Rookie of the Year.",
+    date: "December 15, 2026",
+    excerpt:
+      "Adam Swartzfager led the NDL in points and in blocks and steals, scored all twelve of the Mice's points in the playoff opener, and is the 2026 MVP. Jameson Bench, scoreless in his one regular season game, went 4-for-5 from the line in the playoffs and is Rookie of the Year.",
+  },
+  {
+    slug: "all-doofensive-team-2026",
+    title: "The 2026 All-Doofensive Team",
+    date: "December 15, 2026",
+    excerpt:
+      "Ashton Anderegg, David Anderegg, Adam Swartzfager and Eli Huntsman make the All-Doofensive Team. Huntsman scored two points all season and took ten blocks and steals, which is the point of having a separate team at all.",
+  },
+  {
+    slug: "all-ndl-teams-2026",
+    title: "The 2026 All-NDL First and Second Teams",
+    date: "December 15, 2026",
+    excerpt:
+      "Ashton Anderegg, Adam Swartzfager, David Anderegg and Finn Anderegg take the First Team — three Andereggs on three different sides. Grant Bowers, Isaac Cameron, Jack Baker and Zachary Armijo make the Second.",
+  },
+  {
     slug: "winterdome-seven-ot-two-suspensions",
     title: "Seven Overtimes at the Winterdome, Then Two Suspensions",
     date: "December 14, 2026",
