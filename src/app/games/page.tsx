@@ -63,6 +63,15 @@ export default function GamesPage() {
       accent: "text-ndl-gold",
     },
     {
+      href: "/games/dooramp-95",
+      title: "Dooramp '95",
+      tagline: "The whole sport, as a game",
+      blurb:
+        "Two on two in the backyard, with real rosters, bobbling, Spens 2s and a rear redirect that wins it outright. Solo or with a friend.",
+      cadence: "Keyboard or gamepad · plays in the browser",
+      accent: "text-ndl-gold",
+    },
+    {
       href: "/games/online",
       title: "Dooramp Online",
       tagline: "Actually play it",
