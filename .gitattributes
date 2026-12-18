@@ -1,0 +1,2 @@
+# The game is one minified document; never let git try to merge it.
+public/dooramp-95.html -merge -diff

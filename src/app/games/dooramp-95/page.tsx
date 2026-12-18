@@ -50,11 +50,11 @@ export default function Dooramp95Page() {
           loading="lazy"
           allow="fullscreen; gamepad"
           allowFullScreen
-          className="block w-full h-auto rounded border-0 bg-[#03060e]"
-          style={{ aspectRatio: "4 / 3" }}
+          className="dooramp95-game rounded"
         />
         <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
-          Click inside the game to play, then press{" "}
+          On a phone, turn sideways for touch controls. On a desktop, click
+          inside the game and press{" "}
           <span className="text-ndl-text font-semibold">Enter</span> twice for a
           Quick Game. <span className="text-ndl-text font-semibold">F</span> is
           fullscreen, <span className="text-ndl-text font-semibold">Esc</span>{" "}
@@ -146,23 +146,25 @@ export default function Dooramp95Page() {
             <span className="text-ndl-text font-semibold">B</span> is the box
             score, <span className="text-ndl-text font-semibold">T</span> calls a
             timeout, <span className="text-ndl-text font-semibold">F4</span>{" "}
-            changes the game plan.
+            changes the game plan. On a phone, Options &gt; Touch size sets the
+            button size.
           </p>
         </div>
       </div>
 
       <p className="mt-8 text-xs text-ndl-muted leading-relaxed">
-        Version 1.6 — fifteen teams across seventy-one roster spots, fourteen
-        home courts plus The Original, and the NDL &apos;95 Broadcast with
-        intros, quarter reports and a Player of the Game. Press{" "}
+        Version 1.7 — touch controls on a phone, all fifty-eight players
+        redrawn with their own faces and reactions, Team Photos for every one
+        of the fifteen rosters, and David Anderegg on the cover in his No. 9
+        BDT&apos;s jersey. Press{" "}
         <span className="text-ndl-text font-semibold">R</span> on the title
         screen for the full notes.
       </p>
 
       <p className="mt-3 text-xs text-ndl-muted leading-relaxed">
         Runs entirely in your browser — nothing is uploaded and no account is
-        needed. Settings and lineups save to this browser. Needs a keyboard or a
-        gamepad, so a phone will show the menus but not play a match.
+        needed. Settings and lineups save to this browser. Plays with a
+        keyboard, a mouse, a gamepad, or a phone turned sideways.
       </p>
     </div>
   );
