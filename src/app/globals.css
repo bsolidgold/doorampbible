@@ -649,3 +649,25 @@
 @media (prefers-reduced-motion: reduce) {
   .snowfall span { animation: none; opacity: 0.5; }
 }
+
+/*
+ * Dooramp '95 keeps its 4:3 court on a desktop, but from v1.7 it draws touch
+ * controls around the court on a phone — beside it in landscape, below it in
+ * portrait — so the frame has to leave room for them.
+ */
+.dooramp95-game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  background: #03060e;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .dooramp95-game { aspect-ratio: 9 / 14; max-height: 96svh; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .dooramp95-game { aspect-ratio: 2 / 1; max-height: 96svh; }
+}
