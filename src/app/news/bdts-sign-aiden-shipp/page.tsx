@@ -36,7 +36,7 @@ export default function BdtsSignAidenShippPage() {
         What the BDT&apos;s Get
       </h2>
       <p>
-        Anderegg now heads a roster of himself, Atlee Gallagher, Devin Murray and Shipp. The BDT&apos;s sit
+        Anderegg now heads a roster of himself, AG, Devin Murray and Shipp. The BDT&apos;s sit
         at 1&ndash;1 on the season, one of the quieter records in a league where the Murray Mice have run
         out to 6&ndash;1. Adding a body who can actually show up is worth more than it sounds in a league
         this small — the All-Star Game had to improvise a float player when one man didn&apos;t turn up.

@@ -38,7 +38,7 @@ export default function MurrayMiceEdgeBdtsGame4Page() {
       </h2>
       <p>
         David Anderegg kept the BDT&apos;s in it, shooting 6-for-9 (67%) from the one-point line for all 6 of
-        the team&apos;s points and adding 4 blocks/steals and 3 rebounds. Atlee Gallagher couldn&apos;t find
+        the team&apos;s points and adding 4 blocks/steals and 3 rebounds. AG couldn&apos;t find
         the basket, going 0-for-4 on one-pointers and 0-for-2 from three, but chipped in an assist. The BDT&apos;s
         fall to 1-1 on the season.
       </p>
