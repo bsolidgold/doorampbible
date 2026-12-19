@@ -45,7 +45,7 @@ export default function BdtsSignZacharyArmijoPage() {
         Five Deep
       </h2>
       <p>
-        The BDT&apos;s now run five deep: Anderegg, Atlee Gallagher, Devin Murray, Shipp and Armijo.
+        The BDT&apos;s now run five deep: Anderegg, AG, Devin Murray, Shipp and Armijo.
       </p>
       <p>
         The{" "}

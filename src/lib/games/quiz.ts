@@ -149,7 +149,7 @@ export function dailyMystery(now: Date = new Date()): MysteryPuzzle {
 
   // Only players with a real record, so the clues say something.
   const eligible = players
-    .filter((player) => appearances(player.id).length > 0)
+    .filter((player) => !player.hidden && appearances(player.id).length > 0)
     .sort((a, b) => a.id.localeCompare(b.id));
 
   const featured = eligible[(number * 7) % eligible.length];
@@ -179,7 +179,7 @@ export interface CardFaceData {
  */
 export function cardRoster(): CardFaceData[] {
   return players
-    .filter((player) => player.onCard !== false)
+    .filter((player) => player.onCard !== false && !player.hidden)
     .map((player) => ({
       playerId: player.id,
       name: player.name,

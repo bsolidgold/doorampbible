@@ -13,7 +13,7 @@ const rounds = [
       { team: "Trampoline Titans", player: "Eros Mejia" },
       { team: "River Kings", player: "Eli Huntsman" },
       { team: "Murray Mice", player: "Ben Martinsen" },
-      { team: "BDT's", player: "Atlee Gallagher" },
+      { team: "BDT's", player: "AG" },
       { team: "Freaky Fredholers", player: "Isaac Cameron" },
     ],
   },

@@ -9,8 +9,9 @@ import { LeagueLeaders } from "@/components/ndl/LeagueLeaders";
 export const metadata: Metadata = { title: "Stats — NDL Dooramp" };
 
 export default function StatsPage() {
-  const activePlayers = players.filter((p) => p.status === "active");
-  const retiredPlayers = players.filter((p) => p.status === "retired");
+  const listed = players.filter((p) => !p.hidden);
+  const activePlayers = listed.filter((p) => p.status === "active");
+  const retiredPlayers = listed.filter((p) => p.status === "retired");
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">

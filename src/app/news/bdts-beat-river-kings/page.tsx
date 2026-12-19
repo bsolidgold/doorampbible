@@ -29,7 +29,7 @@ export default function BDTsBeAtRiverKingsPage() {
         BDT's Offense Comes Through
       </h2>
       <p>
-        David led the BDT's with 5 one-pointers on 11 attempts. Atlee Gallagher chipped in 5 blocks and steals,
+        David led the BDT's with 5 one-pointers on 11 attempts. AG chipped in 5 blocks and steals,
         providing the defensive backbone that kept the River Kings from pulling away. The BDT's improve to 1–0
         on the season and jump into the standings with 23 ELO.
       </p>

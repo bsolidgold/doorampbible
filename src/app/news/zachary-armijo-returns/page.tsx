@@ -47,7 +47,7 @@ export default function ZacharyArmijoReturnsPage() {
         Why the BDT&apos;s
       </h2>
       <p>
-        Armijo has made no secret of his target. Anderegg&apos;s roster — himself, Atlee Gallagher, Devin
+        Armijo has made no secret of his target. Anderegg&apos;s roster — himself, AG, Devin
         Murray and Shipp — sits at 1&ndash;2 after a triple-overtime loss to the Murray Mice they had every
         right to win. It is a team one piece short, and a captain who has already proven he will go to free
         agency to find that piece.

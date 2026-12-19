@@ -37,6 +37,11 @@ export interface Player {
    * their record and box scores untouched.
    */
   onCard?: boolean;
+  /**
+   * Keep the player out of every roster listing and every game that picks
+   * players. The record stays so old box scores can still name them.
+   */
+  hidden?: boolean;
   /** Currently sidelined — shows an "Injured" marker on the stats page. */
   injured?: boolean;
   /** Short label for the injury, e.g. "Torn MCL". */
@@ -192,17 +197,18 @@ export const players: Player[] = [
   },
   {
     id: "atlee-gallagher",
-    name: "Atlee Gallagher",
-    photo: "/images/players/atlee-gallagher.png",
-    // Off the roster and off the cards. The record stays because he played
-    // the games the box scores and news archive describe.
+    // Reduced to initials at his request. The record is kept only so the two
+    // box scores he appears in can still put a name to the line.
+    name: "AG",
+    photo: "/logos/dooSilhouette.png",
     status: "retired",
     onCard: false,
+    hidden: true,
     seasonTotals: { onePtMade: "0", onePtAtt: "8", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "3", assists: "1", blocks: "5", rebounds: "0" },
     allTimeTotals: { onePtMade: "0", onePtAtt: "8", twoPtMade: "0", twoPtAtt: "0", threePtMade: "0", threePtAtt: "3", assists: "1", blocks: "5", rebounds: "0" },
     seasonGamesPlayed: 2,
     allTimeGamesPlayed: 2,
-    nicknames: "Beater McGeeter",
+    nicknames: "---",
     description: "---",
     accolades: "---",
   },

@@ -125,10 +125,15 @@ function fromPlayers(
   };
 }
 
+/** Everyone who may be used as an answer — hidden players are never picked. */
+const listablePlayers = players.filter((p) => !p.hidden);
+
 /** Players who recorded at least one of a given stat, across all competitions. */
 function playersWith(pick: (line: GamePlayerStats) => boolean): Player[] {
-  return players.filter((player) =>
-    appearances(player.id).some((entry) => pick(entry.line)),
+  return players.filter(
+    (player) =>
+      !player.hidden &&
+      appearances(player.id).some((entry) => pick(entry.line)),
   );
 }
 
@@ -141,7 +146,7 @@ function allPrompts(): KrillionPrompt[] {
 
   // One prompt per team roster.
   for (const team of teamOrder) {
-    const roster = players.filter((p) => p.team === team && p.status === "active");
+    const roster = listablePlayers.filter((p) => p.team === team && p.status === "active");
     candidates.push(
       fromPlayers(
         `roster-${normalize(team)}`,
@@ -157,19 +162,19 @@ function allPrompts(): KrillionPrompt[] {
       "captains",
       "Name a team captain",
       "The captains who draft and run the five rosters.",
-      players.filter((p) => p.isCaptain),
+      listablePlayers.filter((p) => p.isCaptain),
     ),
     fromPlayers(
       "retired",
       "Name a retired dooramper",
       "Players who have hung it up.",
-      players.filter((p) => p.status === "retired"),
+      listablePlayers.filter((p) => p.status === "retired"),
     ),
     fromPlayers(
       "freeagents",
       "Name a current free agent",
       "Unsigned players waiting on next year's draft.",
-      players.filter((p) => !p.team && p.status === "active"),
+      listablePlayers.filter((p) => !p.team && p.status === "active"),
     ),
     fromPlayers(
       "threes",
@@ -199,13 +204,13 @@ function allPrompts(): KrillionPrompt[] {
       "playoffs",
       "Name a player who has appeared in a playoff game",
       "Postseason appearances only.",
-      players.filter((p) => appearances(p.id, "playoff").length > 0),
+      listablePlayers.filter((p) => appearances(p.id, "playoff").length > 0),
     ),
     fromPlayers(
       "allstar",
       "Name a player who has played in an All-Star game",
       "Includes the float player.",
-      players.filter((p) => appearances(p.id, "allstar").length > 0),
+      listablePlayers.filter((p) => appearances(p.id, "allstar").length > 0),
     ),
   );
 
@@ -237,7 +242,7 @@ function allPrompts(): KrillionPrompt[] {
   // One prompt per recorded game that has a box score.
   for (const game of games) {
     const lineup = game.teams.flatMap((team) => team.players.map((p) => p.playerId));
-    const pool = players.filter((p) => lineup.includes(p.id));
+    const pool = listablePlayers.filter((p) => lineup.includes(p.id));
     const label = game.gameNumber ? `Game ${game.gameNumber}` : game.date;
     candidates.push(
       fromPlayers(
