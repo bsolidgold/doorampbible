@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const KEYS: { action: string; p1: string; p2: string; pad: string }[] = [
   { action: "Move and aim", p1: "W A S D", p2: "Arrows", pad: "Left stick" },
-  { action: "Enter / pump", p1: "Space", p2: "Num 0", pad: "A" },
+  { action: "Enter, pump, jump", p1: "Space", p2: "Num 0", pad: "A" },
   { action: "Toss, catch, steal", p1: "J", p2: "Num 1", pad: "X" },
   { action: "Pass, inbound, switch", p1: "K", p2: "Num 2", pad: "B" },
   { action: "Shoot or block", p1: "L", p2: "Num 3", pad: "Y" },
@@ -32,7 +32,7 @@ export default function Dooramp95Page() {
       <div className="mt-5">
         <SectionHeader
           title="Play Dooramp '95"
-          subtitle="Two on two in the backyard. Fifteen rosters, fifteen courts, solo or with a friend."
+          subtitle="Two on two in the backyard. Fifteen teams, fifteen courts and a full season mode, solo or with a friend."
         />
       </div>
 
@@ -88,7 +88,9 @@ export default function Dooramp95Page() {
               <span className="text-ndl-text font-semibold">2</span> — a drop
               kick or a ground Spens. Tap{" "}
               <span className="text-ndl-text font-semibold">I</span> to drop the
-              ball, then again when it says KICK.
+              ball, then again when it says KICK. Or press{" "}
+              <span className="text-ndl-text font-semibold">J + I</span>{" "}
+              together to toss it up and head it yourself.
             </li>
             <li>
               <span className="text-ndl-text font-semibold">3</span> — a clean
@@ -105,7 +107,9 @@ export default function Dooramp95Page() {
             </li>
           </ul>
           <p className="mt-4 text-xs text-ndl-muted leading-relaxed">
-            League mode is four two-minute quarters. Classic is first to seven,
+            Without the ball, hold{" "}
+            <span className="text-ndl-text font-semibold">Space</span> as you
+            land and let go to take off higher. League mode is four two-minute quarters. Classic is first to seven,
             win by two, the way the{" "}
             <Link href="/rules" className="text-ndl-accent hover:underline">
               original rules
@@ -153,17 +157,17 @@ export default function Dooramp95Page() {
       </div>
 
       <p className="mt-8 text-xs text-ndl-muted leading-relaxed">
-        Version 1.7 — touch controls on a phone, all fifty-eight players
-        redrawn with their own faces and reactions, Team Photos for every one
-        of the fifteen rosters, and David Anderegg on the cover in his No. 9
-        BDT&apos;s jersey. Press{" "}
+        Version 1.8 — Season Mode, with twenty-eight games, a top-eight
+        playoff and three save slots. Also new: an NDL News paper after every
+        game, charged jumps, self headers, fresh ratings for the 2025 and 2026
+        teams, and Jack Baker throwing a chair when he loses. Press{" "}
         <span className="text-ndl-text font-semibold">R</span> on the title
         screen for the full notes.
       </p>
 
       <p className="mt-3 text-xs text-ndl-muted leading-relaxed">
         Runs entirely in your browser — nothing is uploaded and no account is
-        needed. Settings and lineups save to this browser. Plays with a
+        needed. Settings, lineups and seasons save to this browser only. Plays with a
         keyboard, a mouse, a gamepad, or a phone turned sideways.
       </p>
     </div>

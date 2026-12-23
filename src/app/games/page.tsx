@@ -67,8 +67,8 @@ export default function GamesPage() {
       title: "Dooramp '95",
       tagline: "The whole sport, as a game",
       blurb:
-        "Two on two in the backyard across fifteen courts, with real rosters, bobbling, Spens 2s and a rear redirect that wins it outright.",
-      cadence: "Keyboard or gamepad · plays in the browser",
+        "Two on two in the backyard across fifteen courts, with real rosters, Spens 2s and a full season to win. Play solo or with a friend.",
+      cadence: "Keyboard, gamepad or phone · plays in the browser",
       accent: "text-ndl-gold",
     },
     {
