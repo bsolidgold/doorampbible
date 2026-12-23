@@ -669,5 +669,10 @@
 }
 
 @media (pointer: coarse) and (orientation: landscape) {
-  .dooramp95-game { aspect-ratio: 2 / 1; max-height: 96svh; }
+  /* The sticky header takes 4rem and would sit over the scoreboard. */
+  .dooramp95-game {
+    aspect-ratio: 2 / 1;
+    max-height: calc(100svh - 5rem);
+    scroll-margin-top: 4.5rem;
+  }
 }
