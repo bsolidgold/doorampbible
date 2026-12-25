@@ -18,7 +18,7 @@ export default function FredholersForfeitPage() {
         up.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         0&ndash;4, Without Playing
       </h2>
       <p>
@@ -28,7 +28,7 @@ export default function FredholersForfeitPage() {
         to do it &mdash; it is a bleak way to spend two fixtures.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What a Forfeit Costs Everyone
       </h2>
       <p>
@@ -39,7 +39,7 @@ export default function FredholersForfeitPage() {
         fixtures, and nobody improvised a fix.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Beneficiaries
       </h2>
       <p>
@@ -48,7 +48,7 @@ export default function FredholersForfeitPage() {
         Ashton Anderegg&apos;s 17-point game. Neither had to earn these.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What Happens Next
       </h2>
       <p>

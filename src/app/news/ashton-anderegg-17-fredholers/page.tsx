@@ -18,7 +18,7 @@ export default function AshtonAndereggSeventeenPage() {
         there: a one, a two and a three, all in the same game.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         4-for-6 From Two
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function AshtonAndereggSeventeenPage() {
         in one game is its own kind of statement; so is refusing to stop shooting them.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Both Points From Cameron
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function AshtonAndereggSeventeenPage() {
         the line, going 1-for-2 on free throws under the 3-2-1 system.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Rugh Debuts
       </h2>
       <p>
@@ -50,7 +50,7 @@ export default function AshtonAndereggSeventeenPage() {
         away from his team early.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Where It Leaves Them
       </h2>
       <p>

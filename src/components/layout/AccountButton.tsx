@@ -12,7 +12,7 @@ export function AccountButton({ onNavigate }: { onNavigate?: () => void }) {
   const { data: session, status } = useSession();
 
   if (status === "loading") {
-    return <span className="block h-8 w-8 rounded-full bg-ndl-surface/60 animate-pulse" />;
+    return <span className="block h-8 w-8 rounded-full bg-white/20" />;
   }
 
   const user = session?.user;
@@ -22,7 +22,7 @@ export function AccountButton({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         href="/account"
         onClick={onNavigate}
-        className="px-3 py-1.5 rounded font-heading font-bold text-[11px] uppercase tracking-widest border border-ndl-surface text-ndl-muted hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+        className="inline-flex h-10 items-center rounded border border-white/40 px-4 text-[0.9375rem] font-semibold text-white whitespace-nowrap transition-colors hover:bg-white hover:text-navy focus-visible:outline-ice"
       >
         Sign in
       </Link>
@@ -47,14 +47,14 @@ export function AccountButton({ onNavigate }: { onNavigate?: () => void }) {
           alt=""
           width={32}
           height={32}
-          className="h-8 w-8 rounded-full object-cover border border-ndl-surface group-hover:border-ndl-accent transition-colors"
+          className="h-8 w-8 rounded-full object-cover border-2 border-white/50 group-hover:border-white transition-colors"
         />
       ) : (
-        <span className="h-8 w-8 rounded-full grid place-items-center bg-ndl-surface text-ndl-text font-heading font-bold text-xs border border-ndl-surface group-hover:border-ndl-accent transition-colors">
+        <span className="h-8 w-8 rounded-full grid place-items-center bg-flag text-white font-bold text-sm border-2 border-white/50 group-hover:border-white transition-colors">
           {initial}
         </span>
       )}
-      <span className="hidden lg:block max-w-[9rem] truncate text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted group-hover:text-ndl-text transition-colors">
+      <span className="max-w-[9rem] truncate text-[0.9375rem] font-semibold text-white/80 group-hover:text-white transition-colors">
         {user.name}
       </span>
     </Link>

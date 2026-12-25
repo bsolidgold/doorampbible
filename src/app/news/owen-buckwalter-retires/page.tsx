@@ -21,7 +21,7 @@ export default function OwenRetirementPage() {
         recent NDL memory. Buckwalter offered no official statement on his reasoning.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Announcement
       </h2>
       <p>
@@ -38,7 +38,7 @@ export default function OwenRetirementPage() {
         />
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Legacy
       </h2>
       <p>

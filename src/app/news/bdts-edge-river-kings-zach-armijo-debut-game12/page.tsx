@@ -17,7 +17,7 @@ export default function Game12BdtsRiverKingsPage() {
         and David Anderegg adding the other 4.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Debut
       </h2>
       <p>
@@ -26,7 +26,7 @@ export default function Game12BdtsRiverKingsPage() {
         in on a repaired knee — he took the second-most shots in the game.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         David Does a Bit of Everything
       </h2>
       <p>
@@ -36,7 +36,7 @@ export default function Game12BdtsRiverKingsPage() {
         season.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Baker&apos;s Night
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function Game12BdtsRiverKingsPage() {
         one, with 5 blocks/steals of his own. The River Kings fall to 2&ndash;6.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Nobody Scored Big
       </h2>
       <p>
@@ -55,7 +55,7 @@ export default function Game12BdtsRiverKingsPage() {
         boring way.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Box Score Highlights
       </h2>
       <ul className="list-disc pl-6 space-y-1">

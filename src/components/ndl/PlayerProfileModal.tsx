@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { useRef } from "react";
+import Link from "next/link";
 import { Player } from "@/data/players";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { getTeam } from "@/data/teams";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PlayerPhoto } from "@/components/ndl/PlayerPhoto";
 
 interface PlayerProfileModalProps {
   player: Player | null;
@@ -16,12 +14,13 @@ interface PlayerProfileModalProps {
 }
 
 export function PlayerProfileModal({ player, open, onClose }: PlayerProfileModalProps) {
+  const title = useRef<HTMLHeadingElement>(null);
+
   if (!player) return null;
 
-  const facts: { label: string; value: string }[] = [
-    { label: "Team", value: player.team ?? "2027 draft applicant" },
-    { label: "Games played", value: String(player.allTimeGamesPlayed) },
-  ];
+  const retired = player.status === "retired";
+  const team = player.team ?? (retired ? "Retired" : "2027 draft applicant");
+  const blank = (value: string) => !value || value === "---";
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -30,79 +29,66 @@ export function PlayerProfileModal({ player, open, onClose }: PlayerProfileModal
        * set at the same breakpoint to take effect — a plain max-w-* is ignored
        * on anything wider than a phone.
        */}
-      <DialogContent className="bg-ndl-secondary border-ndl-surface text-ndl-text sm:max-w-3xl p-6 sm:p-8">
-        <DialogHeader>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
-            <Image
-              src={player.photo}
-              alt={player.name}
-              width={176}
-              height={176}
-              className="h-32 w-32 sm:h-44 sm:w-44 rounded-xl border-2 border-ndl-surface object-cover flex-shrink-0"
-            />
-            <div className="min-w-0">
-              <DialogTitle className="font-heading font-black text-3xl sm:text-5xl uppercase tracking-wide text-ndl-text leading-none">
-                {player.name}
-              </DialogTitle>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span
-                  className={`text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
-                    player.status === "active"
-                      ? "bg-green-900/50 text-green-400"
-                      : "bg-red-900/50 text-ndl-accent"
-                  }`}
-                >
-                  {player.status}
-                </span>
-                {player.isCaptain && (
-                  <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-ndl-gold/20 text-ndl-gold border border-ndl-gold/50">
-                    Captain
-                  </span>
-                )}
-                {player.injured && (
-                  <span className="text-xs font-heading font-black uppercase tracking-wider px-3 py-1 rounded-full bg-ndl-accent/25 text-ndl-accent border border-ndl-accent/60">
-                    ✚ Injured{player.injuryNote ? ` — ${player.injuryNote}` : ""}
-                  </span>
-                )}
-              </div>
-              {player.injured && player.injuryDetail && (
-                <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
-                  {player.injuryDetail}
-                </p>
-              )}
-            </div>
+      <DialogContent
+        // Start at the name, or the browser scrolls down to the link at the end.
+        initialFocus={title}
+        className="block max-h-[92svh] overflow-y-auto p-0 sm:max-w-3xl">
+        <DialogHeader
+          className="flex flex-col gap-5 p-5 text-white sm:flex-row sm:items-end sm:gap-7 sm:p-8"
+          style={{ backgroundColor: getTeam(player.team)?.color ?? "#0a1d4d" }}
+        >
+          <PlayerPhoto
+            player={player}
+            sizes="224px"
+            className="h-40 w-40 rounded border-4 border-white text-6xl sm:h-56 sm:w-56"
+          />
+          <div className="min-w-0 text-left">
+            <DialogTitle
+              ref={title}
+              tabIndex={-1}
+              className="font-display text-4xl font-extrabold leading-[0.98] outline-none sm:text-6xl"
+            >
+              {player.name}
+            </DialogTitle>
+            <p className="mt-3 text-lg text-white/85">
+              {team}
+              {player.isCaptain && ", captain"}
+            </p>
+            <p className="text-lg text-white/85">
+              {player.allTimeGamesPlayed} {player.allTimeGamesPlayed === 1 ? "game" : "games"} played
+            </p>
           </div>
         </DialogHeader>
 
-        <div className="mt-6 grid grid-cols-2 gap-4">
-          {facts.map(({ label, value }) => (
-            <div
-              key={label}
-              className="bg-ndl-primary/60 rounded-lg px-4 py-3 border border-ndl-surface"
-            >
-              <h3 className="text-[10px] font-heading font-bold uppercase tracking-widest text-ndl-muted mb-1">
-                {label}
-              </h3>
-              <p className="font-heading font-black text-lg sm:text-xl text-ndl-text truncate">
-                {value}
+        <div className="space-y-6 p-5 sm:p-8">
+          {player.injured && (
+            <div className="rounded bg-flag px-5 py-4 text-white">
+              <p className="font-display text-2xl leading-none">
+                Injured{player.injuryNote ? `: ${player.injuryNote}` : ""}
               </p>
+              {player.injuryDetail && (
+                <p className="mt-2 text-base leading-relaxed">{player.injuryDetail}</p>
+              )}
             </div>
-          ))}
-        </div>
-
-        <div className="mt-6 space-y-5">
+          )}
           {[
             { label: "Nicknames", value: player.nicknames },
             { label: "About", value: player.description },
             { label: "Accolades", value: player.accolades },
           ].map(({ label, value }) => (
             <div key={label}>
-              <h3 className="text-xs font-heading font-bold uppercase tracking-widest text-ndl-accent mb-1.5">
-                {label}
-              </h3>
-              <p className="text-base text-ndl-muted leading-relaxed">{value}</p>
+              <h3 className="font-display text-2xl leading-none">{label}</h3>
+              <p className="mt-2 text-base leading-relaxed text-ndl-muted">
+                {blank(value) ? "Nothing on record yet." : value}
+              </p>
             </div>
           ))}
+          <Link
+            href={`/players/${player.id}`}
+            className="inline-flex h-11 items-center rounded bg-navy px-5 text-base font-semibold text-white transition-colors hover:bg-navy-soft"
+          >
+            Game log and career splits
+          </Link>
         </div>
       </DialogContent>
     </Dialog>

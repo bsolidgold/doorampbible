@@ -23,7 +23,7 @@ function RosterGrid({ ids }: { ids: string[] }) {
             height={140}
             className="rounded-lg border-2 border-ndl-surface object-cover w-full aspect-square bg-ndl-primary"
           />
-          <p className="font-heading font-bold text-xs uppercase tracking-wide text-ndl-text">
+          <p className="font-bold text-sm text-ndl-text">
             {player.name}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function AllStarRosterConfirmedPage() {
         <strong>11:30 on Saturday, September 12</strong>.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Fan-Voted Four
       </h2>
       <RosterGrid ids={FAN_VOTED} />
@@ -59,7 +59,7 @@ export default function AllStarRosterConfirmedPage() {
         the book.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         All Four Captains In
       </h2>
       <p>
@@ -69,7 +69,7 @@ export default function AllStarRosterConfirmedPage() {
 
       <RosterGrid ids={CAPTAINS} />
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Injury List: Huntsman and Anderegg Out
       </h2>
       <p>
@@ -82,7 +82,7 @@ export default function AllStarRosterConfirmedPage() {
         .
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Draft First, Then Ball
       </h2>
       <p>
@@ -94,7 +94,7 @@ export default function AllStarRosterConfirmedPage() {
       <div className="mt-6">
         <Link
           href="/schedule"
-          className="inline-block px-6 py-3 bg-ndl-accent text-white font-heading font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
+          className="inline-block px-6 py-3 bg-ndl-accent text-white font-bold rounded hover:opacity-90 transition-opacity"
         >
           View the Schedule
         </Link>

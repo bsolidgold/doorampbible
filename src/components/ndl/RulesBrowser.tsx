@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X, ChevronDown, ChevronUp } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { CollapsibleSection } from "@/components/ndl/CollapsibleSection";
 import { RuleTree } from "@/components/ndl/RuleTree";
 import { RuleSection, RuleSubsection, RuleNode, currentRules, ruleHistory } from "@/data/rules";
@@ -54,40 +54,82 @@ function countMatches(sections: RuleSection[]): number {
   return count;
 }
 
-function RuleSectionBlock({
-  section,
-  defaultOpen,
-  query,
-}: {
-  section: RuleSection;
-  defaultOpen?: boolean;
-  query?: string;
-}) {
+/** "Section 4 — Scoring" reads better as a number and a name. */
+function splitTitle(title: string): { number?: string; name: string } {
+  const match = title.match(/^Section (\d+)\s*[—–-]\s*(.+)$/);
+  return match ? { number: match[1], name: match[2] } : { name: title };
+}
+
+function RuleSectionBlock({ section, query }: { section: RuleSection; query?: string }) {
+  const { number, name } = splitTitle(section.title);
   return (
-    <CollapsibleSection title={section.title} defaultOpen={defaultOpen}>
-      {section.intro && (
-        <p className="text-ndl-muted text-sm leading-relaxed mb-4 ml-4">{section.intro}</p>
-      )}
-      <div className="space-y-6 ml-4">
+    <section id={section.id} className=" border-t-2 border-navy pt-6">
+      <h3 className="flex items-start gap-4 font-display text-3xl leading-[1.02] sm:text-4xl">
+        {number && (
+          <span className="tabular-nums text-ndl-accent">
+            <span className="sr-only">Section </span>
+            {number}
+          </span>
+        )}
+        {name}
+      </h3>
+      {section.intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed">{section.intro}</p>}
+      <div className="mt-6 space-y-8">
         {section.subsections.map((sub) => (
-          <div key={sub.id}>
-            {sub.heading && (
-              <h3 className="font-heading font-semibold text-sm uppercase tracking-wide text-ndl-accent mb-2">
-                {sub.heading}
-              </h3>
-            )}
-            {sub.intro && <p className="text-ndl-muted text-sm leading-relaxed mb-2">{sub.intro}</p>}
+          <div key={sub.id} className="max-w-3xl">
+            {sub.heading && <h4 className="mb-3 text-lg font-bold">{sub.heading}</h4>}
+            {sub.intro && <p className="mb-3 leading-relaxed text-ndl-muted">{sub.intro}</p>}
             {sub.items.length > 0 && <RuleTree items={sub.items} query={query} />}
           </div>
         ))}
       </div>
-    </CollapsibleSection>
+    </section>
+  );
+}
+
+function SectionLinks({ onPick }: { onPick?: () => void }) {
+  return (
+    <ul>
+      {currentRules.map((section) => {
+        const { number, name } = splitTitle(section.title);
+        return (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              onClick={onPick}
+              className="group grid grid-cols-[1.75rem_minmax(0,1fr)] rounded py-2 leading-snug hover:text-ndl-accent"
+            >
+              <span className="font-bold tabular-nums text-ndl-accent">{number}</span>
+              <span className="font-medium underline-offset-4 group-hover:underline">{name}</span>
+            </a>
+          </li>
+        );
+      })}
+      <li>
+        <a
+          href="#coming-into-2026"
+          onClick={onPick}
+          className="block rounded py-2 pl-7 font-medium leading-snug underline-offset-4 hover:text-ndl-accent hover:underline"
+        >
+          Coming into 2026
+        </a>
+      </li>
+      <li>
+        <a
+          href="#rule-archive"
+          onClick={onPick}
+          className="block rounded py-2 pl-7 font-medium leading-snug underline-offset-4 hover:text-ndl-accent hover:underline"
+        >
+          Rule archive
+        </a>
+      </li>
+    </ul>
   );
 }
 
 export function RulesBrowser() {
   const [query, setQuery] = useState("");
-  const [historyOpen, setHistoryOpen] = useState(false);
+  const [contentsOpen, setContentsOpen] = useState(false);
   const isSearching = query.trim().length > 0;
   const q = query.trim().toLowerCase();
 
@@ -108,98 +150,115 @@ export function RulesBrowser() {
   const totalMatches = countMatches(filteredCurrent) + countMatches(filteredHistory);
 
   return (
-    <div>
-      <div className="relative mb-10">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-ndl-muted pointer-events-none"
-        />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search the rules — e.g. “goaltending”, “forwarding line”, “BDT”"
-          className="w-full bg-ndl-secondary border border-ndl-surface rounded-lg pl-9 pr-9 py-2.5 text-sm text-ndl-text placeholder:text-ndl-muted/60 focus:outline-none focus:border-ndl-accent"
-        />
-        {query && (
-          <button
-            onClick={() => setQuery("")}
-            aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-ndl-muted hover:text-ndl-text"
-          >
-            <X size={16} />
-          </button>
+    <div className="grid gap-x-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:self-start lg:overflow-y-auto lg:pb-4 lg:pr-2">
+        <div className="relative">
+          <label htmlFor="rule-search" className="sr-only">
+            Search the rules
+          </label>
+          <Search
+            size={18}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ndl-muted"
+          />
+          <input
+            id="rule-search"
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search the rules"
+            className="h-12 w-full rounded border border-input bg-white pl-10 pr-11 text-base placeholder:text-ndl-muted"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-0 top-0 flex h-12 w-11 items-center justify-center text-ndl-muted hover:text-ndl-text"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+        <p className="mt-2 text-sm text-ndl-muted">
+          Try “goaltending”, “forwarding line” or “BDT”.
+        </p>
+
+        {!isSearching && (
+          <>
+            <nav aria-label="Rulebook sections" className="mt-5 hidden lg:block">
+              <SectionLinks />
+            </nav>
+            <div className="mt-4 rounded bg-snow lg:hidden">
+              <button
+                type="button"
+                aria-expanded={contentsOpen}
+                aria-controls="rule-contents"
+                onClick={() => setContentsOpen((open) => !open)}
+                className="flex h-12 w-full items-center justify-between px-4 font-semibold"
+              >
+                Jump to a section
+                <span aria-hidden="true" className="text-xl">{contentsOpen ? "−" : "+"}</span>
+              </button>
+              {contentsOpen && (
+                <nav id="rule-contents" aria-label="Rulebook sections" className="px-4 pb-4">
+                  <SectionLinks onPick={() => setContentsOpen(false)} />
+                </nav>
+              )}
+            </div>
+          </>
         )}
       </div>
 
-      {isSearching ? (
-        <>
-          <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-4">
-            {totalMatches} matching rule{totalMatches === 1 ? "" : "s"}
-          </p>
-          {totalMatches === 0 ? (
-            <p className="text-ndl-muted text-sm">No rules matched your search.</p>
-          ) : (
-            <>
-              {filteredCurrent.length > 0 && (
-                <section className="mb-2">
-                  <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-4">
-                    Current Rules
-                  </p>
-                  {filteredCurrent.map((section) => (
-                    <RuleSectionBlock key={section.id} section={section} defaultOpen query={query} />
-                  ))}
-                </section>
-              )}
-
-              {filteredHistory.length > 0 && (
-                <section>
-                  <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-4">
-                    Rule History
-                  </p>
-                  {filteredHistory.map((section) => (
-                    <RuleSectionBlock key={section.id} section={section} defaultOpen query={query} />
-                  ))}
-                </section>
-              )}
-            </>
-          )}
-        </>
-      ) : (
-        <>
-          <section className="mb-2">
-            <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-4">
-              Current Rules
+      <div className="mt-10 lg:mt-0">
+        {isSearching ? (
+          <>
+            <p aria-live="polite" className="mb-8 text-lg font-semibold">
+              {totalMatches === 0
+                ? "No rules matched your search."
+                : `${totalMatches} matching rule${totalMatches === 1 ? "" : "s"}`}
             </p>
-            {currentRules.map((section, i) => (
-              <RuleSectionBlock key={section.id} section={section} defaultOpen={i === 0} />
-            ))}
-          </section>
-
-          <section>
-            <button
-              onClick={() => setHistoryOpen((v) => !v)}
-              className="w-full text-left flex items-center justify-between mb-4"
-            >
-              <div>
-                <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-ndl-muted">
-                  Rule History
-                </p>
-                <p className="text-ndl-muted text-sm mt-2">
-                  An earlier, simpler version of the ruleset, preserved for reference.
-                </p>
+            <div className="space-y-12">
+              {filteredCurrent.map((section) => (
+                <RuleSectionBlock key={section.id} section={section} query={query} />
+              ))}
+            </div>
+            {filteredHistory.length > 0 && (
+              <div className="mt-14">
+                <h2 className="mb-6 font-display text-4xl leading-none text-ndl-muted">
+                  From the old rules
+                </h2>
+                <div className="space-y-12">
+                  {filteredHistory.map((section) => (
+                    <RuleSectionBlock key={section.id} section={section} query={query} />
+                  ))}
+                </div>
               </div>
-              <span className="text-ndl-muted flex-shrink-0 ml-2">
-                {historyOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-              </span>
-            </button>
-            {historyOpen &&
-              ruleHistory.map((section) => (
+            )}
+          </>
+        ) : (
+          <>
+            <h2 className="sr-only">Current rules</h2>
+            <div className="space-y-14">
+              {currentRules.map((section) => (
                 <RuleSectionBlock key={section.id} section={section} />
               ))}
-          </section>
-        </>
-      )}
+            </div>
+            <div className="mt-16">
+              <CollapsibleSection
+                title="Rule history"
+                subtitle="An earlier, simpler version of the ruleset, preserved for reference."
+              >
+                <div className="space-y-12">
+                  {ruleHistory.map((section) => (
+                    <RuleSectionBlock key={section.id} section={section} />
+                  ))}
+                </div>
+              </CollapsibleSection>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

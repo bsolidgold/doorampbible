@@ -178,9 +178,6 @@ export function mysteryPayout(guesses: number, won: boolean): Payout {
 /** Stat Duel pays per correct answer, so a long streak is worth chasing. */
 export const DUEL_PER_CORRECT = 5;
 
-/** Winning a game of Dooramp Online. */
-export const ONLINE_WIN_PAYOUT = 40;
-
 /* --------------------------------------------------------------- grading */
 
 /** What it costs to send one card off to be graded. */

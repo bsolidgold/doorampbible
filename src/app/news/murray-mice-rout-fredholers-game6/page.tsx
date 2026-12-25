@@ -14,7 +14,7 @@ export default function MurrayMiceRoutFredholersGame6Page() {
         Fredholers 12-2 in a season debut for captain Grant Bowers and teammate Isaac Cameron.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager Bounces Back
       </h2>
       <p>
@@ -23,7 +23,7 @@ export default function MurrayMiceRoutFredholersGame6Page() {
         a one-pointer and 3 blocks/steals off the bench.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Tough Debut for the Fredholers
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function MurrayMiceRoutFredholersGame6Page() {
         rough start, but the season opener is now behind them.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Standings After Game 6
       </h2>
       <p>

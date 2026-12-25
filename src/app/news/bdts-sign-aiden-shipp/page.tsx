@@ -18,7 +18,7 @@ export default function BdtsSignAidenShippPage() {
         the BDT&apos;s before the 2027 draft ever got the chance to sort him.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Straight Off the Free Agent List
       </h2>
       <p>
@@ -32,7 +32,7 @@ export default function BdtsSignAidenShippPage() {
         ahead of it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What the BDT&apos;s Get
       </h2>
       <p>
@@ -42,7 +42,7 @@ export default function BdtsSignAidenShippPage() {
         this small — the All-Star Game had to improvise a float player when one man didn&apos;t turn up.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Free Agent Route Is Open
       </h2>
       <p>
@@ -58,7 +58,7 @@ export default function BdtsSignAidenShippPage() {
         , with three captains yet to make a move.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Next Up
       </h2>
       <p>

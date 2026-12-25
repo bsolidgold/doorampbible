@@ -23,7 +23,7 @@ export default function MvpRotyPage() {
         counts. The other played one regular season game.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-8">
+      <h2 className="font-display text-3xl leading-[1.08] pt-6">
         Most Valuable Player — Adam Swartzfager
       </h2>
 
@@ -36,12 +36,12 @@ export default function MvpRotyPage() {
         ].map(({ label, value }) => (
           <div
             key={label}
-            className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 px-4 py-3 text-center"
+            className="rounded bg-snow px-4 py-3 text-center"
           >
-            <p className="font-heading font-black text-2xl text-ndl-text tabular-nums">
+            <p className="font-display text-2xl text-ndl-text tabular-nums">
               {value}
             </p>
-            <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mt-1">
+            <p className="text-sm font-semibold text-ndl-muted mt-1">
               {label}
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function MvpRotyPage() {
         of argument: the Mice gave him the ball and he kept taking it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-10">
+      <h2 className="font-display text-3xl leading-[1.08] pt-8">
         Rookie of the Year — Jameson Bench
       </h2>
 
@@ -114,7 +114,7 @@ export default function MvpRotyPage() {
         one. Bench took five in a losing playoff series and made four.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-10">
+      <h2 className="font-display text-3xl leading-[1.08] pt-8">
         The Full Slate
       </h2>
       <p>

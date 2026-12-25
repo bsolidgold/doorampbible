@@ -16,7 +16,7 @@ export default function JaxonGladhartAllStarMvpPage() {
         never handed out a trophy that started an argument this fast.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Case Against
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function JaxonGladhartAllStarMvpPage() {
         is difficult to be the most valuable player in a game your presence did not decide.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Case For
       </h2>
       <p>
@@ -61,7 +61,7 @@ export default function JaxonGladhartAllStarMvpPage() {
         2 rebounds and 2 blocks/steals on a toe that should have kept him off the floor entirely.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         An Award With No Precedent
       </h2>
       <p>

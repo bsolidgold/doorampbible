@@ -24,7 +24,7 @@ export default function DaveForfeitPage() {
         forfeit. Not a ball popped up, not a shot taken.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Same Day
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function DaveForfeitPage() {
         decision or merely preceded it, Anderegg has not said.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Father Against Son, Except Nobody Plays
       </h2>
       <p>
@@ -55,7 +55,7 @@ export default function DaveForfeitPage() {
         for another year.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         It Has Happened Before
       </h2>
       <p>
@@ -73,7 +73,7 @@ export default function DaveForfeitPage() {
         thing.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What It Costs the Rest of Them
       </h2>
       <p>
@@ -84,7 +84,7 @@ export default function DaveForfeitPage() {
         postseason without having contested it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Winterdome Goes On
       </h2>
       <p>

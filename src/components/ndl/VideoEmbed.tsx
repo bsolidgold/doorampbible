@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DomeLines } from "@/components/ndl/DomeLines";
 
 interface Props {
   /** The YouTube id — the bit after watch?v= or /shorts/. */
@@ -22,12 +23,14 @@ interface Props {
  */
 export function VideoEmbed({ id, title, orientation = "landscape", label }: Props) {
   const [playing, setPlaying] = useState(false);
-  const ratio = orientation === "portrait" ? "9 / 16" : "16 / 9";
+  const portrait = orientation === "portrait";
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-lg border border-ndl-surface bg-ndl-primary"
-      style={{ aspectRatio: ratio }}
+      className={`relative w-full overflow-hidden bg-ice ${
+        // A tall poster would fill a phone before anyone has pressed play.
+        portrait ? (playing ? "aspect-[9/16]" : "aspect-[5/4] md:aspect-[9/16]") : "aspect-video"
+      }`}
     >
       {playing ? (
         <iframe
@@ -42,15 +45,26 @@ export function VideoEmbed({ id, title, orientation = "landscape", label }: Prop
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play ${title}`}
-          className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-ndl-surface/70 via-ndl-secondary to-ndl-primary"
+          className="group absolute inset-0 overflow-hidden bg-ice text-left text-navy focus-visible:outline-offset-[-6px]"
         >
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ndl-accent/90 shadow-lg transition-transform group-hover:scale-110">
-            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-white" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-          <span className="px-4 text-center font-heading text-xs font-bold uppercase tracking-[0.25em] text-ndl-text">
+          {/* The dome out in the snow, waiting for somebody to press play. */}
+          <span className="absolute inset-x-0 bottom-0 h-[24%] bg-white" />
+          <DomeLines
+            className={`absolute left-1/2 -translate-x-1/2 text-navy ${
+              portrait
+                ? "bottom-[14%] w-[80%] max-w-none max-md:left-[62%] md:bottom-[20%] md:w-[128%]" : "bottom-[20%] h-[64%] w-auto max-w-none"
+            }`}
+          />
+          <span className="absolute inset-x-0 top-0 p-4 font-display text-3xl leading-[1] sm:p-5">
             {label ?? title}
+          </span>
+          <span className="absolute bottom-4 left-4 flex items-center gap-3 font-semibold sm:bottom-5 sm:left-5">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-flag transition-transform group-hover:scale-110">
+              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-white" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            Watch
           </span>
         </button>
       )}

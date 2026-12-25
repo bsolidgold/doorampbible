@@ -25,7 +25,7 @@ export default function Dooramp95Page() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <Link
         href="/games"
-        className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted hover:text-ndl-accent transition-colors"
+        className="text-sm font-semibold text-ndl-muted hover:text-ndl-accent transition-colors"
       >
         ← All games
       </Link>
@@ -75,7 +75,7 @@ export default function Dooramp95Page() {
 
       <div className="mt-10 grid gap-4 lg:grid-cols-2">
         <div className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 p-5">
-          <h2 className="font-heading font-bold text-sm uppercase tracking-widest text-ndl-accent mb-3">
+          <h2 className="font-bold text-sm text-ndl-accent mb-3">
             Scoring, the dooramp way
           </h2>
           <ul className="space-y-2 text-sm text-ndl-muted leading-relaxed">
@@ -107,7 +107,7 @@ export default function Dooramp95Page() {
               or not — the butt shot rule, in a video game.
             </li>
           </ul>
-          <p className="mt-4 text-xs text-ndl-muted leading-relaxed">
+          <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
             Without the ball, hold{" "}
             <span className="text-ndl-text font-semibold">Space</span> as you
             land and let go to take off higher. League mode is four two-minute quarters. Classic is first to seven,
@@ -120,13 +120,13 @@ export default function Dooramp95Page() {
         </div>
 
         <div className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 p-5">
-          <h2 className="font-heading font-bold text-sm uppercase tracking-widest text-ndl-accent mb-3">
+          <h2 className="font-bold text-sm text-ndl-accent mb-3">
             Controls
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-ndl-muted font-heading uppercase tracking-widest">
+                <tr className="text-left text-ndl-muted">
                   <th className="pb-2 pr-3 font-semibold">Action</th>
                   <th className="pb-2 pr-3 font-semibold">P1</th>
                   <th className="pb-2 pr-3 font-semibold">P2</th>
@@ -145,7 +145,7 @@ export default function Dooramp95Page() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-xs text-ndl-muted leading-relaxed">
+          <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
             <span className="text-ndl-text font-semibold">F1</span> opens the
             full controls and rules inside the game.{" "}
             <span className="text-ndl-text font-semibold">B</span> is the box
@@ -157,7 +157,7 @@ export default function Dooramp95Page() {
         </div>
       </div>
 
-      <p className="mt-8 text-xs text-ndl-muted leading-relaxed">
+      <p className="mt-8 text-sm text-ndl-muted leading-relaxed">
         Version 1.9 — Franchise Mode takes over from Season Mode. Start with
         your captain, draft, trade and manage injuries over as many seasons as
         you like. Also new: the Midville Stallions and Sleepy Hills Bobcats,
@@ -166,7 +166,7 @@ export default function Dooramp95Page() {
         screen for the full notes.
       </p>
 
-      <p className="mt-3 text-xs text-ndl-muted leading-relaxed">
+      <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
         Runs entirely in your browser — nothing is uploaded and no account is
         needed. Settings, lineups, franchises and replays save to this browser only. Plays with a
         keyboard, a mouse, a gamepad, or a phone turned sideways.

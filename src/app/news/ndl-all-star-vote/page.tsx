@@ -21,13 +21,13 @@ export default function NdlAllStarVotePage() {
           href="https://forms.gle/8CcXc4ZsLApspkEZ7"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-6 py-3 bg-ndl-accent text-white font-heading font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
+          className="inline-block px-6 py-3 bg-ndl-accent text-white font-bold rounded hover:opacity-90 transition-opacity"
         >
           ★ Cast Your All-Star Vote
         </Link>
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         How It Works
       </h2>
       <p>
@@ -38,7 +38,7 @@ export default function NdlAllStarVotePage() {
         the game itself.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Captains Already Set
       </h2>
       <p>
@@ -48,7 +48,7 @@ export default function NdlAllStarVotePage() {
         send their way.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Grant and Ashton Already In
       </h2>
       <p>
@@ -57,7 +57,7 @@ export default function NdlAllStarVotePage() {
         are filled out, rounding out what is shaping up to be the most talent-packed game in NDL history.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Vote Now — It Won&apos;t Be Open Long
       </h2>
       <p>
@@ -70,7 +70,7 @@ export default function NdlAllStarVotePage() {
           href="https://forms.gle/8CcXc4ZsLApspkEZ7"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-6 py-3 bg-ndl-accent text-white font-heading font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
+          className="inline-block px-6 py-3 bg-ndl-accent text-white font-bold rounded hover:opacity-90 transition-opacity"
         >
           ★ Vote Here
         </Link>

@@ -28,7 +28,7 @@ export default function FinnUCLTearPage() {
         />
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Impact on His Game
       </h2>
       <p>
@@ -37,7 +37,7 @@ export default function FinnUCLTearPage() {
         avoiding strain that could worsen the tear and turn a minor setback into a major one.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Timeline
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function FinnUCLTearPage() {
         with a full recovery projected as the season progresses — assuming no further aggravation occurs.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Looking Ahead
       </h2>
       <p>

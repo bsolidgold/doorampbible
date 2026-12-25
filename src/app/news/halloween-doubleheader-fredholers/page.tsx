@@ -18,7 +18,7 @@ export default function HalloweenDoubleheaderPage() {
         the third quarter, down 18&ndash;6 to the River Kings.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Game One: Swartzfager 15 of 16
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function HalloweenDoubleheaderPage() {
         year.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Game Two: Anderegg Can&apos;t Miss
       </h2>
       <p>
@@ -45,7 +45,7 @@ export default function HalloweenDoubleheaderPage() {
         He now has 16 made twos on the season. Everyone else in the league combined has none.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Walk-Off
       </h2>
       <p>
@@ -55,7 +55,7 @@ export default function HalloweenDoubleheaderPage() {
         awarded to the River Kings.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Where It Leaves Them
       </h2>
       <p>

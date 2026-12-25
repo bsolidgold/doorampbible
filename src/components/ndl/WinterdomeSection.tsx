@@ -1,108 +1,119 @@
-"use client";
-
-import Image from "next/image";
 import { winterdomes, type Winterdome } from "@/data/winterdomes";
 import { players } from "@/data/players";
-import { CollapsibleSection } from "@/components/ndl/CollapsibleSection";
 import { BracketView } from "@/components/ndl/BracketView";
+import { PlayerPhoto } from "@/components/ndl/PlayerPhoto";
+import { TeamLogo } from "@/components/ndl/TeamLogo";
+import { getTeam } from "@/data/teams";
 
-function getPlayerPhoto(playerId?: string) {
-  if (!playerId) return "/logos/dooSilhouette.png";
-  return players.find((p) => p.id === playerId)?.photo ?? "/logos/dooSilhouette.png";
-}
-
-function TeamCard({ team }: { team: Winterdome["teams"][number] }) {
+function Roster({ team }: { team: Winterdome["teams"][number] }) {
   return (
-    <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-4">
-      <div className="font-heading font-bold text-sm uppercase tracking-wider text-ndl-accent mb-3">
-        {team.name}
-      </div>
-      <ul className="space-y-2">
-        {team.players.map((player) => (
-          <li key={player.name} className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0 bg-ndl-surface">
-              <Image
-                src={getPlayerPhoto(player.playerId)}
-                alt={player.name}
-                width={24}
-                height={24}
-                className="object-cover w-full h-full"
+    <div>
+      <h4 className="border-b border-navy/25 pb-2 font-display text-xl leading-none">{team.name}</h4>
+      <ul className={`mt-3 grid gap-x-6 gap-y-2 ${team.players.length > 6 ? "sm:grid-cols-2" : ""}`}>
+        {team.players.map((player) => {
+          const record = players.find((p) => p.id === player.playerId);
+          return (
+            <li key={player.name} className="flex items-center gap-2.5">
+              <PlayerPhoto
+                player={record}
+                name={player.name}
+                sizes="36px"
+                className="h-9 w-9 rounded-full text-base"
               />
-            </div>
-            <span className={`text-sm ${player.dnp ? "text-ndl-muted line-through" : "text-ndl-text"}`}>
-              {player.name}
-            </span>
-            {player.dnp && (
-              <span className="text-[10px] font-bold text-ndl-muted uppercase tracking-wider">DNP</span>
-            )}
-          </li>
-        ))}
+              <span className={player.dnp ? "text-ndl-muted" : "font-medium"}>
+                {player.name}
+                {player.dnp && " (did not play)"}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
 }
 
-function WinterdomeCard({ dome }: { dome: Winterdome }) {
-  const hasContent = dome.teams.length > 0;
-  const subtitle = dome.champion
-    ? `Champion: ${dome.champion}`
-    : hasContent
-    ? `${dome.teams.length}-team tournament`
-    : "Details coming soon.";
-
-  if (!hasContent) {
-    return (
-      <CollapsibleSection title={`${dome.year} Winterdome`} subtitle={subtitle}>
-        <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-5">
-          <p className="text-ndl-muted text-sm">Details coming soon.</p>
-        </div>
-      </CollapsibleSection>
-    );
-  }
-
+function Tournament({ dome }: { dome: Winterdome }) {
   return (
-    <CollapsibleSection title={`${dome.year} Winterdome`} subtitle={subtitle}>
-      <div className="space-y-4">
-        {dome.notes && <p className="text-ndl-muted text-sm italic">{dome.notes}</p>}
-
-        {dome.bracket && (
-          <BracketView bracket={dome.bracket} champion={dome.champion} />
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {dome.teams.map((team) => (
-            <TeamCard key={team.name} team={team} />
-          ))}
-        </div>
-
-        {dome.matchups && dome.matchups.length > 0 && (
-          <div className="mt-4 space-y-2">
-            <div className="text-[11px] font-bold text-ndl-muted uppercase tracking-widest mb-2">Results</div>
-            {dome.matchups.map((m, i) => (
-              <div key={i} className="bg-ndl-secondary border border-ndl-surface rounded-lg px-4 py-3 flex items-center gap-3 flex-wrap">
-                <span className="text-[10px] font-bold text-ndl-muted uppercase tracking-wider w-16 flex-shrink-0">{m.round}</span>
-                <span className={`text-sm font-semibold ${m.winner === m.teamA ? "text-ndl-text" : "text-ndl-muted"}`}>{m.teamA}</span>
-                <span className="text-ndl-muted text-xs">vs</span>
-                <span className={`text-sm font-semibold ${m.winner === m.teamB ? "text-ndl-text" : "text-ndl-muted"}`}>{m.teamB}</span>
-                {m.score && <span className="text-ndl-accent font-heading font-bold text-sm ml-auto">{m.score}</span>}
-                {m.winner && !m.score && <span className="text-ndl-accent text-xs font-bold ml-auto">{m.winner} WIN</span>}
-                {m.notes && <p className="w-full text-[11px] text-ndl-muted italic mt-1">{m.notes}</p>}
-              </div>
-            ))}
+    <article className="border-t-2 border-navy pt-6">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <h3 className="font-display text-6xl leading-none tabular-nums sm:text-8xl">{dome.year}</h3>
+        {dome.champion && (
+          <div className="flex items-center gap-3">
+            {getTeam(dome.champion) && <TeamLogo name={dome.champion} size={88} />}
+            <p>
+              <span className="block text-ndl-muted">Champion</span>
+              <span className="block font-display text-3xl leading-none">{dome.champion}</span>
+            </p>
           </div>
         )}
       </div>
-    </CollapsibleSection>
+
+      {dome.teams.length === 0 ? (
+        <p className="mt-6 text-ndl-muted">Details coming soon.</p>
+      ) : (
+        <>
+          {dome.notes && <p className="mt-5 max-w-2xl text-lg leading-relaxed">{dome.notes}</p>}
+
+          {dome.bracket && (
+            <div className="mt-6 w-fit max-w-full rounded bg-white p-4 sm:px-8 sm:py-6">
+              <BracketView bracket={dome.bracket} champion={dome.champion} />
+            </div>
+          )}
+
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
+            {dome.matchups && dome.matchups.length > 0 && (
+              <div>
+                <h4 className="font-semibold text-ndl-muted">Results</h4>
+                <ul className="mt-2">
+                  {dome.matchups.map((match, i) => (
+                    <li key={i} className="border-t border-navy/20 py-3">
+                      <span className="block text-sm text-ndl-muted">{match.round}</span>
+                      <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span>
+                          <span className={match.winner === match.teamA ? "font-bold" : ""}>
+                            {match.teamA}
+                          </span>
+                          <span className="text-ndl-muted"> v </span>
+                          <span className={match.winner === match.teamB ? "font-bold" : ""}>
+                            {match.teamB}
+                          </span>
+                        </span>
+                        <span className="font-display text-xl tabular-nums">
+                          {match.score ?? (match.winner ? `${match.winner} won` : "")}
+                        </span>
+                      </span>
+                      {match.notes && (
+                        <span className="mt-1 block text-[0.9375rem] text-ndl-muted">{match.notes}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div
+              className={`grid content-start gap-x-8 gap-y-8 ${
+                dome.teams.length > 1 ? "sm:grid-cols-2" : ""
+              }`}
+            >
+              {dome.teams.map((team) => (
+                <Roster key={team.name} team={team} />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </article>
   );
 }
 
 export function WinterdomeSections() {
-  const sorted = [...winterdomes].sort((a, b) => b.year - a.year);
   return (
-    <>
-      {sorted.map((dome) => (
-        <WinterdomeCard key={dome.year} dome={dome} />
-      ))}
-    </>
+    <div className="space-y-16">
+      {[...winterdomes]
+        .sort((a, b) => b.year - a.year)
+        .map((dome) => (
+          <Tournament key={dome.year} dome={dome} />
+        ))}
+    </div>
   );
 }

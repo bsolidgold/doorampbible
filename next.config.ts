@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/history.html", destination: "/history", permanent: true },
       { source: "/stats.html", destination: "/stats", permanent: true },
       { source: "/standings.html", destination: "/standings", permanent: true },
-      { source: "/feedback.html", destination: "/feedback", permanent: true },
+      { source: "/feedback.html", destination: "/", permanent: true },
+      { source: "/games/online", destination: "/games", permanent: false },
       {
         source: "/news/bret-gold-challenge.html",
         destination: "/news/bret-gold-challenge",

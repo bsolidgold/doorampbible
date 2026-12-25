@@ -19,7 +19,7 @@ export default function MiceSweepTitansPage() {
         points.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Game 1: Swartzfager Scores All of Them
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function MiceSweepTitansPage() {
         the other 2.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Game 2: The Line Nearly Won It
       </h2>
       <p>
@@ -48,7 +48,7 @@ export default function MiceSweepTitansPage() {
         out to be the series.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Finn&apos;s Volume
       </h2>
       <p>
@@ -57,7 +57,7 @@ export default function MiceSweepTitansPage() {
         &mdash; 21 of their 27 points, on 45 attempts from the floor.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Playoff Stats Are Their Own Thing Now
       </h2>
       <p>

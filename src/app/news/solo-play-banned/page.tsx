@@ -9,7 +9,7 @@ export default function SoloPlayBannedPage() {
       title="Solo Play Banned — NDL Mandates Minimum Two-Man Rosters"
       date="June 11, 2026"
       backHref="/news"
-      backLabel="← Back to News"
+      backLabel="All news"
     >
       <p>
         Effective immediately, the National Dooramp League has banned solo play. All teams are now
@@ -17,7 +17,7 @@ export default function SoloPlayBannedPage() {
         significant shift in how NDL games are played — and how ELO is earned.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A More Team-Oriented League
       </h2>
       <p>
@@ -32,7 +32,7 @@ export default function SoloPlayBannedPage() {
         running a one-man operation. If you want to compete, you need to bring someone with you.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Closing an ELO Loophole
       </h2>
       <p>
@@ -49,7 +49,7 @@ export default function SoloPlayBannedPage() {
         of coordinating bigger teams. The playing field is now fairer across the board.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What This Means for Captains
       </h2>
       <p>

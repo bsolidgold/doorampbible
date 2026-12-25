@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { PlayerList } from "@/components/ndl/PlayerList";
 import { CollapsibleSection } from "@/components/ndl/CollapsibleSection";
+import { PageHeader } from "@/components/ndl/PageHeader";
 import { players } from "@/data/players";
 import { LeagueLeaders } from "@/components/ndl/LeagueLeaders";
 
@@ -14,49 +14,49 @@ export default function StatsPage() {
   const retiredPlayers = listed.filter((p) => p.status === "retired");
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <div className="mb-10">
-        <h1 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-widest text-ndl-text">
-          Player Statistics
-        </h1>
-        <p className="mt-2 text-ndl-muted text-sm">
-          Season averages, totals, league leaders and all-time records.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        title="Player statistics"
+        intro="Season averages, totals, league leaders and all-time records."
+      >
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="#leaders"
+            className="inline-flex h-11 items-center rounded bg-white px-5 font-semibold text-navy transition-colors hover:bg-ice focus-visible:outline-ice"
+          >
+            League leaders
+          </a>
+          <Link
+            href="/stats/tracker"
+            className="inline-flex h-11 items-center rounded border border-white/50 px-5 font-semibold transition-colors hover:bg-white hover:text-navy focus-visible:outline-ice"
+          >
+            Game tracker
+          </Link>
+        </div>
+      </PageHeader>
 
-      <div className="mb-8 flex justify-end">
-        <Link
-          href="/stats/tracker"
-          className="inline-block px-5 py-2 text-xs font-heading font-semibold uppercase tracking-widest border border-ndl-accent text-ndl-accent rounded hover:bg-ndl-accent hover:text-ndl-bg transition-colors duration-200"
-        >
-          Game Tracker →
-        </Link>
-      </div>
+      <div className="shell py-10 sm:py-14">
+        <h2 className="sr-only">Players</h2>
+        <PlayerList players={activePlayers} />
 
-      <SectionHeader title="Players" />
-      <PlayerList players={activePlayers} />
+        <div className="mt-14">
+          <CollapsibleSection
+            title="Inactive and retired"
+            subtitle="Players who are no longer active in the NDL."
+          >
+            <PlayerList players={retiredPlayers} retired />
+          </CollapsibleSection>
+        </div>
 
-      <div className="mt-12">
-        <CollapsibleSection
-          title="Inactive / Retired"
-          subtitle="Players who are no longer active in the NDL."
-        >
-          <PlayerList players={retiredPlayers} />
-        </CollapsibleSection>
-      </div>
-
-      {/* Leaders used to be its own tab; it lives here now. */}
-      <div className="mt-16 pt-12 border-t border-ndl-surface">
-        <div className="mb-8">
-          <h2 className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-widest text-ndl-text">
-            League Leaders
-          </h2>
-          <p className="mt-2 text-ndl-muted text-sm">
+        {/* Leaders used to be its own tab; it lives here now. */}
+        <div id="leaders" className="mt-20">
+          <h2 className="font-display text-5xl leading-none sm:text-7xl">League leaders</h2>
+          <p className="mb-12 mt-4 text-lg text-ndl-muted">
             Calculated from every box score on the site. Updates itself when a game is added.
           </p>
+          <LeagueLeaders />
         </div>
-        <LeagueLeaders />
       </div>
-    </div>
+    </>
   );
 }

@@ -17,7 +17,7 @@ export default function NdlAllStarGame2026Page() {
         something.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A No-Show Leaves the League a Player Short
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function NdlAllStarGame2026Page() {
         receive the All-Star honor.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager Beats the Second-Quarter Buzzer
       </h2>
       <p>
@@ -49,7 +49,7 @@ export default function NdlAllStarGame2026Page() {
         the deadline deal that sent him to the Murray Mice, went 1-for-4 with a rebound.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Gladhart Scores for Both Teams
       </h2>
       <p>
@@ -63,7 +63,7 @@ export default function NdlAllStarGame2026Page() {
         He was also playing on a broken toe, a detail that did not stay quiet for long.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Anderegg Side Comes Up One Short
       </h2>
       <p>
@@ -75,7 +75,7 @@ export default function NdlAllStarGame2026Page() {
         points.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Benny Buckets and the Emptiest Line in Dooramp
       </h2>
       <p>
@@ -98,7 +98,7 @@ export default function NdlAllStarGame2026Page() {
         for winning dooramp. The box score says he has yet to contribute to any of it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Then the MVP Vote Happened
       </h2>
       <p>

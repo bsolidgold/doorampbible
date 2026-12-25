@@ -18,7 +18,7 @@ export default function AllStarGameMovedPage() {
         about the event stays exactly the same — same captains, same fan-voted roster, same stakes.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Why the Move
       </h2>
       <p>
@@ -28,7 +28,7 @@ export default function AllStarGameMovedPage() {
         NDL history, that felt worth the three-day wait.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Nothing Else Changes
       </h2>
       <p>
@@ -38,7 +38,7 @@ export default function AllStarGameMovedPage() {
         vote. The draft order and format are untouched by the date change.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Mark Your Calendar
       </h2>
       <p>
@@ -49,7 +49,7 @@ export default function AllStarGameMovedPage() {
       <div className="mt-6">
         <Link
           href="/schedule"
-          className="inline-block px-6 py-3 bg-ndl-accent text-white font-heading font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
+          className="inline-block px-6 py-3 bg-ndl-accent text-white font-bold rounded hover:opacity-90 transition-opacity"
         >
           View the Schedule
         </Link>

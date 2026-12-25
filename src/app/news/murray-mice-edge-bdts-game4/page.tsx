@@ -10,11 +10,11 @@ export default function MurrayMiceEdgeBdtsGame4Page() {
       date="July 22, 2026"
     >
       <p>
-        The Murray Mice moved to 2-0 on the season with an 8-6 win over the BDT's in Game 4, as first-round
+        The Murray Mice moved to 2-0 on the season with an 8-6 win over the BDT&apos;s in Game 4, as first-round
         pick Ben Martinsen suited up for the first time this year alongside captain Adam Swartzfager.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Martinsen&apos;s Season Debut
       </h2>
       <p>
@@ -24,7 +24,7 @@ export default function MurrayMiceEdgeBdtsGame4Page() {
         the bench was enough to help close out the win.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager Leads the Way
       </h2>
       <p>
@@ -33,7 +33,7 @@ export default function MurrayMiceEdgeBdtsGame4Page() {
         attempts, but still finished with 4 blocks/steals and 2 rebounds to go with the win.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         BDT&apos;s Fall Just Short
       </h2>
       <p>
@@ -43,7 +43,7 @@ export default function MurrayMiceEdgeBdtsGame4Page() {
         fall to 1-1 on the season.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         ELO Standings After Game 4
       </h2>
       <p>

@@ -54,28 +54,28 @@ export default function AllDoofensivePage() {
         {team.map((p) => (
           <div
             key={p.id}
-            className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 px-5 py-4"
+            className="rounded bg-snow px-5 py-4"
           >
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Link
                 href={`/players/${p.id}`}
-                className="font-heading font-black text-lg uppercase tracking-wide text-ndl-text hover:text-ndl-accent transition-colors"
+                className="font-bold text-lg text-ndl-text hover:text-ndl-accent transition-colors"
               >
                 {p.name}
               </Link>
-              <span className="text-xs font-heading uppercase tracking-widest text-ndl-muted">
+              <span className="text-sm text-ndl-muted">
                 {p.club}
               </span>
-              <span className="ml-auto font-heading font-black text-sm uppercase tracking-wide text-ndl-gold">
+              <span className="ml-auto font-bold text-sm text-ndl-gold">
                 {p.stat}
               </span>
             </div>
-            <p className="mt-2 text-sm text-ndl-muted leading-relaxed">{p.line}</p>
+            <p className="mt-2 text-base text-ndl-muted leading-relaxed">{p.line}</p>
           </div>
         ))}
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What Defence Looks Like Here
       </h2>
       <p>

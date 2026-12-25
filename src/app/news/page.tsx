@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import { NewsGrid } from "@/components/ndl/NewsGrid";
-import { SectionHeader } from "@/components/ndl/SectionHeader";
-import { newsArticles } from "@/data/news";
+import { NewsBrowser } from "@/components/ndl/NewsBrowser";
+import { PageHeader } from "@/components/ndl/PageHeader";
 
 export const metadata: Metadata = {
   title: "News — NDL",
+  description: "Every story from the National Dooramp League: recaps, signings, awards and trouble.",
 };
 
 export default function NewsPage() {
   return (
-    <div className="max-w-screen-md mx-auto px-4 sm:px-6 py-12">
-      <SectionHeader title="All News" />
-      <NewsGrid articles={newsArticles} />
-    </div>
+    <>
+      <PageHeader
+        title="League news"
+        intro="Recaps, signings, awards and trouble, newest first."
+      />
+      <div className="shell py-10 sm:py-14">
+        <NewsBrowser />
+      </div>
+    </>
   );
 }
