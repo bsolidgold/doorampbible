@@ -14,13 +14,13 @@ export default function NationalDooLeaguePage() {
         height={80}
         className="opacity-60 mb-6"
       />
-      <h1 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-widest text-ndl-text mb-2">
+      <h1 className="font-display text-4xl sm:text-5xl text-ndl-text mb-2">
         National <span className="text-ndl-accent">Doo</span> League
       </h1>
       <p className="text-ndl-muted text-base mb-6">nationaldooleague.com — Coming soon.</p>
       <Link
         href="/"
-        className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted hover:text-ndl-accent transition-colors"
+        className="text-sm font-semibold text-ndl-muted hover:text-ndl-accent transition-colors"
       >
         ← Dooramp Bible
       </Link>

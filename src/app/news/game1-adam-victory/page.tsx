@@ -17,7 +17,7 @@ export default function Game1AdamVictoryPage() {
         of Ashton Anderegg and Jack Baker.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Solo Against the Odds
       </h2>
       <p>
@@ -26,7 +26,7 @@ export default function Game1AdamVictoryPage() {
         8 blocks and steals, and a clean sheet of 0 turnovers.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         River Kings Fall Short
       </h2>
       <p>
@@ -35,7 +35,7 @@ export default function Game1AdamVictoryPage() {
         Jack Baker chipped in 2 assists but went 1-for-9 from the one-point line.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         ELO Standings
       </h2>
       <p>

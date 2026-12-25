@@ -18,26 +18,26 @@ function TeamList({
   players: { id: string; name: string; team: string; line: string }[];
 }) {
   return (
-    <div className="my-8 rounded-lg border border-ndl-surface bg-ndl-secondary/60 overflow-hidden">
+    <div className="my-8 rounded bg-snow overflow-hidden">
       <div className="px-5 py-4 border-b border-ndl-surface">
-        <h3 className="font-heading font-black text-lg uppercase tracking-widest text-ndl-accent">
+        <h3 className="font-bold text-lg text-ndl-accent">
           {heading}
         </h3>
-        <p className="text-xs text-ndl-muted mt-1">{note}</p>
+        <p className="text-sm text-ndl-muted mt-1">{note}</p>
       </div>
       <ul className="divide-y divide-ndl-surface/50">
         {players.map((p) => (
           <li key={p.id} className="px-5 py-4">
             <Link
               href={`/players/${p.id}`}
-              className="font-heading font-black text-base uppercase tracking-wide text-ndl-text hover:text-ndl-accent transition-colors"
+              className="font-bold text-base text-ndl-text hover:text-ndl-accent transition-colors"
             >
               {p.name}
             </Link>
-            <span className="ml-2 text-xs font-heading uppercase tracking-widest text-ndl-muted">
+            <span className="ml-2 text-sm text-ndl-muted">
               {p.team}
             </span>
-            <p className="mt-1 text-sm text-ndl-muted leading-relaxed">{p.line}</p>
+            <p className="mt-1 text-base text-ndl-muted leading-relaxed">{p.line}</p>
           </li>
         ))}
       </ul>
@@ -119,7 +119,7 @@ export default function AllNdlTeamsPage() {
         ]}
       />
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Three Andereggs
       </h2>
       <p>
@@ -130,7 +130,7 @@ export default function AllNdlTeamsPage() {
         likely to write.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Still to Come
       </h2>
       <p>

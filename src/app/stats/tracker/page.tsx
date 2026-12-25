@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { players, teamOrder } from "@/data/players";
+import { PageHeader } from "@/components/ndl/PageHeader";
 import { SectionHeader } from "@/components/ndl/SectionHeader";
 import {
   DndContext,
@@ -108,16 +109,16 @@ function Counter({
     <div className="flex items-center gap-0.5 sm:gap-1 xl:gap-2">
       <button
         onClick={() => onChange(Math.max(0, value - 1))}
-        className="w-5 h-5 sm:w-6 sm:h-6 xl:w-10 xl:h-10 shrink-0 rounded-full bg-red-500/20 border border-red-500/50 text-red-400 text-[9px] sm:text-xs xl:text-lg font-bold flex items-center justify-center leading-none active:bg-red-500/40 transition-colors"
+        className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-full bg-red-500/20 border border-red-500/50 text-red-700 text-lg font-bold flex items-center justify-center leading-none active:bg-red-500/40 transition-colors"
       >
         −
       </button>
-      <span className="w-4 sm:w-5 xl:w-8 text-center font-heading font-bold text-ndl-text text-xs sm:text-sm xl:text-lg">
+      <span className="w-8 text-center font-heading font-bold tabular-nums text-ndl-text text-base xl:text-lg">
         {value}
       </span>
       <button
         onClick={() => onChange(value + 1)}
-        className="w-5 h-5 sm:w-6 sm:h-6 xl:w-10 xl:h-10 shrink-0 rounded-full bg-green-500/20 border border-green-500/50 text-green-400 text-[9px] sm:text-xs xl:text-lg font-bold flex items-center justify-center leading-none active:bg-green-500/40 transition-colors"
+        className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-full bg-green-500/20 border border-green-500/50 text-green-800 text-lg font-bold flex items-center justify-center leading-none active:bg-green-500/40 transition-colors"
       >
         +
       </button>
@@ -150,16 +151,16 @@ function StatRow({
 
   return (
     <div className="flex items-center gap-1 sm:gap-2 xl:gap-4 py-0.5 sm:py-1 xl:py-2">
-      <span className="text-[8px] sm:text-[10px] xl:text-sm font-heading uppercase tracking-wide text-ndl-accent font-semibold w-5 sm:w-8 xl:w-12 shrink-0">
+      <span className="text-sm font-heading text-ndl-text font-semibold w-8 xl:w-12 shrink-0">
         {label}
       </span>
-      <span className="hidden sm:inline text-[9px] xl:text-xs text-ndl-muted w-7 xl:w-10 shrink-0">{pct(made, att)}</span>
+      <span className="hidden sm:inline text-sm text-ndl-muted w-10 shrink-0">{pct(made, att)}</span>
       <div className="flex items-center gap-0.5 sm:gap-1 xl:gap-1.5">
-        <span className="text-[7px] sm:text-[9px] xl:text-xs text-ndl-muted">M</span>
+        <span className="text-sm text-ndl-muted">M</span>
         <Counter value={made} onChange={handleMade} />
       </div>
       <div className="flex items-center gap-0.5 sm:gap-1 xl:gap-1.5">
-        <span className="text-[7px] sm:text-[9px] xl:text-xs text-ndl-muted">A</span>
+        <span className="text-sm text-ndl-muted">A</span>
         <Counter value={att} onChange={handleAtt} />
       </div>
     </div>
@@ -177,7 +178,7 @@ function SingleCounterRow({
 }) {
   return (
     <div className="flex items-center gap-1 sm:gap-2 xl:gap-4 py-0.5 sm:py-1 xl:py-2">
-      <span className="text-[8px] sm:text-[10px] xl:text-sm font-heading uppercase tracking-wide text-ndl-accent font-semibold w-10 sm:w-16 xl:w-24 shrink-0">
+      <span className="text-sm font-heading text-ndl-text font-semibold w-20 xl:w-24 shrink-0">
         {label}
       </span>
       <Counter value={value} onChange={onChange} />
@@ -202,9 +203,9 @@ function PlayerStatCard({
   const s = stats[id] ?? blankStats();
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-ndl-secondary border border-ndl-surface rounded-lg p-1.5 sm:p-2 xl:p-4">
+    <div ref={setNodeRef} style={style} className="bg-ndl-secondary border border-ndl-surface rounded-lg p-3 xl:p-4">
       <div className="flex items-center justify-between gap-1 mb-0.5 sm:mb-1 xl:mb-3">
-        <p className="font-heading font-bold uppercase tracking-wide text-ndl-text text-[10px] sm:text-xs xl:text-sm truncate">{player.name}</p>
+        <p className="font-heading font-bold text-ndl-text text-base truncate">{player.name}</p>
         <button
           {...attributes}
           {...listeners}
@@ -337,33 +338,29 @@ export default function TrackerPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <>
+      <PageHeader
+        title="Game tracker"
+        intro="Select players, enter post-game stats, then export."
+      />
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       {toast && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-ndl-accent text-ndl-bg px-4 py-2 rounded font-heading font-semibold text-sm uppercase tracking-wide shadow-lg">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-ndl-accent text-white px-4 py-2 rounded font-heading font-semibold text-sm shadow-lg">
           {toast}
         </div>
       )}
 
-      <div className="mb-10">
-        <h1 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-widest text-ndl-text">
-          Game Tracker
-        </h1>
-        <p className="mt-2 text-ndl-muted text-sm">
-          Select players, enter post-game stats, then export.
-        </p>
-      </div>
-
       {activeTeams.length >= 2 && (
         <div className="sticky top-16 z-40 mb-8">
-          <div className="bg-ndl-bg border border-ndl-accent/40 rounded-lg px-6 py-4 flex items-center justify-center gap-8 shadow-lg">
+          <div className="bg-white border border-ndl-accent/40 rounded-lg px-4 py-2 sm:py-3 flex items-center justify-center gap-6 shadow-lg">
             {activeTeams.slice(0, 2).map((team, i) => (
               <>
                 {i === 1 && (
-                  <span key="sep" className="text-ndl-muted text-2xl font-heading font-black">—</span>
+                  <span key="sep" className="text-ndl-muted text-2xl font-heading font-bold">—</span>
                 )}
                 <div key={team} className="text-center">
-                  <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-0.5">{team}</p>
-                  <p className="text-5xl font-heading font-black text-ndl-text leading-none">{teamScore(team)}</p>
+                  <p className="text-sm font-semibold text-ndl-muted mb-0.5">{team}</p>
+                  <p className="text-5xl font-heading font-bold text-ndl-text leading-none">{teamScore(team)}</p>
                 </div>
               </>
             ))}
@@ -377,7 +374,7 @@ export default function TrackerPage() {
           <SectionHeader title="Game Info" />
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-heading uppercase tracking-widest text-ndl-muted mb-1">Date</label>
+              <label className="block text-sm font-medium text-ndl-muted mb-1">Date</label>
               <input
                 type="date"
                 value={gameDate}
@@ -386,13 +383,13 @@ export default function TrackerPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-heading uppercase tracking-widest text-ndl-muted mb-1">Notes</label>
+              <label className="block text-sm font-medium text-ndl-muted mb-1">Notes</label>
               <input
                 type="text"
                 placeholder="e.g. River Kings vs Murray Mice"
                 value={gameNotes}
                 onChange={(e) => setGameNotes(e.target.value)}
-                className="w-full bg-ndl-primary border border-ndl-surface rounded px-3 py-2 text-sm text-ndl-text placeholder:text-ndl-muted/40 focus:outline-none focus:border-ndl-accent"
+                className="w-full bg-ndl-primary border border-ndl-surface rounded px-3 py-2 text-sm text-ndl-text placeholder:text-ndl-muted focus:outline-none focus:border-ndl-accent"
               />
             </div>
           </div>
@@ -401,13 +398,13 @@ export default function TrackerPage() {
         {/* Player selection */}
         <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-6">
           <SectionHeader title="Select Players" />
-          <p className="text-xs text-ndl-muted mt-1 mb-4">Tap players who participated in this game.</p>
+          <p className="text-ndl-muted -mt-3 mb-5">Tap players who participated in this game.</p>
           <div className="grid grid-cols-2 gap-6">
             {teamOrder.map((team) => {
               const teamPlayers = players.filter((p) => p.team === team);
               return (
                 <div key={team}>
-                  <p className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-accent mb-2">
+                  <p className="text-base font-semibold text-ndl-text mb-2">
                     {team}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -417,9 +414,9 @@ export default function TrackerPage() {
                         <button
                           key={p.id}
                           onClick={() => togglePlayer(p.id)}
-                          className={`px-3 py-1.5 text-xs font-heading font-semibold uppercase tracking-wide rounded border transition-colors ${
+                          className={`min-h-11 px-3.5 py-1.5 text-sm font-heading font-semibold rounded border transition-colors ${
                             isSelected
-                              ? "bg-ndl-accent text-ndl-bg border-ndl-accent"
+                              ? "bg-ndl-accent text-white border-ndl-accent"
                               : "bg-transparent text-ndl-muted border-ndl-surface hover:border-ndl-accent hover:text-ndl-text"
                           }`}
                         >
@@ -438,17 +435,17 @@ export default function TrackerPage() {
         {selected.length > 0 && (
           <div className="space-y-4">
             <SectionHeader title="Enter Stats" />
-            <p className="text-xs text-ndl-muted -mt-2">Drag ⠿ to reorder players.</p>
+            <p className="text-ndl-muted -mt-2">Drag ⠿ to reorder players.</p>
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={order} strategy={verticalListSortingStrategy}>
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-3 xl:gap-6">
+                <div className="grid gap-6 lg:grid-cols-2">
                   {activeTeams.map((team) => {
                     const teamSelected = order.filter(
                       (id) => selected.includes(id) && players.find((p) => p.id === id)?.team === team
                     );
                     return (
-                      <div key={team} className="space-y-1 sm:space-y-2 xl:space-y-3 min-w-0">
-                        <p className="text-[10px] sm:text-xs xl:text-sm font-heading font-semibold uppercase tracking-widest text-ndl-accent truncate">
+                      <div key={team} className="space-y-3 min-w-0">
+                        <p className="font-display text-2xl leading-none text-ndl-text">
                           {team}
                         </p>
                         {teamSelected.map((id) => (
@@ -467,11 +464,11 @@ export default function TrackerPage() {
         {summary && (
           <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-6 space-y-5">
             <SectionHeader title="Export" />
-            <pre className="bg-ndl-primary border border-ndl-surface rounded p-4 text-xs text-ndl-muted whitespace-pre-wrap leading-relaxed">
+            <pre className="bg-ndl-primary border border-ndl-surface rounded p-4 text-sm text-ndl-muted whitespace-pre-wrap leading-relaxed">
               {summary}
             </pre>
             <div>
-              <label className="block text-xs font-heading uppercase tracking-widest text-ndl-muted mb-1">
+              <label className="block text-sm font-medium text-ndl-muted mb-1">
                 Email Address
               </label>
               <input
@@ -479,25 +476,25 @@ export default function TrackerPage() {
                 placeholder="you@example.com"
                 value={emailAddr}
                 onChange={(e) => setEmailAddr(e.target.value)}
-                className="w-full bg-ndl-primary border border-ndl-surface rounded px-3 py-2 text-sm text-ndl-text placeholder:text-ndl-muted/40 focus:outline-none focus:border-ndl-accent"
+                className="w-full bg-ndl-primary border border-ndl-surface rounded px-3 py-2 text-sm text-ndl-text placeholder:text-ndl-muted focus:outline-none focus:border-ndl-accent"
               />
             </div>
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={handleCopy}
-                className="px-4 py-2 text-xs font-heading font-semibold uppercase tracking-widest bg-ndl-accent text-ndl-bg rounded hover:opacity-90 transition-opacity"
+                className="min-h-11 px-4 py-2 text-sm font-heading font-semibold bg-ndl-accent text-white rounded hover:opacity-90 transition-opacity"
               >
                 Copy to Clipboard
               </button>
               <button
                 onClick={handleEmail}
-                className="px-4 py-2 text-xs font-heading font-semibold uppercase tracking-widest border border-ndl-accent text-ndl-accent rounded hover:bg-ndl-accent hover:text-ndl-bg transition-colors"
+                className="min-h-11 px-4 py-2 text-sm font-heading font-semibold border border-ndl-accent text-ndl-accent rounded hover:bg-ndl-accent hover:text-white transition-colors"
               >
                 Send Email
               </button>
               <button
                 onClick={handleShare}
-                className="px-4 py-2 text-xs font-heading font-semibold uppercase tracking-widest border border-ndl-surface text-ndl-muted rounded hover:border-ndl-accent hover:text-ndl-text transition-colors"
+                className="min-h-11 px-4 py-2 text-sm font-heading font-semibold border border-ndl-surface text-ndl-muted rounded hover:border-ndl-accent hover:text-ndl-text transition-colors"
               >
                 Copy Share Link
               </button>
@@ -505,6 +502,7 @@ export default function TrackerPage() {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </>
   );
 }

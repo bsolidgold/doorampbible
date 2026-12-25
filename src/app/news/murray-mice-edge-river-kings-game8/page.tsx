@@ -18,7 +18,7 @@ export default function Game8MiceEdgeRiverKingsPage() {
         the Mice won 11-10.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Rivalry Heats Up
       </h2>
       <p>
@@ -29,7 +29,7 @@ export default function Game8MiceEdgeRiverKingsPage() {
         against their biggest rival.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swaggy Swartz Carries the Load
       </h2>
       <p>
@@ -40,7 +40,7 @@ export default function Game8MiceEdgeRiverKingsPage() {
         steals.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Ashton Nearly Does It Alone
       </h2>
       <p>
@@ -53,7 +53,7 @@ export default function Game8MiceEdgeRiverKingsPage() {
         the Trampoline Titans later in the day.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Box Score Highlights
       </h2>
       <ul className="list-disc pl-6 space-y-1">

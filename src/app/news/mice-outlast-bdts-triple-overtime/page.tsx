@@ -19,7 +19,7 @@ export default function MiceOutlastBdtsTripleOvertimePage() {
         Martinsen had all night, and the only one that mattered.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         One For Four, And It Won The Game
       </h2>
       <p>
@@ -29,7 +29,7 @@ export default function MiceOutlastBdtsTripleOvertimePage() {
         remembered entirely for its last possession.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager&apos;s Split Night
       </h2>
       <p>
@@ -40,7 +40,7 @@ export default function MiceOutlastBdtsTripleOvertimePage() {
         the Mice&apos;s ten came from him anyway.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Anderegg Deserved Better
       </h2>
       <p>
@@ -50,7 +50,7 @@ export default function MiceOutlastBdtsTripleOvertimePage() {
         on twos. Between the two captains, that&apos;s 0-for-27 beyond the one-point line.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Shipp&apos;s Debut
       </h2>
       <p>
@@ -60,7 +60,7 @@ export default function MiceOutlastBdtsTripleOvertimePage() {
         signing looks defensible already.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Where It Leaves Everyone
       </h2>
       <p>

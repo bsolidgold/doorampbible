@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { SectionHeader } from "@/components/ndl/SectionHeader";
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 interface CollapsibleSectionProps {
   title: string;
@@ -11,21 +10,44 @@ interface CollapsibleSectionProps {
   defaultOpen?: boolean;
 }
 
-export function CollapsibleSection({ title, subtitle, children, defaultOpen = false }: CollapsibleSectionProps) {
+/** A section that folds away, for the parts of a page most visits do not need. */
+export function CollapsibleSection({
+  title,
+  subtitle,
+  children,
+  defaultOpen = false,
+}: CollapsibleSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const panel = useId();
 
   return (
-    <section className="mb-12">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full text-left flex items-center justify-between"
-      >
-        <SectionHeader title={title} subtitle={subtitle} />
-        <span className="text-ndl-muted mb-6 ml-2 flex-shrink-0">
-          {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        </span>
-      </button>
-      {open && children}
+    <section className="border-y border-ndl-surface">
+      <h2>
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls={panel}
+          className="group flex w-full items-center justify-between gap-4 py-5 text-left"
+        >
+          <span>
+            <span className="block font-display text-3xl leading-none group-hover:text-ndl-accent">
+              {title}
+            </span>
+            {subtitle && <span className="mt-2 block text-ndl-muted">{subtitle}</span>}
+          </span>
+          <ChevronDown
+            size={26}
+            aria-hidden="true"
+            className={`flex-shrink-0 text-ndl-muted transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h2>
+      {open && (
+        <div id={panel} className="pb-8 pt-2">
+          {children}
+        </div>
+      )}
     </section>
   );
 }

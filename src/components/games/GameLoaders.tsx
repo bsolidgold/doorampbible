@@ -28,11 +28,6 @@ export const KrillionLoader = dynamic(
   { ssr: false, loading: () => <Loading height={320} /> },
 );
 
-export const OnlineLoader = dynamic(
-  () => import("./DoorampOnline").then((module) => module.DoorampOnline),
-  { ssr: false, loading: () => <Loading height={320} /> },
-);
-
 export const DuelLoader = dynamic(
   () => import("./DoorampDuel").then((module) => module.DoorampDuel),
   { ssr: false, loading: () => <Loading height={420} /> },

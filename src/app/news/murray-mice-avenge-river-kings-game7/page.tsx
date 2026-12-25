@@ -15,7 +15,7 @@ export default function MurrayMiceAvengeRiverKingsGame7Page() {
         their only loss of the season — but only after both teams spent five extra periods failing to end it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Five Overtimes, One Point
       </h2>
       <p>
@@ -25,7 +25,7 @@ export default function MurrayMiceAvengeRiverKingsGame7Page() {
         it broke by exactly one point — the narrowest possible margin after the longest possible game.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager Carries Every Point
       </h2>
       <p>
@@ -35,7 +35,7 @@ export default function MurrayMiceAvengeRiverKingsGame7Page() {
         game this long, that is a staggering share of the load to shoulder alone.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Patrone Debuts in the Deep End
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function MurrayMiceAvengeRiverKingsGame7Page() {
         and a block/steal while going 0-for-3.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Anderegg&apos;s Defensive Masterclass Wasted
       </h2>
       <p>
@@ -56,7 +56,7 @@ export default function MurrayMiceAvengeRiverKingsGame7Page() {
         all that, the River Kings came up exactly one point short of sweeping the season series.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Standings After Game 7
       </h2>
       <p>

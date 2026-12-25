@@ -3,28 +3,28 @@
 import { type BracketData } from "@/data/winterdomes";
 
 // Layout constants
-const MW = 130;   // match box width
-const MH = 46;   // match box height
-const SH = 23;   // slot height (MH / 2)
-const BSH = 70;  // base slot height — vertical unit for round-0 matches
+const MW = 190;   // match box width
+const MH = 60;   // match box height
+const SH = 30;   // slot height (MH / 2)
+const BSH = 84;  // base slot height — vertical unit for round-0 matches
 const RG = 50;   // round gap (horizontal space for connector lines)
 const MX = 8;    // left margin
 const MY = 28;   // top margin (includes round label space)
-const CHAMP_W = 145; // width reserved for champion text
+const CHAMP_W = 200; // width reserved for champion text
 
-// NDL colour palette
+// Ink on snow, with the winning slot in ice blue
 const C = {
-  bg:       "#16213e",
-  border:   "#0f3460",
-  text:     "#eaeaea",
-  muted:    "#a0a0a0",
-  accent:   "#DC2626",
-  winBg:    "rgba(220,38,38,0.10)",
-  gold:     "#D4AF37",
-  note:     "#f59e0b",
+  bg:       "#ffffff",
+  border:   "#9fb0cc",
+  text:     "#0d1836",
+  muted:    "#4b5875",
+  accent:   "#c80f27",
+  winBg:    "#dff1fb",
+  gold:     "#c80f27",
+  note:     "#8a4b00",
 };
 
-function trunc(s: string, n = 14): string {
+function trunc(s: string, n = 20): string {
   return s.length > n ? s.slice(0, n - 1) + "…" : s;
 }
 
@@ -63,51 +63,51 @@ function MatchBox({ match, x, y }: MatchBoxProps) {
 
       {/* ── Top slot ── */}
       {match.top.seed !== undefined && (
-        <text x={x + 6} y={y + SH - 6} fontSize={9} fill={C.muted} fontFamily="monospace">
+        <text x={x + 6} y={y + SH - 10} fontSize={13} fill={C.muted} >
           {match.top.seed}
         </text>
       )}
       <text
-        x={x + (match.top.seed !== undefined ? 18 : 8)}
-        y={y + SH - 6}
-        fontSize={11}
+        x={x + (match.top.seed !== undefined ? 24 : 10)}
+        y={y + SH - 10}
+        fontSize={15}
         fill={hw && !tw ? C.muted : C.text}
         fontWeight={tw ? "700" : "400"}
-        fontFamily="system-ui,sans-serif"
+        
       >
         {trunc(match.top.name)}
       </text>
       {match.top.note && (
-        <text x={x + MW - 4} y={y + SH - 6} fontSize={8} fill={C.note} textAnchor="end" fontFamily="system-ui">
+        <text x={x + MW - 4} y={y + SH - 10} fontSize={13} fill={C.note} textAnchor="end" >
           {match.top.note}
         </text>
       )}
 
       {/* ── Bottom slot ── */}
       {match.bottom.seed !== undefined && (
-        <text x={x + 6} y={y + MH - 6} fontSize={9} fill={C.muted} fontFamily="monospace">
+        <text x={x + 6} y={y + MH - 10} fontSize={13} fill={C.muted} >
           {match.bottom.seed}
         </text>
       )}
       <text
-        x={x + (match.bottom.seed !== undefined ? 18 : 8)}
-        y={y + MH - 6}
-        fontSize={11}
+        x={x + (match.bottom.seed !== undefined ? 24 : 10)}
+        y={y + MH - 10}
+        fontSize={15}
         fill={hw && !bw ? C.muted : C.text}
         fontWeight={bw ? "700" : "400"}
-        fontFamily="system-ui,sans-serif"
+        
       >
         {trunc(match.bottom.name)}
       </text>
       {match.bottom.note && (
-        <text x={x + MW - 4} y={y + MH - 6} fontSize={8} fill={C.note} textAnchor="end" fontFamily="system-ui">
+        <text x={x + MW - 4} y={y + MH - 10} fontSize={13} fill={C.note} textAnchor="end" >
           {match.bottom.note}
         </text>
       )}
 
       {/* Score */}
       {match.score && (
-        <text x={x + MW - 4} y={y + SH - 1} fontSize={9} fill={C.accent} textAnchor="end" fontWeight="700" fontFamily="system-ui">
+        <text x={x + MW - 4} y={y + SH - 10} fontSize={13} fill={C.accent} textAnchor="end" fontWeight="700" >
           {match.score}
         </text>
       )}
@@ -125,19 +125,21 @@ export function BracketView({ bracket, champion }: BracketViewProps) {
   const nR = rounds.length;
   const n1 = rounds[0].matches.length; // number of first-round matches
 
-  const svgH = 2 * MY + n1 * BSH;
+  const svgH = MY + n1 * BSH;
   const svgW = MX + nR * MW + (nR - 1) * RG + RG / 2 + (champion ? CHAMP_W : 20);
 
   return (
-    <div className="overflow-x-auto rounded-lg bg-ndl-primary border border-ndl-surface p-3">
+    <div className="overflow-x-auto">
       {bracket.note && (
-        <p className="text-[11px] text-ndl-muted italic mb-3">{bracket.note}</p>
+        <p className="mb-4 text-ndl-muted">{bracket.note}</p>
       )}
       <svg
         viewBox={`0 0 ${svgW} ${svgH}`}
         width={svgW}
         height={svgH}
-        style={{ maxWidth: "100%" }}
+        role="img"
+        aria-label={champion ? `Bracket, won by ${champion}` : "Bracket"}
+        style={{ minWidth: Math.min(svgW, 720), maxWidth: "100%", height: "auto" }}
       >
         {/* ── Round labels ── */}
         {rounds.map((round, rIdx) => (
@@ -145,14 +147,13 @@ export function BracketView({ bracket, champion }: BracketViewProps) {
             key={`lbl-${rIdx}`}
             x={bx(rIdx) + MW / 2}
             y={13}
-            fontSize={9}
+            fontSize={13}
             fill={C.muted}
             textAnchor="middle"
-            fontFamily="system-ui,sans-serif"
+            
             fontWeight="600"
-            letterSpacing="1"
           >
-            {round.name.toUpperCase()}
+            {round.name}
           </text>
         ))}
 
@@ -185,12 +186,12 @@ export function BracketView({ bracket, champion }: BracketViewProps) {
           return (
             <g>
               <line x1={fx} y1={fcy} x2={cx2} y2={fcy} stroke={C.gold} strokeWidth={1.5} />
-              <text x={cx2 + 7} y={fcy - 9} fontSize={9} fill={C.gold} fontWeight="700"
-                fontFamily="system-ui,sans-serif" letterSpacing="0.5">
-                CHAMPION
+              <text x={cx2 + 7} y={fcy - 13} fontSize={13} fill={C.gold} fontWeight="700"
+                >
+                Champion
               </text>
-              <text x={cx2 + 7} y={fcy + 7} fontSize={13} fill={C.gold} fontWeight="700"
-                fontFamily="system-ui,sans-serif">
+              <text x={cx2 + 7} y={fcy + 7} fontSize={20} fill={C.gold} fontWeight="700"
+                >
                 {champion}
               </text>
             </g>

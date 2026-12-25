@@ -16,7 +16,7 @@ export default function FrankPatroneTradedPage() {
         squad an immediate roster boost heading into one of the season&apos;s most anticipated games.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Bold Move by Swartzfager
       </h2>
       <p>
@@ -27,7 +27,7 @@ export default function FrankPatroneTradedPage() {
         immediately upgrades the Mice&apos;s depth.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What the BDT&apos;s Get
       </h2>
       <p>
@@ -37,7 +37,7 @@ export default function FrankPatroneTradedPage() {
         BDT&apos;s timeline — trading a present piece for future flexibility.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Eyes on the River Kings
       </h2>
       <p>
@@ -47,7 +47,7 @@ export default function FrankPatroneTradedPage() {
         footing, the trade has already shifted the energy around tonight&apos;s game.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         League Reacts
       </h2>
       <p>

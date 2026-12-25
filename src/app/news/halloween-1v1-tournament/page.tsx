@@ -21,7 +21,7 @@ export default function HalloweenTournamentPage() {
         league.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Nowhere to Hide
       </h2>
       <p>
@@ -36,7 +36,7 @@ export default function HalloweenTournamentPage() {
         in a game where nobody scored above one point. In 1v1 the margins get thinner still.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Field
       </h2>
       <p>
@@ -53,7 +53,7 @@ export default function HalloweenTournamentPage() {
         Jaxon Gladhart won All-Star MVP on a broken toe.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         October 31
       </h2>
       <p>

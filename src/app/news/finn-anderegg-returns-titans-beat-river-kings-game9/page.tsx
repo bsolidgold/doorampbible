@@ -18,7 +18,7 @@ export default function Game9FinnReturnPage() {
         2026.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Comeback Worth the Wait
       </h2>
       <p>
@@ -34,7 +34,7 @@ export default function Game9FinnReturnPage() {
         improve to 1-1.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Jack Baker&apos;s Career Night
       </h2>
       <p>
@@ -49,7 +49,7 @@ export default function Game9FinnReturnPage() {
         of their games on Sunday and fall to 2-5.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Box Score Highlights
       </h2>
       <ul className="list-disc pl-6 space-y-1">

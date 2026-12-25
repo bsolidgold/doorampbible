@@ -67,7 +67,7 @@ export default function DraftResultsPage() {
         />
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Captains
       </h2>
       <ul className="space-y-1">
@@ -80,7 +80,7 @@ export default function DraftResultsPage() {
 
       {rounds.map((round) => (
         <div key={round.label}>
-          <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+          <h2 className="font-display text-3xl leading-[1.08] pt-5">
             {round.label}
           </h2>
           <ul className="space-y-1">
@@ -93,7 +93,7 @@ export default function DraftResultsPage() {
         </div>
       ))}
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Watch the Draft
       </h2>
       <p>
@@ -102,7 +102,7 @@ export default function DraftResultsPage() {
           href="https://youtu.be/XAeIk7D1qlY"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-ndl-accent font-heading font-semibold uppercase tracking-widest hover:underline"
+          className="text-ndl-accent font-semibold hover:underline"
         >
           Watch the Draft Video →
         </a>

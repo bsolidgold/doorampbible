@@ -14,7 +14,7 @@ export default function RiverKingsUpsetMurrayMiceGame5Page() {
         previously 2-0 squad 9-6 behind a near-flawless night from captain Ashton Anderegg.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Anderegg Dominates Inside the Arc
       </h2>
       <p>
@@ -25,7 +25,7 @@ export default function RiverKingsUpsetMurrayMiceGame5Page() {
         2 rebounds.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swartzfager Can&apos;t Find His Rhythm
       </h2>
       <p>
@@ -38,7 +38,7 @@ export default function RiverKingsUpsetMurrayMiceGame5Page() {
         Murray Mice&apos;s undefeated start to the season.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Standings After Game 5
       </h2>
       <p>

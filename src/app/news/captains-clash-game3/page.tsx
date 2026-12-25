@@ -15,7 +15,7 @@ export default function CaptainsClashGame3Page() {
         that briefly threatened to boil over.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Incident
       </h2>
       <p>
@@ -30,7 +30,7 @@ export default function CaptainsClashGame3Page() {
         holding their composure to close out the win.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         On the Court
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function CaptainsClashGame3Page() {
         and a rebound in his season debut.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         ELO Standings After Game 3
       </h2>
       <p>

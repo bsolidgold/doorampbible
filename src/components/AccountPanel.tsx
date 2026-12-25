@@ -58,7 +58,7 @@ export function AccountPanel() {
   if (!status.ready) {
     return (
       <div className="rounded border border-ndl-surface bg-ndl-secondary/60 p-6">
-        <h2 className="font-heading font-bold uppercase tracking-widest text-ndl-text">
+        <h2 className="font-bold text-ndl-text">
           Accounts aren&apos;t switched on yet
         </h2>
         <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
@@ -74,7 +74,7 @@ export function AccountPanel() {
   if (!user) {
     return (
       <div className="rounded border border-ndl-surface bg-ndl-secondary/60 p-6">
-        <h2 className="font-heading font-bold uppercase tracking-widest text-ndl-text">
+        <h2 className="font-bold text-ndl-text">
           Sign in
         </h2>
         <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
@@ -85,7 +85,7 @@ export function AccountPanel() {
             <button
               key={p}
               onClick={() => signIn(p, { callbackUrl: "/account" })}
-              className={`px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest transition-opacity hover:opacity-90 ${
+              className={`px-5 py-2.5 rounded font-bold text-sm transition-opacity hover:opacity-90 ${
                 p === "discord"
                   ? "bg-[#5865F2] text-white"
                   : "bg-white text-[#1f1f1f]"
@@ -112,15 +112,15 @@ export function AccountPanel() {
             className="h-16 w-16 rounded-full object-cover border border-ndl-surface"
           />
         ) : (
-          <span className="h-16 w-16 rounded-full grid place-items-center bg-ndl-surface font-heading font-bold text-xl">
+          <span className="h-16 w-16 rounded-full grid place-items-center bg-ndl-surface font-display text-xl">
             {(user.name ?? "D").charAt(0).toUpperCase()}
           </span>
         )}
         <div className="min-w-0">
-          <p className="font-heading font-black text-2xl uppercase tracking-wide text-ndl-text truncate">
+          <p className="font-display text-2xl text-ndl-text truncate">
             {user.name}
           </p>
-          <p className="text-xs text-ndl-muted uppercase tracking-widest font-heading">
+          <p className="text-sm text-ndl-muted">
             Signed in with {PROVIDER_LABEL[user.provider ?? ""] ?? "an account"}
             {profile
               ? ` · joined ${new Date(profile.createdAt).toLocaleDateString()}`
@@ -130,7 +130,7 @@ export function AccountPanel() {
       </div>
 
       <div className="rounded border border-ndl-surface bg-ndl-secondary/60 p-6">
-        <h2 className="font-heading font-bold uppercase tracking-widest text-ndl-text text-sm">
+        <h2 className="font-bold text-ndl-text text-sm">
           What your account does right now
         </h2>
         <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
@@ -149,7 +149,7 @@ export function AccountPanel() {
 
       <button
         onClick={() => signOut({ callbackUrl: "/account" })}
-        className="px-5 py-2.5 rounded font-heading font-bold text-xs uppercase tracking-widest border border-ndl-surface text-ndl-muted hover:border-ndl-accent hover:text-ndl-accent transition-colors"
+        className="px-5 py-2.5 rounded font-bold text-sm border border-ndl-surface text-ndl-muted hover:border-ndl-accent hover:text-ndl-accent transition-colors"
       >
         Sign out
       </button>

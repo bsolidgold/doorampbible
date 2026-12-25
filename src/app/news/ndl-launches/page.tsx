@@ -12,7 +12,7 @@ export default function NdlLaunchesPage() {
         the world&apos;s greatest sport.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What&apos;s Here
       </h2>
       <p>
@@ -22,7 +22,7 @@ export default function NdlLaunchesPage() {
         <Link href="/stats" className="text-ndl-accent hover:underline">player statistics</Link>.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What&apos;s Coming
       </h2>
       <p>

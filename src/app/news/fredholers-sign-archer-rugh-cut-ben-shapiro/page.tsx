@@ -15,7 +15,7 @@ export default function FredholersSignArcherRughPage() {
         roster. The Fredholers keep their roster count level — but the names on it have changed.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Familiar Face from the Winterdome
       </h2>
       <p>
@@ -31,7 +31,7 @@ export default function FredholersSignArcherRughPage() {
         regular season NDL game, so the Winterdome tape is all the league has to go on.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The End of the Shapiro Era
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function FredholersSignArcherRughPage() {
         takes a chance on him before the season closes remains an open question.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What It Means for the Fredholers
       </h2>
       <p>
@@ -51,7 +51,7 @@ export default function FredholersSignArcherRughPage() {
         offered to it.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         League Reacts
       </h2>
       <p>

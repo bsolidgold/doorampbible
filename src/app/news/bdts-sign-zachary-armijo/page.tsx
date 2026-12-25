@@ -20,7 +20,7 @@ export default function BdtsSignZacharyArmijoPage() {
         Armijo is officially a BDT.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Anderegg Goes to the Market Again
       </h2>
       <p>
@@ -31,7 +31,7 @@ export default function BdtsSignZacharyArmijoPage() {
         ball on the ground.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Winterdome Veteran
       </h2>
       <p>
@@ -41,7 +41,7 @@ export default function BdtsSignZacharyArmijoPage() {
         2026 season until now.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Five Deep
       </h2>
       <p>

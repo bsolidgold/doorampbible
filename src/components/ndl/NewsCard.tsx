@@ -1,50 +1,39 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { NewsArticle } from "@/data/news";
+import type { NewsArticle } from "@/data/news";
+import { ArticleArt } from "@/components/ndl/ArticleArt";
 
-interface NewsCardProps {
-  article: NewsArticle;
+/** A story with its picture on top. */
+export function NewsCard({ article }: { article: NewsArticle }) {
+  return (
+    <Link href={`/news/${article.slug}`} className="group flex flex-col rounded">
+      <ArticleArt
+        article={article}
+        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+        className="aspect-[16/10] rounded"
+      />
+      <p className="mt-4 text-sm font-medium text-ndl-muted">{article.date}</p>
+      <h3 className="mt-1 font-display text-2xl leading-[1.08] text-ndl-text group-hover:text-ndl-accent transition-colors">
+        {article.title}
+      </h3>
+      <p className="mt-2 line-clamp-3 leading-relaxed text-ndl-muted">{article.excerpt}</p>
+    </Link>
+  );
 }
 
-export function NewsCard({ article }: NewsCardProps) {
+/** The same story as a row: small picture, headline, no excerpt. */
+export function NewsRow({ article }: { article: NewsArticle }) {
   return (
-    <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
-      <Link href={`/news/${article.slug}`} className="block group">
-        <div className="bg-ndl-secondary/60 backdrop-blur-sm border border-ndl-surface rounded-lg p-5 transition-all duration-200 group-hover:border-ndl-accent/50 group-hover:bg-ndl-secondary">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-1 h-1 rounded-full bg-ndl-accent" />
-            <span className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted">
-              {article.date}
-            </span>
-          </div>
-
-          <h3 className="font-heading font-bold text-lg uppercase tracking-wide text-ndl-text leading-tight mb-2 group-hover:text-ndl-accent transition-colors">
-            {article.title}
-          </h3>
-
-          {article.image && (
-            <div className={`relative w-full ${article.imageHeight ?? "h-48"} rounded-md overflow-hidden mb-3`}>
-              <Image
-                src={article.image}
-                alt={article.imageAlt ?? article.title}
-                fill
-                className={`object-cover transition-transform duration-300 group-hover:scale-105 ${article.imagePosition ?? ""}`}
-              />
-            </div>
-          )}
-
-          <p className="text-ndl-muted text-sm leading-relaxed mb-3 line-clamp-3">
-            {article.excerpt}
-          </p>
-
-          <span className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-accent group-hover:underline">
-            Read more →
-          </span>
-        </div>
-      </Link>
-    </motion.div>
+    <Link
+      href={`/news/${article.slug}`}
+      className="group grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-4 rounded sm:grid-cols-[10rem_minmax(0,1fr)]"
+    >
+      <ArticleArt article={article} sizes="160px" className="aspect-[16/11] rounded" />
+      <div>
+        <p className="text-sm font-medium text-ndl-muted">{article.date}</p>
+        <h3 className="mt-0.5 font-display text-xl leading-[1.1] text-ndl-text group-hover:text-ndl-accent transition-colors sm:text-[1.375rem]">
+          {article.title}
+        </h3>
+      </div>
+    </Link>
   );
 }

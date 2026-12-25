@@ -3,11 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { AccountButton } from "./AccountButton";
 
-const navLinks: { href: string; label: string; external?: boolean }[] = [
+const navLinks = [
   { href: "/", label: "Home" },
   { href: "/rules", label: "Rules" },
   { href: "/history", label: "History" },
@@ -19,118 +18,101 @@ const navLinks: { href: string; label: string; external?: boolean }[] = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 border-b-2 border-ndl-accent ${
-        scrolled
-          ? "bg-ndl-secondary/85 backdrop-blur-md shadow-lg shadow-black/20"
-          : "bg-ndl-secondary"
-      }`}
-    >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+    <header className="sticky top-0 z-50 bg-navy text-white border-b border-white/15">
+      <nav aria-label="Main" className="shell h-16 flex items-center justify-between gap-6">
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-3 rounded focus-visible:outline-ice"
+        >
           <Image
             src="/logos/dooSilhouette.png"
-            alt="NDL Logo"
-            width={36}
-            height={36}
-            className="object-contain"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 object-contain"
           />
-          <span
-            className="font-heading font-bold text-lg tracking-widest uppercase text-ndl-text group-hover:text-ndl-accent transition-colors"
-          >
-            <span className="text-ndl-accent">NDL</span> Dooramp
+          <span className="font-display text-2xl leading-none whitespace-nowrap">
+            NDL Dooramp
           </span>
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-3">
-        <ul className="flex items-center gap-1">
-          {navLinks.map(({ href, label, external }) => {
-            const isActive = !external && (href === "/" ? pathname === "/" : pathname.startsWith(href));
-            return (
-              <li key={href}>
+        <div className="hidden lg:flex items-center gap-2 h-full">
+          <ul className="flex items-stretch h-full">
+            {navLinks.map(({ href, label }) => (
+              <li key={href} className="flex">
                 <Link
                   href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className={`relative px-3 py-2 text-xs font-heading font-semibold uppercase tracking-widest transition-colors rounded ${
-                    isActive
-                      ? "text-ndl-accent"
-                      : "text-ndl-muted hover:text-ndl-text"
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={`flex items-center px-3.5 text-[0.9375rem] font-semibold border-y-4 border-t-transparent transition-colors focus-visible:outline-ice ${
+                    isActive(href)
+                      ? "border-b-flag text-white"
+                      : "border-b-transparent text-white/75 hover:text-white hover:border-b-white/35"
                   }`}
                 >
                   {label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-ndl-accent rounded-full"
-                    />
-                  )}
                 </Link>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
           <AccountButton />
         </div>
 
-        {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2 rounded"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
+          type="button"
+          className="lg:hidden -mr-2 flex h-11 items-center gap-2.5 rounded px-2 text-[0.9375rem] font-semibold focus-visible:outline-ice"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
-          <span className={`block w-5 h-0.5 bg-ndl-text transition-all duration-200 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`block w-5 h-0.5 bg-ndl-text transition-all duration-200 ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`block w-5 h-0.5 bg-ndl-text transition-all duration-200 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          {menuOpen ? "Close" : "Menu"}
+          <span aria-hidden="true" className="relative block h-3.5 w-5">
+            <span
+              className={`absolute left-0 block h-0.5 w-5 bg-white transition-transform duration-200 ${
+                menuOpen ? "top-1.5 rotate-45" : "top-0.5"
+              }`}
+            />
+            <span
+              className={`absolute left-0 block h-0.5 w-5 bg-white transition-transform duration-200 ${
+                menuOpen ? "top-1.5 -rotate-45" : "top-2.5"
+              }`}
+            />
+          </span>
         </button>
       </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.ul
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden bg-ndl-secondary border-t border-ndl-surface"
-          >
-            {navLinks.map(({ href, label, external }) => {
-              const isActive = !external && (href === "/" ? pathname === "/" : pathname.startsWith(href));
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={() => setMenuOpen(false)}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className={`block px-6 py-3 text-sm font-heading font-semibold uppercase tracking-widest border-b border-ndl-surface/50 transition-colors ${
-                      isActive ? "text-ndl-accent" : "text-ndl-muted hover:text-ndl-text"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="px-6 py-4 border-b border-ndl-surface/50">
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="lg:hidden absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto bg-navy border-t border-white/15 shadow-2xl"
+        >
+          <ul className="shell py-2">
+            {navLinks.map(({ href, label }) => (
+              <li key={href} className="border-b border-white/12">
+                <Link
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={`flex items-center justify-between py-3 font-display text-2xl focus-visible:outline-ice ${
+                    isActive(href) ? "text-white" : "text-white/75"
+                  }`}
+                >
+                  {label}
+                  {isActive(href) && <span className="h-2 w-8 bg-flag" aria-hidden="true" />}
+                </Link>
+              </li>
+            ))}
+            <li className="py-4">
               <AccountButton onNavigate={() => setMenuOpen(false)} />
             </li>
-          </motion.ul>
-        )}
-      </AnimatePresence>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

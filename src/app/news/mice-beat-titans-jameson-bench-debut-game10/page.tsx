@@ -18,7 +18,7 @@ export default function Game10MiceTitansPage() {
         <strong className="text-ndl-text">Jameson Bench</strong> made his NDL debut in the loss.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Swaggy Swartz Does It Alone
       </h2>
       <p>
@@ -29,7 +29,7 @@ export default function Game10MiceTitansPage() {
         Sunday 2-0 and improve to 6-1, still first in the standings.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Finn Carries the Load Again
       </h2>
       <p>
@@ -39,7 +39,7 @@ export default function Game10MiceTitansPage() {
         their two games on Sunday and fall to 1-2.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Tough Debut for Jameson Bench
       </h2>
       <p>
@@ -48,7 +48,7 @@ export default function Game10MiceTitansPage() {
         were the most on the Titans, and the rookie now has his first game under his belt.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Box Score Highlights
       </h2>
       <ul className="list-disc pl-6 space-y-1">

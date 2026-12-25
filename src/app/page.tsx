@@ -1,255 +1,262 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Hero } from "@/components/ndl/Hero";
 import { WinterdomeHero } from "@/components/ndl/WinterdomeHero";
-import { NewsGrid } from "@/components/ndl/NewsGrid";
-import { StandingsTable } from "@/components/ndl/StandingsTable";
+import { LeadStory } from "@/components/ndl/LeadStory";
+import { NewsCard, NewsRow } from "@/components/ndl/NewsCard";
+import { StandingsTable, sortStandings } from "@/components/ndl/StandingsTable";
+import { LeaderBoard } from "@/components/ndl/LeagueLeaders";
+import { Scoreline } from "@/components/ndl/Scoreline";
 import { DoorampAI } from "@/components/ndl/DoorampAI";
+import { DomeLines } from "@/components/ndl/DomeLines";
 import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { newsArticles } from "@/data/news";
 import { standings } from "@/data/standings";
-import { upcomingGames } from "@/data/schedule";
 import { formatIsoDate, upcomingLabel } from "@/lib/schedule";
+import { getUpcoming, leagueToday } from "@/lib/upcoming";
 import { latestGame, leaders, seasonSummary } from "@/lib/stats";
 
-export default function Home() {
+// Hourly, so a game stops being "next up" once its day has passed.
+export const revalidate = 3600;
+
+const textLink = "font-semibold text-ndl-accent underline-offset-4 hover:underline";
+
+export default async function Home() {
   const summary = seasonSummary();
   const recent = latestGame();
-  const next = [...upcomingGames].sort((a, b) => a.date.localeCompare(b.date))[0];
-  const scoringLeaders = leaders((t) => t.points, { detail: (t) => `${t.games} GP`, limit: 5 });
+  const [next] = await getUpcoming(leagueToday());
+  const scoringLeaders = leaders((t) => t.points, { detail: (t) => `${t.games} games`, limit: 5 });
 
   const [lead, ...rest] = newsArticles;
-  const topTeam = [...standings].sort((a, b) => b.wins * 2 - b.losses - (a.wins * 2 - a.losses))[0];
+  const [topTeam] = sortStandings(standings);
 
   return (
     <>
       {/* The Winterdome leads the page — it is the event the league is built around. */}
       <WinterdomeHero />
 
-      <Hero />
+      {/* What this place is, in one line, for anyone who has never seen the sport. */}
+      <section className="shell pb-10 pt-4 sm:pb-14">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+          <Image
+            src="/logos/dooSilhouette.png"
+            alt="NDL logo"
+            width={112}
+            height={112}
+            className="h-20 w-20 flex-shrink-0 sm:h-28 sm:w-28"
+          />
+          <div className="flex-1">
+            <h1 className="font-display text-4xl leading-none sm:text-5xl">The Dooramp Bible</h1>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ndl-muted">
+              The home of the National Dooramp League. A sport played on a trampoline, with a real
+              rulebook, a draft and a season. News, stats, rules and history — all of it lives here.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:flex-nowrap">
+            <Link
+              href="/rules"
+              className="inline-flex h-12 items-center whitespace-nowrap rounded bg-navy px-5 font-semibold text-white transition-colors hover:bg-navy-soft"
+            >
+              Read the rulebook
+            </Link>
+            <Link
+              href="/ask"
+              className="inline-flex h-12 items-center whitespace-nowrap rounded border border-navy px-5 font-semibold transition-colors hover:bg-navy hover:text-white"
+            >
+              Ask Dooramp AI
+            </Link>
+            <Link
+              href="/standings"
+              className="inline-flex h-12 items-center whitespace-nowrap rounded border border-navy px-5 font-semibold transition-colors hover:bg-navy hover:text-white"
+            >
+              Standings
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      {/* Season at a glance */}
-      <section className="border-y border-ndl-surface bg-ndl-secondary/40">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "Games played", value: String(summary.gamesPlayed) },
-            { label: "Points per game", value: summary.pointsPerGame },
-            { label: "League 3PT", value: summary.threePct },
-            { label: "Top team", value: topTeam ? `${topTeam.wins}-${topTeam.losses}` : "---", sub: topTeam?.name },
-          ].map(({ label, value, sub }) => (
-            <div key={label} className="min-w-0">
-              <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted">
-                {label}
+      {/* Latest result, what is next, and the season in four numbers. */}
+      <section className="bg-snow">
+        <div className="shell grid gap-x-12 gap-y-10 py-10 sm:py-14 lg:grid-cols-[1.7fr_1fr]">
+          <div>
+            <h2 className="font-display text-2xl leading-none">Latest result</h2>
+            {recent ? (
+              <>
+                <p className="mb-5 mt-1 text-ndl-muted">
+                  {recent.round ? `${recent.round}, ` : ""}
+                  {recent.date}
+                </p>
+                <Scoreline game={recent} />
+                {recent.newsSlug && (
+                  <p className="mt-5 text-center">
+                    <Link href={`/news/${recent.newsSlug}`} className={textLink}>
+                      Read the recap
+                    </Link>
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="mt-3 text-ndl-muted">No games recorded yet.</p>
+            )}
+          </div>
+
+          <div className="flex flex-col justify-between gap-8 lg:border-l lg:border-ndl-surface lg:pl-12">
+            <div>
+              <h2 className="font-display text-2xl leading-none">Next up</h2>
+              {next ? (
+                <>
+                  <p className="mt-3 font-display text-3xl leading-[1.05]">{upcomingLabel(next)}</p>
+                  <p className="mt-2 text-ndl-muted">
+                    {formatIsoDate(next.date)}
+                    {next.time ? ` · ${next.time}` : ""}
+                    {next.location ? ` · ${next.location}` : ""}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-ndl-muted">Nothing scheduled right now.</p>
+              )}
+              <p className="mt-2">
+                <Link href="/schedule" className={textLink}>
+                  Full schedule
+                </Link>
               </p>
-              <p className="font-heading font-black text-xl sm:text-2xl text-ndl-text tabular-nums leading-tight">
-                {value}
-              </p>
-              {sub && <p className="text-xs text-ndl-muted truncate">{sub}</p>}
             </div>
+
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+              {[
+                { label: "Games played", value: String(summary.gamesPlayed) },
+                { label: "Points per game", value: summary.pointsPerGame },
+                { label: "League 3PT", value: summary.threePct },
+                {
+                  label: topTeam ? topTeam.name : "Top team",
+                  value: topTeam ? `${topTeam.wins}–${topTeam.losses}` : "—",
+                },
+              ].map(({ label, value }) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-0.5 text-[0.9375rem] text-ndl-muted">{label}</dt>
+                  <dd className="font-display text-4xl leading-none tabular-nums sm:text-5xl">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* News */}
+      <section className="shell py-14 sm:py-20">
+        <SectionHeader
+          title="Latest news"
+          action={
+            <Link href="/news" className={textLink}>
+              All news
+            </Link>
+          }
+        />
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-[1.75fr_1fr]">
+          <LeadStory article={lead} />
+          <div className="space-y-6">
+            {rest.slice(0, 5).map((article) => (
+              <NewsRow key={article.slug} article={article} />
+            ))}
+          </div>
+        </div>
+        <div className="mt-12 grid gap-x-8 gap-y-10 border-t border-ndl-surface pt-10 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.slice(5, 8).map((article) => (
+            <NewsCard key={article.slug} article={article} />
           ))}
         </div>
       </section>
 
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-12">
-        {/* Last result / next game */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-          <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-5">
-            <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-3">
-              Latest result
-            </p>
-            {recent ? (
-              <>
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-heading font-bold text-sm uppercase tracking-wide text-ndl-text truncate">
-                    {recent.teams[0].name}
-                  </span>
-                  <span className="font-heading font-black text-2xl text-ndl-text tabular-nums">
-                    {recent.teams[0].score ?? "—"}
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 mt-1">
-                  <span className="font-heading font-bold text-sm uppercase tracking-wide text-ndl-muted truncate">
-                    {recent.teams[1].name}
-                  </span>
-                  <span className="font-heading font-black text-2xl text-ndl-muted tabular-nums">
-                    {recent.teams[1].score ?? "—"}
-                  </span>
-                </div>
-                <p className="mt-3 text-xs text-ndl-muted">
-                  {recent.date}
-                  {recent.round ? ` · ${recent.round}` : ""}
-                </p>
-                {recent.newsSlug && (
-                  <Link
-                    href={`/news/${recent.newsSlug}`}
-                    className="mt-3 inline-block text-xs font-heading font-semibold uppercase tracking-widest text-ndl-accent hover:underline"
-                  >
-                    Read the recap →
-                  </Link>
-                )}
-              </>
-            ) : (
-              <p className="text-ndl-muted text-sm">No games recorded yet.</p>
-            )}
+      {/* Standings and scoring */}
+      <section className="bg-snow">
+        <div className="shell grid gap-x-16 gap-y-14 py-14 sm:py-20 lg:grid-cols-[1.35fr_1fr]">
+          <div>
+            <SectionHeader
+              title="2026 standings"
+              action={
+                <Link href="/standings" className={textLink}>
+                  Full table
+                </Link>
+              }
+            />
+            <StandingsTable teams={standings} compact />
           </div>
-
-          <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-5">
-            <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-3">
-              Next up
+          <div>
+            <LeaderBoard large title="Scoring leaders" note="Regular season points" rows={scoringLeaders} />
+            <p className="mt-4">
+              <Link href="/leaders" className={textLink}>
+                All leaders and records
+              </Link>
             </p>
-            {next ? (
-              <>
-                <p className="font-heading font-bold text-lg uppercase tracking-wide text-ndl-text leading-tight">
-                  {upcomingLabel(next)}
-                </p>
-                <p className="mt-2 text-sm text-ndl-muted">
-                  {formatIsoDate(next.date)}
-                  {next.time ? ` · ${next.time}` : ""}
-                  {next.location ? ` · ${next.location}` : ""}
-                </p>
-              </>
-            ) : (
-              <p className="text-ndl-muted text-sm">Nothing scheduled right now.</p>
-            )}
-            <Link
-              href="/schedule"
-              className="mt-3 inline-block text-xs font-heading font-semibold uppercase tracking-widest text-ndl-accent hover:underline"
-            >
-              Full schedule →
-            </Link>
           </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_780px] gap-10">
-          {/* News */}
-          <section className="min-w-0">
-            <SectionHeader title="Latest News" />
-
-            {lead && (
-              <Link href={`/news/${lead.slug}`} className="block group mb-4">
-                <article className="bg-ndl-secondary border border-ndl-surface rounded-lg overflow-hidden transition-colors group-hover:border-ndl-accent/50">
-                  {lead.image && (
-                    <div className="relative w-full h-56 sm:h-72">
-                      <Image
-                        src={lead.image}
-                        alt={lead.imageAlt ?? lead.title}
-                        fill
-                        className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${lead.imagePosition ?? ""}`}
-                        priority
-                      />
-                    </div>
-                  )}
-                  <div className="p-5">
-                    <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-ndl-accent">
-                      Top story · {lead.date}
-                    </span>
-                    <h2 className="mt-2 font-heading font-black text-2xl sm:text-3xl uppercase tracking-wide text-ndl-text leading-tight group-hover:text-ndl-accent transition-colors">
-                      {lead.title}
-                    </h2>
-                    <p className="mt-2 text-ndl-muted text-sm leading-relaxed">{lead.excerpt}</p>
-                  </div>
-                </article>
-              </Link>
-            )}
-
-            <NewsGrid articles={rest.slice(0, 3)} />
-
-            <div className="mt-4 flex justify-end">
+      {/* The biggest of the games, on a screen of its own. */}
+      <section className="overflow-hidden bg-navy-deep text-white">
+        <div className="shell grid items-center gap-x-12 gap-y-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.35fr]">
+          <div>
+            <h2 className="font-display text-5xl leading-[0.92] sm:text-7xl">Dooramp ’95</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-white/85">
+              Two on two in the backyard across sixteen courts. Play a quick game, take on a friend,
+              or draft and trade your way through a franchise.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/news"
-                className="inline-block px-5 py-2 text-xs font-heading font-semibold uppercase tracking-widest border border-ndl-accent text-ndl-accent rounded hover:bg-ndl-accent hover:text-white transition-colors duration-200"
+                href="/games/dooramp-95"
+                className="inline-flex h-12 items-center rounded bg-flag px-6 font-semibold transition-colors hover:bg-flag-dark focus-visible:outline-ice"
               >
-                View All News →
+                Play now
+              </Link>
+              <Link
+                href="/games"
+                className="inline-flex h-12 items-center rounded border border-white/50 px-6 font-semibold transition-colors hover:bg-white hover:text-navy focus-visible:outline-ice"
+              >
+                All the games
               </Link>
             </div>
-          </section>
-
-          {/* Sidebar */}
-          <aside className="min-w-0">
-            <div className="lg:sticky lg:top-24 space-y-8">
-              <div>
-                <SectionHeader title="2026 Standings" />
-                <StandingsTable teams={standings} />
-              </div>
-
-              <div>
-                <SectionHeader title="Scoring Leaders" />
-                <div className="bg-ndl-secondary border border-ndl-surface rounded-lg overflow-hidden">
-                  <ol className="divide-y divide-ndl-surface/50">
-                    {scoringLeaders.map((row, i) => (
-                      <li key={row.player.id}>
-                        <Link
-                          href={`/players/${row.player.id}`}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-ndl-surface/20 transition-colors group"
-                        >
-                          <span
-                            className={`font-heading font-black text-sm w-5 tabular-nums ${
-                              i === 0 ? "text-ndl-gold" : "text-ndl-muted"
-                            }`}
-                          >
-                            {i + 1}
-                          </span>
-                          <Image
-                            src={row.player.photo}
-                            alt={row.player.name}
-                            width={28}
-                            height={28}
-                            className="w-7 h-7 rounded-full object-cover bg-ndl-surface flex-shrink-0"
-                          />
-                          <span className="flex-1 min-w-0 text-sm text-ndl-text group-hover:text-ndl-accent transition-colors truncate">
-                            {row.player.name}
-                          </span>
-                          <span className="text-[11px] text-ndl-muted tabular-nums">{row.detail}</span>
-                          <span className="font-heading font-black text-base text-ndl-text tabular-nums">
-                            {row.value}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                <div className="mt-3 flex justify-end">
-                  <Link
-                    href="/leaders"
-                    className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-accent hover:underline"
-                  >
-                    All leaders & records →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </aside>
+          </div>
+          <Link href="/games/dooramp-95" className="block rounded focus-visible:outline-ice">
+            <Image
+              src="/images/games/dooramp-95.png"
+              alt="Dooramp ’95 on screen: a two on two game around the dome"
+              width={1280}
+              height={960}
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="aspect-[16/10] w-full rounded border-4 border-white object-cover"
+            />
+          </Link>
         </div>
+      </section>
 
-        {/* Ask AI — used to be its own tab, it lives here now. */}
-        <section className="mt-16">
-          <SectionHeader
-            title="Ask Dooramp AI"
-            subtitle="It reads the full rulebook and every box score on this site before it answers."
-          />
-          <div className="max-w-3xl">
+      {/* Ask AI — used to be its own tab, it lives here now. */}
+      <section className="relative overflow-hidden bg-ice">
+        <DomeLines className="pointer-events-none absolute -bottom-8 -right-24 w-[34rem] max-w-none text-navy/15" />
+        <div className="shell relative py-14 sm:py-20">
+          <h2 className="font-display text-4xl leading-none sm:text-5xl">Ask Dooramp AI</h2>
+          <p className="mb-6 mt-3 max-w-2xl text-lg text-navy">
+            It reads the full rulebook and every box score on this site before it answers.
+          </p>
+          <div className="max-w-4xl">
             <DoorampAI />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Hotline */}
-        <section className="mt-16">
-          <div className="bg-ndl-secondary border border-ndl-accent/40 rounded-lg p-6 text-center">
-            <p className="text-xs font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-2">Dooramp Hotline</p>
-            <p className="text-ndl-text text-sm mb-1">Contact us at</p>
-            <a
-              href="tel:+18018200326"
-              className="text-3xl font-heading font-black text-ndl-accent tracking-widest hover:opacity-80 transition-opacity"
-            >
-              (801) 820-0326
-            </a>
-          </div>
-        </section>
-
-        {/* Coming Soon */}
-        <section className="mt-16">
-          <SectionHeader title="Coming Soon" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Hotline and what is on the way */}
+      <section className="shell grid gap-x-16 gap-y-12 py-14 sm:py-20 lg:grid-cols-2">
+        <div>
+          <h2 className="font-display text-3xl leading-none sm:text-4xl">Dooramp Hotline</h2>
+          <p className="mt-3 text-lg text-ndl-muted">Contact us at</p>
+          <a
+            href="tel:+18018200326"
+            className="mt-1 inline-block whitespace-nowrap font-display text-[clamp(2.75rem,11vw,5rem)] leading-none tabular-nums text-ndl-accent underline-offset-8 hover:underline"
+          >
+            (801) 820-0326
+          </a>
+        </div>
+        <div>
+          <h2 className="font-display text-3xl leading-none sm:text-4xl">Coming soon</h2>
+          <dl className="mt-5 grid gap-6 sm:grid-cols-2">
             {[
               {
                 title: "Shop",
@@ -260,19 +267,14 @@ export default function Home() {
                 desc: "Live coverage of the tournament, beyond the trailer up top.",
               },
             ].map(({ title, desc }) => (
-              <div
-                key={title}
-                className="bg-ndl-secondary border border-ndl-surface rounded-lg p-5 opacity-70"
-              >
-                <h3 className="font-heading font-bold text-base uppercase tracking-wide text-ndl-accent mb-2">
-                  {title}
-                </h3>
-                <p className="text-ndl-muted text-sm leading-relaxed">{desc}</p>
+              <div key={title} className="border-t-2 border-navy pt-4">
+                <dt className="font-display text-2xl leading-none">{title}</dt>
+                <dd className="mt-2 leading-relaxed text-ndl-muted">{desc}</dd>
               </div>
             ))}
-          </div>
-        </section>
-      </div>
+          </dl>
+        </div>
+      </section>
     </>
   );
 }

@@ -38,13 +38,13 @@ export default function WinterdomeSuspensionsPage() {
           height={738}
           className="w-full h-auto rounded-lg border border-ndl-surface"
         />
-        <figcaption className="mt-3 text-center text-xs text-ndl-muted">
+        <figcaption className="mt-3 text-[0.9375rem] text-ndl-muted">
           Baker on the frozen tramp, before any of it. The chairs are visible
           behind him.
         </figcaption>
       </figure>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Seven Overtimes
       </h2>
       <p>
@@ -67,7 +67,7 @@ export default function WinterdomeSuspensionsPage() {
         they could not finish.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Baker, the Chair, and a Spectator
       </h2>
       <p>
@@ -85,7 +85,7 @@ export default function WinterdomeSuspensionsPage() {
         in one.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Gladhart, in the Car Park
       </h2>
       <p>
@@ -99,7 +99,7 @@ export default function WinterdomeSuspensionsPage() {
         commented.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         One Game and Two Games
       </h2>
       <p>

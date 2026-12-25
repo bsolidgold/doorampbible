@@ -14,7 +14,7 @@ export default function ArmijoMCLPage() {
       title="Breaking: Armijo Tears MCL in Auto Shop, One Day Before the Playoffs"
       date="December 12, 2026"
     >
-      <p className="text-ndl-accent font-heading font-bold uppercase tracking-widest text-xs">
+      <p className="text-ndl-accent font-bold text-sm">
         Breaking
       </p>
 
@@ -43,14 +43,14 @@ export default function ArmijoMCLPage() {
           alt="Zachary Armijo's braced knee"
           width={1080}
           height={1440}
-          className="mx-auto w-full max-w-sm h-auto rounded-lg border border-ndl-surface"
+          className="w-full max-w-sm h-auto rounded-lg border border-ndl-surface"
         />
-        <figcaption className="mt-3 text-center text-xs text-ndl-muted">
+        <figcaption className="mt-3 text-[0.9375rem] text-ndl-muted">
           Armijo&apos;s knee, braced, the evening of the injury.
         </figcaption>
       </figure>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Timing
       </h2>
       <p>
@@ -62,7 +62,7 @@ export default function ArmijoMCLPage() {
         trust a knee cannot keep a live ball.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What the BDT&apos;s Lose
       </h2>
       <p>
@@ -75,7 +75,7 @@ export default function ArmijoMCLPage() {
         twice already this season.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         No Rule Covers It
       </h2>
       <p>

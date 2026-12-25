@@ -29,7 +29,7 @@ export default function BretGoldChallengePage() {
         />
       </div>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Challenge
       </h2>
       <p>
@@ -37,7 +37,7 @@ export default function BretGoldChallengePage() {
         match date has been confirmed.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Background
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function BretGoldChallengePage() {
         end quietly.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         What&apos;s Next
       </h2>
       <p>

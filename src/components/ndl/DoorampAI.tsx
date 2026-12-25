@@ -80,12 +80,12 @@ export function DoorampAI() {
           onChange={(e) => setQuestion(e.target.value)}
           maxLength={400}
           placeholder="Ask anything about dooramp…"
-          className="flex-1 min-w-0 bg-ndl-secondary border border-ndl-surface rounded px-4 py-3 text-ndl-text placeholder:text-ndl-muted focus:outline-none focus:border-ndl-accent transition-colors"
+          className="h-14 w-full min-w-0 rounded sm:flex-1 border border-input bg-white px-4 text-lg text-ndl-text placeholder:text-ndl-muted"
         />
         <button
           type="submit"
           disabled={busy || question.trim().length === 0}
-          className="px-6 py-3 rounded font-heading font-bold text-xs uppercase tracking-widest bg-ndl-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+          className="h-14 rounded bg-flag px-8 text-lg font-semibold text-white transition-colors hover:bg-flag-dark disabled:cursor-not-allowed disabled:bg-[#5a6785]"
         >
           {busy ? "Thinking…" : "Ask"}
         </button>
@@ -101,7 +101,7 @@ export function DoorampAI() {
               ask(s);
             }}
             disabled={busy}
-            className="text-xs px-3 py-1.5 rounded-full border border-ndl-surface text-ndl-muted hover:text-ndl-text hover:border-ndl-accent/60 disabled:opacity-40 transition-colors"
+            className="min-h-11 rounded-full border border-ndl-surface bg-white px-4 py-2 text-left text-[0.9375rem] font-medium text-ndl-text transition-colors hover:border-navy disabled:opacity-50"
           >
             {s}
           </button>
@@ -109,15 +109,15 @@ export function DoorampAI() {
       </div>
 
       {(asked || error) && (
-        <div className="bg-ndl-secondary border border-ndl-surface rounded-lg p-5">
+        <div aria-live="polite" className="rounded bg-white p-5 text-ndl-text sm:p-6">
           {asked && (
-            <p className="text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted mb-3">
+            <p className="mb-3 font-display text-2xl leading-tight">
               {asked}
             </p>
           )}
 
           {error ? (
-            <p className="text-ndl-accent text-sm leading-relaxed">{error}</p>
+            <p className="leading-relaxed text-ndl-accent">{error}</p>
           ) : (
             <p className="text-ndl-text leading-relaxed whitespace-pre-wrap">
               {answer}

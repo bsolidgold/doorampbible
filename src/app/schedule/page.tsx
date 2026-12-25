@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { SectionHeader } from "@/components/ndl/SectionHeader";
+import { GameArchive } from "@/components/ndl/GameArchive";
+import { PageHeader } from "@/components/ndl/PageHeader";
 import { ScheduleCalendar } from "@/components/ndl/ScheduleCalendar";
-import { upcomingGames } from "@/data/schedule";
-import { fetchCalendarGames } from "@/lib/ical";
+import { SectionHeader } from "@/components/ndl/SectionHeader";
 import { formatIsoDate, getCalendarEvents, upcomingLabel } from "@/lib/schedule";
+import { getUpcoming, leagueToday } from "@/lib/upcoming";
 
 export const metadata: Metadata = { title: "Schedule — NDL Dooramp" };
 
@@ -11,79 +12,51 @@ export const metadata: Metadata = { title: "Schedule — NDL Dooramp" };
 export const revalidate = 3600;
 
 export default async function SchedulePage() {
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-    now.getDate(),
-  ).padStart(2, "0")}`;
-
-  // The league calendar is the source of truth for scheduled games; the static
-  // list stands in when no feed is configured or the fetch fails.
-  const scheduled = (await fetchCalendarGames()) ?? upcomingGames;
-  const upcoming = scheduled
-    .filter((game) => game.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date));
-
+  const today = leagueToday();
+  const upcoming = await getUpcoming(today);
   const events = getCalendarEvents(upcoming);
-  const results = events
-    .filter((event) => event.status === "final")
-    .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <div className="mb-10">
-        <h1 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-widest text-ndl-text">
-          Schedule
-        </h1>
-        <p className="mt-2 text-ndl-muted text-sm">
-          Browse the season month by month. Red marks an upcoming game.
-        </p>
+    <>
+      <PageHeader
+        title="Schedule"
+        intro="Browse the season month by month. Red marks an upcoming game."
+      />
+
+      <div className="shell py-10 sm:py-14">
+        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[1.9fr_1fr]">
+          <section aria-label="Calendar">
+            <ScheduleCalendar events={events} today={today} />
+          </section>
+
+          <section>
+            <h2 className="font-display text-3xl leading-none sm:text-4xl">Upcoming games</h2>
+            {upcoming.length === 0 ? (
+              <p className="mt-4 border-t-2 border-navy pt-4 text-ndl-muted">
+                No games are scheduled right now. Check back soon.
+              </p>
+            ) : (
+              <ul className="mt-4 border-t-2 border-navy">
+                {upcoming.map((game) => (
+                  <li key={game.id} className="border-b border-ndl-surface py-4">
+                    <p className="font-display text-2xl leading-[1.05]">{upcomingLabel(game)}</p>
+                    <p className="mt-1 text-ndl-muted">
+                      {formatIsoDate(game.date)}
+                      {game.time ? ` · ${game.time}` : ""}
+                      {game.location ? ` · ${game.location}` : ""}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        <section className="mt-16 sm:mt-20">
+          <SectionHeader title="Results" subtitle="Open a game for its full box score." />
+          <GameArchive />
+        </section>
       </div>
-
-      <SectionHeader title="Calendar" />
-      <ScheduleCalendar events={events} today={today} />
-
-      <SectionHeader title="Upcoming Games" />
-      {upcoming.length === 0 ? (
-        <p className="text-ndl-muted text-sm mb-12">
-          No games are scheduled right now. Check back soon.
-        </p>
-      ) : (
-        <ul className="mb-12 space-y-3">
-          {upcoming.map((game) => (
-            <li
-              key={game.id}
-              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 rounded border border-ndl-surface bg-ndl-secondary/40 px-4 py-3"
-            >
-              <span className="font-heading font-semibold uppercase tracking-widest text-sm text-ndl-text">
-                {upcomingLabel(game)}
-              </span>
-              <span className="text-xs text-ndl-muted">
-                {formatIsoDate(game.date)}
-                {game.time ? ` · ${game.time}` : ""}
-                {game.location ? ` · ${game.location}` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <SectionHeader title="Results" />
-      <ul className="space-y-3">
-        {results.map((game) => (
-          <li
-            key={game.id}
-            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 rounded border border-ndl-surface bg-ndl-secondary/40 px-4 py-3"
-          >
-            <span className="font-heading font-semibold uppercase tracking-widest text-sm text-ndl-text">
-              {game.label}
-            </span>
-            <span className="text-xs text-ndl-muted">
-              {formatIsoDate(game.date)}
-              {game.detail ? ` · ${game.detail}` : ""}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </>
   );
 }

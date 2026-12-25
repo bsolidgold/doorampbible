@@ -15,7 +15,7 @@ export default function AdamSwartzfagerBackToBackThreesPage() {
         row — the first time in dooramp history that any player has hit back-to-back threes.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Historic Sequence
       </h2>
       <p>
@@ -25,7 +25,7 @@ export default function AdamSwartzfagerBackToBackThreesPage() {
         Mice&apos;s 12 points in the win.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Three on the Day
       </h2>
       <p>
@@ -35,7 +35,7 @@ export default function AdamSwartzfagerBackToBackThreesPage() {
         exceedingly uncommon feat in the NDL.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Moment for the Record Books
       </h2>
       <p>

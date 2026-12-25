@@ -43,7 +43,7 @@ function Highlighted({ text, query }: { text: string; query?: string }) {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-ndl-accent/30 text-ndl-text rounded px-0.5">
+      <mark className="rounded-sm bg-[#ffe27a] px-0.5 text-ndl-text">
         {text.slice(idx, idx + query.length)}
       </mark>
       {text.slice(idx + query.length)}
@@ -61,13 +61,13 @@ export function RuleTree({
   query?: string;
 }) {
   return (
-    <ol className={depth === 0 ? "space-y-2" : "mt-1.5 space-y-1.5"}>
+    <ol className={depth === 0 ? "space-y-3" : "mt-2 space-y-2 border-l-2 border-ndl-surface pl-3 sm:pl-4"}>
       {items.map((item, i) => (
-        <li key={i} className="flex text-ndl-muted text-sm leading-relaxed" style={{ marginLeft: depth * 20 }}>
-          <span className={`shrink-0 w-7 font-semibold ${depth === 0 ? "text-ndl-accent" : "text-ndl-muted"}`}>
+        <li key={i} className="flex leading-relaxed text-ndl-muted">
+          <span className={`w-7 shrink-0 font-semibold tabular-nums ${depth === 0 ? "text-ndl-accent" : "text-ndl-muted"}`}>
             {marker(i, depth)}
           </span>
-          <span className="flex-1">
+          <span className="min-w-0 flex-1">
             <span className={depth === 0 ? "text-ndl-text" : ""}>
               <Highlighted text={item.text} query={query} />
             </span>

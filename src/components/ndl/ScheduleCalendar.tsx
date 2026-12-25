@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { CalendarEvent } from "@/lib/schedule";
 
 const MONTH_NAMES = [
@@ -61,69 +62,54 @@ export function ScheduleCalendar({ events, today }: ScheduleCalendarProps) {
     .filter((event) => event.date.startsWith(`${year}-${String(month + 1).padStart(2, "0")}`))
     .sort((a, b) => a.date.localeCompare(b.date));
 
+  const arrow =
+    "flex h-11 w-11 items-center justify-center rounded border border-input bg-white text-ndl-text transition-colors hover:border-navy hover:bg-navy hover:text-white";
+
   return (
-    <div className="mb-12">
-      <div className="flex items-center justify-between gap-3 mb-4">
-        <button
-          type="button"
-          onClick={() => shiftMonth(-1)}
-          aria-label="Previous month"
-          className="px-3 py-1.5 rounded border border-ndl-surface text-ndl-muted hover:text-ndl-text hover:border-ndl-accent transition-colors"
-        >
-          ←
-        </button>
-        <div className="text-center">
-          <h3 className="font-heading font-bold text-xl uppercase tracking-widest text-ndl-text">
-            {MONTH_NAMES[month]} {year}
-          </h3>
+    <div>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="font-display text-3xl leading-none sm:text-4xl" aria-live="polite">
+          {MONTH_NAMES[month]} {year}
+        </h3>
+        <div className="flex items-center gap-2">
           {(year !== todayYear || month !== todayMonth - 1) && (
             <button
               type="button"
               onClick={goToToday}
-              className="mt-1 text-[11px] uppercase tracking-widest text-ndl-accent hover:underline"
+              className="h-11 px-2 font-semibold text-ndl-accent underline-offset-4 hover:underline"
             >
-              Back to today
+              Today
             </button>
           )}
+          <button type="button" onClick={() => shiftMonth(-1)} aria-label="Previous month" className={arrow}>
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" onClick={() => shiftMonth(1)} aria-label="Next month" className={arrow}>
+            <ChevronRight size={20} />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => shiftMonth(1)}
-          aria-label="Next month"
-          className="px-3 py-1.5 rounded border border-ndl-surface text-ndl-muted hover:text-ndl-text hover:border-ndl-accent transition-colors"
-        >
-          →
-        </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-px rounded overflow-hidden border border-ndl-surface bg-ndl-surface">
+      <div className="grid grid-cols-7 gap-px overflow-hidden rounded border border-ndl-surface bg-ndl-surface">
         {WEEKDAYS.map((day) => (
-          <div
-            key={day}
-            className="bg-ndl-secondary px-1 py-2 text-center text-[10px] font-heading font-semibold uppercase tracking-widest text-ndl-muted"
-          >
+          <div key={day} className="bg-navy py-2 text-center text-sm font-semibold text-white">
             {day}
           </div>
         ))}
 
         {cells.map((day, index) => {
           if (day === null) {
-            return <div key={`empty-${index}`} className="bg-ndl-primary/40 min-h-[72px]" />;
+            return <div key={`empty-${index}`} className="min-h-12 bg-snow sm:min-h-24" />;
           }
           const iso = isoFor(year, month, day);
           const dayEvents = eventsByDate.get(iso) ?? [];
           const isToday = iso === today;
 
           return (
-            <div
-              key={iso}
-              className={`bg-ndl-secondary min-h-[72px] p-1.5 flex flex-col gap-1 ${
-                isToday ? "ring-1 ring-inset ring-ndl-accent" : ""
-              }`}
-            >
+            <div key={iso} className="flex min-h-12 min-w-0 flex-col gap-1 bg-white p-1 sm:min-h-24 sm:p-1.5">
               <span
-                className={`text-[11px] font-semibold ${
-                  isToday ? "text-ndl-accent" : "text-ndl-muted"
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
+                  isToday ? "bg-flag text-white" : "text-ndl-muted"
                 }`}
               >
                 {day}
@@ -132,10 +118,8 @@ export function ScheduleCalendar({ events, today }: ScheduleCalendarProps) {
                 <span
                   key={event.id}
                   title={event.detail ? `${event.label} — ${event.detail}` : event.label}
-                  className={`block rounded px-1 py-0.5 text-[10px] leading-tight font-semibold truncate ${
-                    event.status === "upcoming"
-                      ? "bg-ndl-accent text-white"
-                      : "bg-ndl-surface text-ndl-text"
+                  className={`block rounded-sm text-[0.8125rem] font-semibold leading-tight max-sm:h-1.5 max-sm:overflow-hidden max-sm:text-[0px] sm:px-1.5 sm:py-1 ${
+                    event.status === "upcoming" ? "bg-flag text-white" : "bg-ice text-navy"
                   }`}
                 >
                   {event.label}
@@ -146,16 +130,14 @@ export function ScheduleCalendar({ events, today }: ScheduleCalendarProps) {
         })}
       </div>
 
-      <ul className="mt-4 space-y-2">
+      <ul className="mt-5 space-y-2">
         {monthEvents.length === 0 ? (
-          <li className="text-ndl-muted text-sm">Nothing on the calendar this month.</li>
+          <li className="text-ndl-muted">Nothing on the calendar this month.</li>
         ) : (
           monthEvents.map((event) => (
-            <li key={event.id} className="flex flex-wrap items-baseline gap-x-2 text-sm">
-              <span className="font-heading font-semibold uppercase tracking-widest text-ndl-text">
-                {event.label}
-              </span>
-              <span className="text-xs text-ndl-muted">
+            <li key={event.id} className="flex flex-wrap items-baseline gap-x-3">
+              <span className="font-semibold">{event.label}</span>
+              <span className="text-ndl-muted">
                 {MONTH_NAMES[month]} {Number(event.date.slice(8))}
                 {event.detail ? ` · ${event.detail}` : ""}
               </span>

@@ -19,7 +19,7 @@ export default function ZacharyArmijoReturnsPage() {
         he has told anyone who will listen exactly where he wants to end up: the BDT&apos;s.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         A Season Spent Watching
       </h2>
       <p>
@@ -30,7 +30,7 @@ export default function ZacharyArmijoReturnsPage() {
         with zero games played.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Back on the List
       </h2>
       <p>
@@ -43,7 +43,7 @@ export default function ZacharyArmijoReturnsPage() {
         took Archer Rugh in September, and David Anderegg pulled Aiden Shipp onto the BDT&apos;s days later.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         Why the BDT&apos;s
       </h2>
       <p>
@@ -57,7 +57,7 @@ export default function ZacharyArmijoReturnsPage() {
         logged an NDL game either, and that one paid off inside a week.
       </p>
 
-      <h2 className="font-heading font-bold text-xl uppercase tracking-wide text-ndl-text mt-6">
+      <h2 className="font-display text-3xl leading-[1.08] pt-5">
         The Harder Question
       </h2>
       <p>

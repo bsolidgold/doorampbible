@@ -270,3 +270,57 @@ export function seasonSummary() {
 export function latestGame(): Game | undefined {
   return games.find((game) => game.teams.some((team) => team.players.length > 0));
 }
+
+export interface TeamResult {
+  game: Game;
+  opponent: string;
+  won: boolean;
+  scored: number | null;
+  allowed: number | null;
+}
+
+/** A team's regular season results, newest first. Forfeits count. */
+export function teamResults(name: string): TeamResult[] {
+  return games
+    .filter(
+      (game) =>
+        competitionOf(game) === "regular" && game.teams.some((team) => team.name === name),
+    )
+    .sort(
+      (a, b) =>
+        Date.parse(b.date) - Date.parse(a.date) || b.gameNumber - a.gameNumber,
+    )
+    .map((game) => {
+      const us = game.teams[0].name === name ? game.teams[0] : game.teams[1];
+      const them = game.teams[0].name === name ? game.teams[1] : game.teams[0];
+      return {
+        game,
+        opponent: them.name,
+        won: game.winner === name,
+        scored: us.score,
+        allowed: them.score,
+      };
+    });
+}
+
+export interface TeamForm {
+  scored: number;
+  allowed: number;
+  /** "Won 3", "Lost 2", or null before a first game. */
+  streak: string | null;
+  recent: TeamResult[];
+}
+
+export function teamForm(name: string): TeamForm {
+  const results = teamResults(name);
+  const first = results[0];
+  let run = 0;
+  while (first && results[run]?.won === first.won) run += 1;
+
+  return {
+    scored: results.reduce((sum, r) => sum + n(r.scored), 0),
+    allowed: results.reduce((sum, r) => sum + n(r.allowed), 0),
+    streak: first ? `${first.won ? "Won" : "Lost"} ${run}` : null,
+    recent: results.slice(0, 5),
+  };
+}
