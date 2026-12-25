@@ -67,7 +67,7 @@ export default function GamesPage() {
       title: "Dooramp '95",
       tagline: "The whole sport, as a game",
       blurb:
-        "Two on two in the backyard across fifteen courts, with real rosters, Spens 2s and a full season to win. Play solo or with a friend.",
+        "Two on two in the backyard across sixteen courts. Play a quick game, take on a friend, or draft and trade your way through a franchise.",
       cadence: "Keyboard, gamepad or phone · plays in the browser",
       accent: "text-ndl-gold",
     },
