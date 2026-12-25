@@ -13,6 +13,7 @@ const KEYS: { action: string; p1: string; p2: string; pad: string }[] = [
   { action: "Enter, pump, jump", p1: "Space", p2: "Num 0", pad: "A" },
   { action: "Toss, catch, steal", p1: "J", p2: "Num 1", pad: "X" },
   { action: "Pass, inbound, switch", p1: "K", p2: "Num 2", pad: "B" },
+  { action: "Switch only (manual)", p1: "U", p2: "Num 4", pad: "LB" },
   { action: "Shoot or block", p1: "L", p2: "Num 3", pad: "Y" },
   { action: "Body contact", p1: "I", p2: "Num 5", pad: "RB" },
   { action: "Modifier", p1: "Left Shift", p2: "Right Shift", pad: "LT" },
@@ -32,7 +33,7 @@ export default function Dooramp95Page() {
       <div className="mt-5">
         <SectionHeader
           title="Play Dooramp '95"
-          subtitle="Two on two in the backyard. Fifteen teams, fifteen courts and a full season mode, solo or with a friend."
+          subtitle="Two on two in the backyard. Sixteen clubs, sixteen courts and a franchise to run, solo or with a friend."
         />
       </div>
 
@@ -85,12 +86,12 @@ export default function Dooramp95Page() {
               it flatter.
             </li>
             <li>
-              <span className="text-ndl-text font-semibold">2</span> — a drop
-              kick or a ground Spens. Tap{" "}
-              <span className="text-ndl-text font-semibold">I</span> to drop the
-              ball, then again when it says KICK. Or press{" "}
-              <span className="text-ndl-text font-semibold">J + I</span>{" "}
-              together to toss it up and head it yourself.
+              <span className="text-ndl-text font-semibold">2</span> — a self
+              header or a ground Spens. Tap{" "}
+              <span className="text-ndl-text font-semibold">I</span> with a live
+              ball to toss it up and head it, or hold{" "}
+              <span className="text-ndl-text font-semibold">Shift + I</span> to
+              trap it with your legs and let go at the peak.
             </li>
             <li>
               <span className="text-ndl-text font-semibold">3</span> — a clean
@@ -157,17 +158,17 @@ export default function Dooramp95Page() {
       </div>
 
       <p className="mt-8 text-xs text-ndl-muted leading-relaxed">
-        Version 1.8 — Season Mode, with twenty-eight games, a top-eight
-        playoff and three save slots. Also new: an NDL News paper after every
-        game, charged jumps, self headers, fresh ratings for the 2025 and 2026
-        teams, and Jack Baker throwing a chair when he loses. Press{" "}
+        Version 1.9 — Franchise Mode takes over from Season Mode. Start with
+        your captain, draft, trade and manage injuries over as many seasons as
+        you like. Also new: the Midville Stallions and Sleepy Hills Bobcats,
+        the Alley Oop, and full replays of your last three games. Press{" "}
         <span className="text-ndl-text font-semibold">R</span> on the title
         screen for the full notes.
       </p>
 
       <p className="mt-3 text-xs text-ndl-muted leading-relaxed">
         Runs entirely in your browser — nothing is uploaded and no account is
-        needed. Settings, lineups and seasons save to this browser only. Plays with a
+        needed. Settings, lineups, franchises and replays save to this browser only. Plays with a
         keyboard, a mouse, a gamepad, or a phone turned sideways.
       </p>
     </div>
