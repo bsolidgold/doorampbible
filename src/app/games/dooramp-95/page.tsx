@@ -5,19 +5,17 @@ import { SectionHeader } from "@/components/ndl/SectionHeader";
 export const metadata: Metadata = {
   title: "Dooramp '95 — NDL Dooramp",
   description:
-    "Play Dooramp '95 in the browser. Two on two in the backyard, solo or with a friend, with no install and no account.",
+    "Play Dooramp '95 in the browser. Two on two in the backyard, solo or online with friends, with no install and no account.",
 };
 
-const KEYS: { action: string; p1: string; p2: string; pad: string }[] = [
-  { action: "Move and aim", p1: "W A S D", p2: "Arrows", pad: "Left stick" },
-  { action: "Enter, pump, jump", p1: "Space", p2: "Num 0", pad: "A" },
-  { action: "Toss, catch, steal", p1: "J", p2: "Num 1", pad: "X" },
-  { action: "Pass, inbound, switch", p1: "K", p2: "Num 2", pad: "B" },
-  { action: "Switch only (manual)", p1: "U", p2: "Num 4", pad: "LB" },
-  { action: "Shoot or block", p1: "L", p2: "Num 3", pad: "Y" },
-  { action: "Body contact", p1: "I", p2: "Num 5", pad: "RB" },
-  { action: "Modifier", p1: "Left Shift", p2: "Right Shift", pad: "LT" },
-  { action: "Pause", p1: "Esc", p2: "—", pad: "Start" },
+const KEYS: { action: string; keys: string; pad: string }[] = [
+  { action: "Move and aim", keys: "W A S D", pad: "Left stick or D-pad" },
+  { action: "Pass, steal or block", keys: "Right-click or Space", pad: "B" },
+  { action: "Shoot a one, or kick a three", keys: "Left-click or L", pad: "Y" },
+  { action: "Shoot a two", keys: "Q", pad: "A" },
+  { action: "Pop up", keys: "E", pad: "RB" },
+  { action: "Pause", keys: "Esc", pad: "Start" },
+  { action: "Replay", keys: "R", pad: "View" },
 ];
 
 export default function Dooramp95Page() {
@@ -33,7 +31,7 @@ export default function Dooramp95Page() {
       <div className="mt-5">
         <SectionHeader
           title="Play Dooramp '95"
-          subtitle="Two on two in the backyard. Sixteen clubs, sixteen courts and a franchise to run, solo or with a friend."
+          subtitle="Two on two in the backyard. Sixteen clubs, sixteen courts and a franchise to run, solo or online with friends."
         />
       </div>
 
@@ -75,101 +73,96 @@ export default function Dooramp95Page() {
 
       <div className="mt-10 grid gap-4 lg:grid-cols-2">
         <div className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 p-5">
-          <h2 className="font-bold text-sm text-ndl-accent mb-3">
-            Scoring, the dooramp way
-          </h2>
-          <ul className="space-y-2 text-sm text-ndl-muted leading-relaxed">
+          <h2 className="font-semibold text-sm text-ndl-accent mb-3">Play online with friends</h2>
+          <ol className="list-decimal space-y-2 pl-5 text-sm text-ndl-muted leading-relaxed">
             <li>
-              <span className="text-ndl-text font-semibold">1</span> — a hand
-              shot. Hold <span className="text-ndl-text font-semibold">L</span>{" "}
-              and release in the green for the highest arc; early or late sends
-              it flatter.
+              Choose <span className="text-ndl-text font-semibold">Online</span>, then{" "}
+              <span className="text-ndl-text font-semibold">Host Game</span>. Everyone plays on
+              their own device.
             </li>
             <li>
-              <span className="text-ndl-text font-semibold">2</span> — a self
-              header or a ground Spens. Tap{" "}
-              <span className="text-ndl-text font-semibold">I</span> with a live
-              ball to toss it up and head it, or hold{" "}
-              <span className="text-ndl-text font-semibold">Shift + I</span> to
-              trap it with your legs and let go at the peak.
+              In the lobby, open <span className="text-ndl-text font-semibold">Invite</span> and
+              copy the six-character code or the link.
             </li>
             <li>
-              <span className="text-ndl-text font-semibold">3</span> — a clean
-              kick or a header, hands untouched. Pass low with{" "}
-              <span className="text-ndl-text font-semibold">Shift + K</span> and
-              tap <span className="text-ndl-text font-semibold">I</span> at the
-              cue, or pass with{" "}
-              <span className="text-ndl-text font-semibold">K</span> and let your
-              teammate head it.
+              Friends choose <span className="text-ndl-text font-semibold">Online</span>, then{" "}
+              <span className="text-ndl-text font-semibold">Join Room</span>, and enter it.
             </li>
-            <li>
-              A clean three-point rear redirect wins the match outright, behind
-              or not — the butt shot rule, in a video game.
-            </li>
-          </ul>
+            <li>Pick teams and positions, ready up, and the host starts the game.</li>
+          </ol>
           <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
-            Without the ball, hold{" "}
-            <span className="text-ndl-text font-semibold">Space</span> as you
-            land and let go to take off higher. League mode is four two-minute quarters. Classic is first to seven,
-            win by two, the way the{" "}
-            <Link href="/rules" className="text-ndl-accent hover:underline">
-              original rules
-            </Link>{" "}
-            had it.
+            Play one on one with CPU teammates, team up against the CPU, or go two on two with four
+            people. Keep the game tab open while you play. If you drop out, choose{" "}
+            <span className="text-ndl-text font-semibold">Rejoin Game</span> in the same tab.
+          </p>
+          <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
+            Players connect straight to each other, so the people in your room may be able to see
+            your IP address. Only share codes with friends you trust.
           </p>
         </div>
 
         <div className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 p-5">
-          <h2 className="font-bold text-sm text-ndl-accent mb-3">
-            Controls
-          </h2>
+          <h2 className="font-semibold text-sm text-ndl-accent mb-3">Controls</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-ndl-muted">
                   <th className="pb-2 pr-3 font-semibold">Action</th>
-                  <th className="pb-2 pr-3 font-semibold">P1</th>
-                  <th className="pb-2 pr-3 font-semibold">P2</th>
-                  <th className="pb-2 font-semibold">Pad</th>
+                  <th className="pb-2 pr-3 font-semibold">Keyboard and mouse</th>
+                  <th className="pb-2 font-semibold">Gamepad</th>
                 </tr>
               </thead>
               <tbody className="text-ndl-muted">
                 {KEYS.map((k) => (
                   <tr key={k.action} className="border-t border-ndl-surface/50">
                     <td className="py-1.5 pr-3 text-ndl-text">{k.action}</td>
-                    <td className="py-1.5 pr-3 tabular-nums">{k.p1}</td>
-                    <td className="py-1.5 pr-3 tabular-nums">{k.p2}</td>
-                    <td className="py-1.5 tabular-nums">{k.pad}</td>
+                    <td className="py-1.5 pr-3">{k.keys}</td>
+                    <td className="py-1.5">{k.pad}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
-            <span className="text-ndl-text font-semibold">F1</span> opens the
-            full controls and rules inside the game.{" "}
-            <span className="text-ndl-text font-semibold">B</span> is the box
-            score, <span className="text-ndl-text font-semibold">T</span> calls a
-            timeout, <span className="text-ndl-text font-semibold">F4</span>{" "}
-            changes the game plan. On a phone, Options &gt; Touch size sets the
-            button size.
+            Bouncing and catching are automatic. You can change any of these under Options &gt;
+            Control mapping. On a phone, Options &gt; Touch size sets the button size.
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-ndl-surface bg-ndl-secondary/60 p-5 lg:col-span-2">
+          <h2 className="font-semibold text-sm text-ndl-accent mb-3">Scoring, the dooramp way</h2>
+          <ul className="grid gap-x-8 gap-y-3 text-sm text-ndl-muted leading-relaxed lg:grid-cols-3">
+            <li>
+              <span className="text-ndl-text font-semibold">1</span> — a hand shot. With a live
+              ball, hold left-click and let go in the green at the top of your bounce.
+            </li>
+            <li>
+              <span className="text-ndl-text font-semibold">2</span> — a self header or a Spens.
+              Hold <span className="text-ndl-text font-semibold">Q</span> with a live ball to head
+              it, or before the pop-up to shoot it with your legs.
+            </li>
+            <li>
+              <span className="text-ndl-text font-semibold">3</span> — a ground kick. Stand next to
+              a loose ball on the mat, hold left-click to line it up, and let go in the green.
+            </li>
+          </ul>
+          <p className="mt-4 text-sm text-ndl-muted leading-relaxed">
+            Tap <span className="text-ndl-text font-semibold">E</span> for a knee pop to make the
+            ball live first. New to it? Practice has 14 guided lessons.
           </p>
         </div>
       </div>
 
       <p className="mt-8 text-sm text-ndl-muted leading-relaxed">
-        Version 1.9 — Franchise Mode takes over from Season Mode. Start with
-        your captain, draft, trade and manage injuries over as many seasons as
-        you like. Also new: the Midville Stallions and Sleepy Hills Bobcats,
-        the Alley Oop, and full replays of your last three games. Press{" "}
-        <span className="text-ndl-text font-semibold">R</span> on the title
-        screen for the full notes.
+        Version 2.0 — Online multiplayer takes over from Local Versus. Also new: simpler controls,
+        guided practice lessons, 12 team celebrations and a New Year&apos;s cover. Press{" "}
+        <span className="text-ndl-text font-semibold">R</span> on the title screen for the full
+        notes.
       </p>
 
       <p className="mt-3 text-sm text-ndl-muted leading-relaxed">
-        Runs entirely in your browser — nothing is uploaded and no account is
-        needed. Settings, lineups, franchises and replays save to this browser only. Plays with a
-        keyboard, a mouse, a gamepad, or a phone turned sideways.
+        No install or account needed. Settings, lineups, franchises and replays save to this browser
+        only. Plays with a keyboard and mouse, a gamepad, or a phone turned sideways.
       </p>
     </div>
   );
